@@ -217,7 +217,7 @@ func _ready() -> void:
 	if is_hero and Game.owns(id):
 		_say(Game.voice(id, "greet"))
 	elif not is_hero:
-		_say(Game.pet_voice(id, 0))
+		_say(Game.enemy_random_voice(id))
 
 func _round_btn(t: String, tip: String, cb: Callable, sz: Vector2 = Vector2(52, 52)) -> Button:
 	var b := UI.button(t, cb, "", sz)
@@ -435,12 +435,12 @@ func _line(ry: float) -> String:
 		var cat := "bond" if ry < 0.32 and int(Game.hero(id).get("bond", 0)) >= 3 else ("greet" if ry < 0.32 else ("tap" if ry < 0.7 else "hurt"))
 		return Game.voice(id, cat)
 	if Game.is_tamed(id):
-		var p_idx := 3 if ry < 0.32 else (1 if ry < 0.55 else 2)
+		var p_idx := (3 if randf() < 0.75 else 0) if ry < 0.32 else (randi() % 3)
 		return Game.pet_voice(id, p_idx)
 	if ry < 0.32:
-		return Game.pet_voice(id, 3)
+		return Game.pet_voice(id, 3 if randf() < 0.75 else 0)
 	elif ry < 0.7:
-		return Game.pet_voice(id, 1 + randi() % 2)
+		return Game.pet_voice(id, randi() % 3)
 	return Game.voice(id, "hurt" if randf() < 0.65 else "ko")
 
 func _pat() -> void:

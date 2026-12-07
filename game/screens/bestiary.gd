@@ -180,7 +180,7 @@ func _render() -> void:
 		btn.pressed.connect(func():
 			Game.sfx("ui_click")
 			_sel = eid
-			Game.pet_voice(eid, 0)
+			Game.enemy_random_voice(eid)
 			_render())
 		_grid.add_child(btn)
 	_render_detail()
@@ -421,14 +421,14 @@ func _react(ry: float) -> void:
 	fl.tween_property(_art, "self_modulate", Color(1.3, 1.15, 1.2), 0.08)
 	fl.tween_property(_art, "self_modulate", Color.WHITE, 0.3)
 	if Game.is_tamed(_sel):
-		var p_idx := 3 if ry < 0.35 else (1 if ry < 0.55 else 2)
+		var p_idx := (3 if randf() < 0.75 else 0) if ry < 0.35 else (randi() % 3)
 		main.toast("%s: \"%s\"" % [DB.name_of(_sel), Game.pet_voice(_sel, p_idx)], Color("#ff8fb8"))
 	else:
 		var line := ""
 		if ry < 0.35:
-			line = Game.pet_voice(_sel, 3)
+			line = Game.pet_voice(_sel, 3 if randf() < 0.75 else 0)
 		elif ry < 0.7:
-			line = Game.pet_voice(_sel, 1 + randi() % 2)
+			line = Game.pet_voice(_sel, randi() % 3)
 		else:
 			line = Game.voice(_sel, "hurt" if randf() < 0.65 else "ko")
 		if Game.kills_of(_sel) > 0 and line != "":

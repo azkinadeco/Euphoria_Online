@@ -79,8 +79,8 @@ VV_PITCH_RESTORE = {
 CHARACTER_VOICE_MAP = {
     # --- 46 HEROES (100% Female Anime JP) ---
     "shina":    {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.04, "pitch": 2},
-    "xylia":    {"voiceId": "anime-momo-imut",       "vv": 1,  "speed": 1.06, "pitch": 4},  # Imut (Zundamon Manis)
-    "micca":    {"voiceId": "anime-momo-imut",       "vv": 43, "speed": 1.08, "pitch": 4},
+    "xylia":    {"voiceId": "anime-lilith-menggoda", "vv": 66, "speed": 0.95, "pitch": 2},  # Menggoda (Lilith)
+    "micca":    {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.96, "pitch": 3},  # Dingin (Rei)
     "cthollia": {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.96, "pitch": 2},
     "valeria":  {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.06, "pitch": 3},  # Ceria (Kasukabe Tsumugi)
     "eropatra": {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.95, "pitch": 2},  # Dewasa (Kyushu Sora Dewasa)
@@ -95,7 +95,7 @@ CHARACTER_VOICE_MAP = {
     "eurnipha": {"voiceId": "anime-lilith-menggoda", "vv": 15, "speed": 0.94, "pitch": 2},
     "rumi":     {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.96, "pitch": 2},  # Dewasa (Mochiko-san Dewasa)
     "mora":     {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.95, "pitch": 2},
-    "abadonia": {"voiceId": "anime-reina-dewasa",    "vv": 30, "speed": 0.96, "pitch": 2},
+    "abadonia": {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.94, "pitch": 2},  # Dingin (Rei)
     "aqua":     {"voiceId": "anime-hina-ceria",      "vv": 69, "speed": 1.04, "pitch": 3},
     "atalanta": {"voiceId": "anime-hina-ceria",      "vv": 73, "speed": 1.12, "pitch": 2},
     "kali":     {"voiceId": "anime-reina-dewasa",    "vv": 77, "speed": 0.96, "pitch": 2},
@@ -117,7 +117,7 @@ CHARACTER_VOICE_MAP = {
     "tamo":     {"voiceId": "anime-reina-dewasa",    "vv": 15, "speed": 0.96, "pitch": 2},
     "aura":     {"voiceId": "anime-akane-kasar",     "vv": 2,  "speed": 1.02, "pitch": 2},
     "fuji":     {"voiceId": "anime-yui-lembut",      "vv": 16, "speed": 0.96, "pitch": 2},
-    "kyra":     {"voiceId": "anime-rika-marah",      "vv": 73, "speed": 1.02, "pitch": 2},
+    "kyra":     {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.04, "pitch": 2},  # Tsundere (Akane)
     "sharas":   {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.06, "pitch": 2},
     "toka":     {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.10, "pitch": 3},
     "tora":     {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.98, "pitch": 2},
@@ -303,10 +303,13 @@ def save_report(rep):
         json.dump(rep, f, ensure_ascii=False, indent=2)
 
 
-def synthesize_line(cid, cat, jp_text, vcfg, rep):
+def synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=True):
     """Synthesize a single line following strict provider priority:
-    gemini-tts -> freetts-api -> voicevox."""
+    gemini-tts -> freetts-api -> (voicevox only if allow_voicevox=True)."""
     provider = rep.get("active_provider", "gemini-tts")
+    if not allow_voicevox and provider == "voicevox":
+        provider = "freetts-api"
+        rep["active_provider"] = "freetts-api"
     voice_id = vcfg["voiceId"]
     vv_id = vcfg["vv"]
     speed = vcfg.get("speed", 1.0)
@@ -318,6 +321,7 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep):
     if cat == "ko":
         speed = max(0.78, round(speed * 0.92, 2))
 
+    freetts_retries = 0
     while True:
         payload = {
             "text": jp_text,
@@ -348,6 +352,14 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep):
                 save_report(rep)
                 continue
             elif provider == "freetts-api":
+                if not allow_voicevox:
+                    freetts_retries += 1
+                    if freetts_retries <= 3:
+                        wait_s = 3 * freetts_retries
+                        print(f"  [!] FreeTTS error at {cid}_{cat} ({err_msg}), retrying in {wait_s}s ({freetts_retries}/3)...", flush=True)
+                        time.sleep(wait_s)
+                        continue
+                    raise RuntimeError(f"FreeTTS failed after retries at {cid}_{cat} and --no-voicevox is set: {err_msg}")
                 event = f"FreeTTS error/limit at {cid}_{cat} ({err_msg}) -> switching to voicevox"
                 print("  [!]", event, flush=True)
                 rep["quota_events"].append({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": event, "char": cid, "cat": cat})
@@ -379,6 +391,14 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep):
         if provider == "freetts-api":
             if ("FreeTTS" in model or "Neural Turbo" in model) and "429" not in fb:
                 return audio_url, model, "freetts", ("FreeTTS" in model)
+            if not allow_voicevox:
+                freetts_retries += 1
+                if freetts_retries <= 3:
+                    wait_s = 4 * freetts_retries
+                    print(f"  [!] FreeTTS fallback/limit at {cid}_{cat} ({fb or model}), retrying in {wait_s}s ({freetts_retries}/3)...", flush=True)
+                    time.sleep(wait_s)
+                    continue
+                raise RuntimeError(f"FreeTTS unavailable at {cid}_{cat} ({fb or model}) and --no-voicevox is set.")
             event = f"FreeTTS quota exhausted at {cid}_{cat} (notice: {fb or model}) -> switching to voicevox"
             print("  [!]", event, flush=True)
             rep["quota_events"].append({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": event, "char": cid, "cat": cat})
@@ -427,6 +447,7 @@ def main():
     args = sys.argv[1:]
     group = "all"
     force = False
+    allow_voicevox = True
     only_chars = set()
 
     i = 0
@@ -436,6 +457,9 @@ def main():
             i += 2
         elif args[i] == "--force":
             force = True
+            i += 1
+        elif args[i] == "--no-voicevox":
+            allow_voicevox = False
             i += 1
         elif args[i] == "--reset-provider" and i + 1 < len(args):
             rep = load_report()
@@ -464,7 +488,7 @@ def main():
 
         vcfg = CHARACTER_VOICE_MAP.get(cid, {"voiceId": "anime-yui-lembut", "vv": 0, "speed": 1.0, "pitch": 2})
         t0 = time.time()
-        audio_url, model, engine_key, is_freetts = synthesize_line(cid, cat, jp_text, vcfg, rep)
+        audio_url, model, engine_key, is_freetts = synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=allow_voicevox)
 
         pitch_factor = VV_PITCH_RESTORE.get(vcfg["vv"], 1.0) if engine_key == "voicevox" else 1.0
         full_url = audio_url if audio_url.startswith("http") else f"{VOICELAB_BASE}{audio_url}"

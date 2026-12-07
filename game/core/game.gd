@@ -625,11 +625,18 @@ func pet_voice(id: String, slot: int) -> String:
 	voice(id, DB.pet_voice_cat(id, slot))
 	return DB.pet_line(id, slot)
 
+## Plays a random enemy interaction voice clip (so initial clicks don't always play greet / "nandeska").
+func enemy_random_voice(id: String) -> String:
+	var r := randi() % 6
+	if r < 5:
+		return pet_voice(id, r)
+	return voice(id, "hurt" if randf() < 0.65 else "ko")
+
 ## Plays an enemy secretary lobby voice clip and returns its English line.
 func enemy_lobby_voice(id: String, tamed: bool) -> String:
 	if tamed:
 		return pet_voice(id, randi() % 4)
-	voice(id, DB.pet_voice_cat(id, 0))
+	voice(id, DB.pet_voice_cat(id, randi() % 5))
 	return DB.enemy_lobby_line(id, false)
 
 func notify(text: String, color: Color = Color("#ffd479")) -> void:

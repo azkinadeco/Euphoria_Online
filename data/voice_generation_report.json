@@ -1,5 +1,5 @@
 {
-  "active_provider": "voicevox",
+  "active_provider": "freetts-api",
   "quota_events": [
     {
       "time": "2026-11-26T21:05:13",
@@ -24,6 +24,12 @@
       "event": "FreeTTS quota exhausted at valeria_win (notice: Google Neural TTS (Fallback)) -> switching to voicevox",
       "char": "valeria",
       "cat": "win"
+    },
+    {
+      "time": "2026-12-07T18:03:10",
+      "event": "Gemini TTS quota exhausted at xylia_tap (notice: Gemini gagal merespons — otomatis pindah ke cadangan.) -> switching to freetts-api",
+      "char": "xylia",
+      "cat": "tap"
     }
   ],
   "completed": {
@@ -111,161 +117,161 @@
       "group": "hero",
       "char": "xylia",
       "cat": "greet",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "Gemini 2.5 Flash TTS (Zephyr)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Gemini 2.5 Flash TTS (Callirrhoe)",
       "engine_key": "gemini",
-      "sec": 5.29
+      "sec": 22.83
     },
     "xylia_tap": {
       "group": "hero",
       "char": "xylia",
       "cat": "tap",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "Gemini 2.5 Flash TTS (Zephyr)",
-      "engine_key": "gemini",
-      "sec": 3.94
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
+      "engine_key": "freetts",
+      "sec": 32.42
     },
     "xylia_bond": {
       "group": "hero",
       "char": "xylia",
       "cat": "bond",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 5.72
+      "sec": 1.56
     },
     "xylia_skill": {
       "group": "hero",
       "char": "xylia",
       "cat": "skill",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 4.01
+      "sec": 1.71
     },
     "xylia_win": {
       "group": "hero",
       "char": "xylia",
       "cat": "win",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 4.16
+      "sec": 1.59
     },
     "xylia_summon": {
       "group": "hero",
       "char": "xylia",
       "cat": "summon",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 3.91
+      "sec": 1.39
     },
     "xylia_hurt": {
       "group": "hero",
       "char": "xylia",
       "cat": "hurt",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 5.24
+      "sec": 1.33
     },
     "xylia_ko": {
       "group": "hero",
       "char": "xylia",
       "cat": "ko",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 1,
-      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "voiceId": "anime-lilith-menggoda",
+      "voicevoxSpeakerId": 66,
+      "engine": "Neural Turbo v2.5 (Zero-Watermark)",
       "engine_key": "freetts",
-      "sec": 5.15
+      "sec": 1.43
     },
     "micca_greet": {
       "group": "hero",
       "char": "micca",
       "cat": "greet",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 15.94
+      "sec": 5.62
     },
     "micca_tap": {
       "group": "hero",
       "char": "micca",
       "cat": "tap",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 10.47
+      "sec": 4.45
     },
     "micca_bond": {
       "group": "hero",
       "char": "micca",
       "cat": "bond",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 6.49
+      "sec": 4.2
     },
     "micca_skill": {
       "group": "hero",
       "char": "micca",
       "cat": "skill",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 5.99
+      "sec": 3.67
     },
     "micca_win": {
       "group": "hero",
       "char": "micca",
       "cat": "win",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 4.13
+      "sec": 4.14
     },
     "micca_summon": {
       "group": "hero",
       "char": "micca",
       "cat": "summon",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 4.41
+      "sec": 4.7
     },
     "micca_hurt": {
       "group": "hero",
       "char": "micca",
       "cat": "hurt",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 4.9
+      "sec": 3.83
     },
     "micca_ko": {
       "group": "hero",
       "char": "micca",
       "cat": "ko",
-      "voiceId": "anime-momo-imut",
-      "voicevoxSpeakerId": 43,
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
       "engine": "FreeTTS Neural API (2,250+ Voices)",
       "engine_key": "freetts",
-      "sec": 5.22
+      "sec": 4.72
     },
     "cthollia_greet": {
       "group": "hero",
@@ -1391,81 +1397,81 @@
       "group": "hero",
       "char": "abadonia",
       "cat": "greet",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 4.66
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.48
     },
     "abadonia_tap": {
       "group": "hero",
       "char": "abadonia",
       "cat": "tap",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 2.98
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 6.7
     },
     "abadonia_bond": {
       "group": "hero",
       "char": "abadonia",
       "cat": "bond",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 3.19
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 34.53
     },
     "abadonia_skill": {
       "group": "hero",
       "char": "abadonia",
       "cat": "skill",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 2.69
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.03
     },
     "abadonia_win": {
       "group": "hero",
       "char": "abadonia",
       "cat": "win",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 2.21
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 3.9
     },
     "abadonia_summon": {
       "group": "hero",
       "char": "abadonia",
       "cat": "summon",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 5.08
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 3.9
     },
     "abadonia_hurt": {
       "group": "hero",
       "char": "abadonia",
       "cat": "hurt",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 1.19
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 3.83
     },
     "abadonia_ko": {
       "group": "hero",
       "char": "abadonia",
       "cat": "ko",
-      "voiceId": "anime-reina-dewasa",
-      "voicevoxSpeakerId": 30,
-      "engine": "VOICEVOX Lokal (Speaker #30)",
-      "engine_key": "voicevox",
-      "sec": 2.05
+      "voiceId": "anime-rei-sedih",
+      "voicevoxSpeakerId": 25,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.31
     },
     "aqua_greet": {
       "group": "hero",
@@ -2273,9 +2279,9 @@
       "cat": "greet",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 7.49
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 5.02
     },
     "kara_tap": {
       "group": "hero",
@@ -2283,9 +2289,9 @@
       "cat": "tap",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 4.28
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.2
     },
     "kara_bond": {
       "group": "hero",
@@ -2293,9 +2299,9 @@
       "cat": "bond",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 4.97
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.9
     },
     "kara_skill": {
       "group": "hero",
@@ -2303,9 +2309,9 @@
       "cat": "skill",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 2.64
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.24
     },
     "kara_win": {
       "group": "hero",
@@ -2313,9 +2319,9 @@
       "cat": "win",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 3.0
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 31.89
     },
     "kara_summon": {
       "group": "hero",
@@ -2323,9 +2329,9 @@
       "cat": "summon",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 5.58
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.7
     },
     "kara_hurt": {
       "group": "hero",
@@ -2333,9 +2339,9 @@
       "cat": "hurt",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 1.27
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 3.94
     },
     "kara_ko": {
       "group": "hero",
@@ -2343,9 +2349,9 @@
       "cat": "ko",
       "voiceId": "anime-reina-dewasa",
       "voicevoxSpeakerId": 23,
-      "engine": "VOICEVOX Lokal (Speaker #23)",
-      "engine_key": "voicevox",
-      "sec": 2.88
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.89
     },
     "mei_greet": {
       "group": "hero",
@@ -3151,81 +3157,81 @@
       "group": "hero",
       "char": "kyra",
       "cat": "greet",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 5.31
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.62
     },
     "kyra_tap": {
       "group": "hero",
       "char": "kyra",
       "cat": "tap",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 4.68
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.4
     },
     "kyra_bond": {
       "group": "hero",
       "char": "kyra",
       "cat": "bond",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 3.95
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 5.0
     },
     "kyra_skill": {
       "group": "hero",
       "char": "kyra",
       "cat": "skill",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 2.76
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.25
     },
     "kyra_win": {
       "group": "hero",
       "char": "kyra",
       "cat": "win",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 4.88
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.82
     },
     "kyra_summon": {
       "group": "hero",
       "char": "kyra",
       "cat": "summon",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 5.53
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 4.49
     },
     "kyra_hurt": {
       "group": "hero",
       "char": "kyra",
       "cat": "hurt",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 2.17
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 42.48
     },
     "kyra_ko": {
       "group": "hero",
       "char": "kyra",
       "cat": "ko",
-      "voiceId": "anime-rika-marah",
-      "voicevoxSpeakerId": 73,
-      "engine": "VOICEVOX Lokal (Speaker #73)",
-      "engine_key": "voicevox",
-      "sec": 1.91
+      "voiceId": "anime-akane-kasar",
+      "voicevoxSpeakerId": 6,
+      "engine": "FreeTTS Neural API (2,250+ Voices)",
+      "engine_key": "freetts",
+      "sec": 3.61
     },
     "sharas_greet": {
       "group": "hero",
@@ -6729,8 +6735,8 @@
     }
   },
   "counts_by_engine": {
-    "gemini": 8,
-    "freetts": 76,
+    "gemini": 9,
+    "freetts": 115,
     "voicevox": 1029
   }
 }
