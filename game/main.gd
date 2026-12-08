@@ -332,21 +332,26 @@ func _when_clear(cb: Callable) -> void:
 		return
 	cb.call()
 
+func promo_skin_entry() -> Dictionary:
+	var cands: Array = DB.wardrobe_entries().filter(func(e): return not bool(e.get("event", false)) and not Game.skin_unlocked(str(e["hero"]), int(e["idx"])))
+	if cands.is_empty():
+		return {}
+	return cands[Game.day_key() % cands.size()]
+
 ## The skin on offer: a gem-buyable special skin the player does not own yet (rotates daily).
 func promo_skin() -> String:
-	var ids: Array = DB.SPECIAL_SKINS.keys().filter(func(h): return DB.special_index(h) >= 0 and not DB.EVENT_SKINS.has(h) and not Game.skin_unlocked(h, DB.special_index(h)))
-	if ids.is_empty():
-		return ""
-	return ids[Game.day_key() % ids.size()]
+	var e := promo_skin_entry()
+	return str(e.get("hero", ""))
 
 ## Full-screen "NEW SKIN" offer: the skin's art, its name and bonus, GET IT (→ Wardrobe) or close.
 func show_skin_promo() -> void:
-	var hid := promo_skin()
-	if hid == "":
+	var pe := promo_skin_entry()
+	if pe.is_empty():
 		return
+	var hid := str(pe["hero"])
 	Game.s["promo_day"] = Game.day_key()
 	Game.mark_dirty()
-	var idx := DB.special_index(hid)
+	var idx := int(pe["idx"])
 	var col := DB.theme_color(hid)
 	var layer := Control.new()
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -406,7 +411,7 @@ func show_skin_promo() -> void:
 	tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	tag.add_child(UI.margin(UI.label("✦ NEW SKIN ✦", 13, Color.WHITE, 2), 10, 3, 10, 3))
 	v.add_child(tag)
-	var nm := UI.label(str(DB.SPECIAL_SKINS[hid]).to_upper(), 36, UI.GOLD, 0)
+	var nm := UI.label(str(pe["name"]).to_upper(), 36, UI.GOLD, 0)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.add_theme_color_override("font_outline_color", col.darkened(0.8))
 	nm.add_theme_constant_override("outline_size", 10)
@@ -425,7 +430,7 @@ func show_skin_promo() -> void:
 	v.add_child(bt)
 	var get_b := UI.button("GET IT ▶", func():
 		close_popup(layer)
-		go("wardrobe", {"hero": hid}), "GoldButton", Vector2(200, 54))
+		go("wardrobe", {"key": str(pe["key"]), "hero": hid, "idx": idx}), "GoldButton", Vector2(200, 54))
 	bt.add_child(get_b)
 	var pt := get_b.create_tween().set_loops()
 	pt.tween_property(get_b, "modulate", Color(1.2, 1.15, 1.05), 0.6)
@@ -1267,8 +1272,11 @@ func dialogue(lines: Array, done: Callable = Callable(), bg: String = "", compac
 func talk(id: String) -> void:
 	var lines := Game.start_talk(id)
 	if lines.is_empty():
-		toast("No talks left today. Come back tomorrow!", UI.MUTED)
-		return
+		if not Game.owns(id):
+			toast("Recruit this hero first!", UI.MUTED)
+			return
+		# Daily rewarded talks used up: still allow her personal interactive click dialogue!
+		lines = Game.hero_interact_dialogue(id)
 	dialogue(lines, Callable(), DB.hero_bg_key(id) if DB.has_hero_bg(id) else "")
 
 # ---------------------------------------------------------------- bond level up celebration

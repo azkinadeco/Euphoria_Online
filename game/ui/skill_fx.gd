@@ -78,6 +78,14 @@ func vortex(pos: Vector2, color: Color, size: float = 90.0, delay: float = 0.0) 
 func death(pos: Vector2, size: float = 50.0) -> void:
 	_add("death", pos, Color(0.7, 0.4, 1.0), size, 0.8)
 
+## Melee dash motion ribbon & speed-line wake from `from` to `to`.
+func dash_trail(from: Vector2, to: Vector2, color: Color, width: float = 26.0, delay: float = 0.0) -> void:
+	_add("dash_trail", from, color, width, 0.42, delay, {"to": to})
+
+## Ranged arcing elemental bolt/orb with glowing multi-segment comet ribbon wake.
+func projectile_trail(from: Vector2, to: Vector2, color: Color, size: float = 20.0, arc_h: float = 34.0, delay: float = 0.0) -> void:
+	_add("proj_trail", from, color, size, 0.34, delay, {"to": to, "arc": arc_h})
+
 # ------------------------------------------------------------------ drawing
 
 func _draw() -> void:
@@ -305,3 +313,66 @@ func _draw_death(f: Dictionary, p: float) -> void:
 	for v in f["parts"]:
 		var q: Vector2 = f["pos"] + Vector2(cos(v.x) * s * 0.5 * v.y, -p * s * 2.0 * v.z)
 		draw_circle(q, 4.0 * (1.0 - p), _c(c, 1.0 - p))
+
+func _draw_dash_trail(f: Dictionary, p: float) -> void:
+	var c: Color = f["color"]
+	var from: Vector2 = f["pos"]
+	var to: Vector2 = f["to"]
+	var w: float = f["size"]
+	var head_t := clampf(p * 2.6, 0.0, 1.0)
+	var tail_t := clampf((p - 0.18) * 1.35, 0.0, 1.0)
+	var fade := 1.0 - clampf((p - 0.35) / 0.65, 0.0, 1.0)
+	if head_t > tail_t:
+		var segs := 10
+		for i in segs:
+			var t0 := lerpf(tail_t, head_t, float(i) / float(segs))
+			var t1 := lerpf(tail_t, head_t, float(i + 1) / float(segs))
+			var k := float(i + 1) / float(segs)
+			var p0 := from.lerp(to, t0)
+			var p1 := from.lerp(to, t1)
+			draw_line(p0, p1, _c(c, 0.34 * k * fade), w * (0.4 + 0.9 * k), true)
+			draw_line(p0, p1, _c(c.lightened(0.45), 0.72 * k * fade), w * (0.18 + 0.38 * k), true)
+			draw_line(p0, p1, _c(Color.WHITE, 0.85 * k * fade), maxf(1.5, w * 0.14 * k), true)
+	var dir := (to - from).normalized()
+	var perp := dir.orthogonal()
+	for i in 6:
+		var v: Vector3 = f["parts"][i]
+		var st := clampf(head_t - 0.12 * i, 0.0, 1.0)
+		var sp := from.lerp(to, st) + perp * sin(v.x) * w * 0.85
+		draw_line(sp - dir * (18.0 + 16.0 * v.y), sp, _c(c.lightened(0.5), 0.65 * fade), 2.2, true)
+
+func _arc_pt(from: Vector2, to: Vector2, arc_h: float, t: float) -> Vector2:
+	return from.lerp(to, t) + Vector2(0.0, -sin(t * PI) * arc_h)
+
+func _draw_proj_trail(f: Dictionary, p: float) -> void:
+	var c: Color = f["color"]
+	var from: Vector2 = f["pos"]
+	var to: Vector2 = f["to"]
+	var s: float = f["size"]
+	var arc_h: float = float(f.get("arc", 32.0))
+	var flight := clampf(p / 0.76, 0.0, 1.0)
+	var tail_start := clampf(flight - 0.55 * (1.0 - maxf(0.0, p - 0.76) * 3.5), 0.0, flight)
+	var fade := 1.0 - maxf(0.0, (p - 0.72) / 0.28)
+	var segs := 12
+	if flight > tail_start + 0.005:
+		for i in segs:
+			var t0 := lerpf(tail_start, flight, float(i) / float(segs))
+			var t1 := lerpf(tail_start, flight, float(i + 1) / float(segs))
+			var k := float(i + 1) / float(segs)
+			var p0 := _arc_pt(from, to, arc_h, t0)
+			var p1 := _arc_pt(from, to, arc_h, t1)
+			draw_line(p0, p1, _c(c, 0.36 * k * fade), s * (0.35 + 0.85 * k), true)
+			draw_line(p0, p1, _c(c.lightened(0.45), 0.85 * k * fade), s * (0.16 + 0.38 * k), true)
+			draw_line(p0, p1, _c(Color.WHITE, 0.9 * k * fade), maxf(1.5, s * 0.14 * k), true)
+	for i in 8:
+		var v: Vector3 = f["parts"][i]
+		var kt := clampf(flight - float(i) * 0.065, 0.0, 1.0)
+		if kt <= 0.01:
+			continue
+		var mp := _arc_pt(from, to, arc_h, kt) + Vector2(cos(v.x + p * 8.0), sin(v.x + p * 8.0)) * (s * 0.45 * (1.0 - kt * 0.4))
+		draw_circle(mp, maxf(1.5, s * 0.15 * v.z * fade), _c(c.lightened(0.5), 0.7 * fade))
+	if flight < 1.0:
+		var head := _arc_pt(from, to, arc_h, flight)
+		draw_circle(head, s * 0.52, _c(c, 0.5 * fade))
+		draw_circle(head, s * 0.32, _c(c.lightened(0.45), 0.9 * fade))
+		draw_circle(head, s * 0.17, _c(Color.WHITE, 0.98 * fade))

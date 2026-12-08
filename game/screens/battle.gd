@@ -286,9 +286,14 @@ func _show_unit_info(uid: int) -> void:
 	lh.add_child(UI.label("Lv.%d  %s" % [int(u["level"]), "★".repeat(int(u.get("star", 1)))], 13, UI.GOLD, 2))
 	if u.get("boss", false):
 		lh.add_child(UI.label("BOSS", 12, Color("#ff6b7d"), 2))
+	if DB.ENEMIES.has(DB.base_id(id)):
+		var tc := DB.enemy_tier_color(id)
+		var tchip := UI.styled_panel(Color(tc, 0.22), tc.lightened(0.25), 6, 1, 0)
+		tchip.add_child(UI.margin(UI.label(DB.enemy_tier_name(id).to_upper(), 10, tc.lightened(0.4), 2), 6, 1, 6, 1))
+		lh.add_child(tchip)
 	var chip := UI.styled_panel(Color(rcol, 0.2), rcol, 8, 1, 0)
 	chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	chip.add_child(UI.margin(UI.label("%s  ·  %s" % [ri[0], DB.role_of(id)], 12, rcol.lightened(0.2), 2), 8, 2, 8, 2))
+	chip.add_child(UI.margin(UI.label(str(ri[0]), 12, rcol.lightened(0.2), 2), 8, 2, 8, 2))
 	tv.add_child(chip)
 	root.add_child(UI.wrap_label(str(ri[2]), 13, UI.TEXT))
 	# live HP from the bar on the board, plus ATK / DEF
@@ -601,15 +606,17 @@ func _play_action(e: Dictionary, group: Array) -> void:
 	_update_order_strip(uid)
 	_show_arrow(uid)
 	var sk: Dictionary = u["skill"]
-	var shape := str(sk.get("shape", "single"))
-	var aim := str(sk.get("aim", "front"))
+	var is_basic := bool(e.get("basic", false))
+	var shape := str(e.get("shape", sk.get("shape", "single")))
+	var aim := str(e.get("aim", sk.get("aim", "front")))
+	var atk_range := str(e.get("range", DB.attack_range(u["id"])))
 	var elem: String = u["elem"]
 	var ec: Color = DB.ELEMENT_COLOR.get(elem, Color.WHITE)
-	var melee: bool = DB.role_of(u["id"]) in MELEE_ROLES and shape in ["single", "pierce", "square", "cross"] and aim != "ally_all"
+	var melee: bool = atk_range == "melee" and aim != "ally_all"
 	var dashed := false
 	if not _skip and v:
 		_fx.speed = _speed
-		_banner_label.text = "%s%s" % [e["skill"], ("  Lv.%d" % int(u.get("skill_lv", 1))) if int(u.get("skill_lv", 1)) > 1 else ""]
+		_banner_label.text = "%s%s" % [e["skill"], ("  Lv.%d" % int(u.get("skill_lv", 1))) if (not is_basic and int(u.get("skill_lv", 1)) > 1) else ""]
 		_banner_who.text = DB.name_of(u["id"]).to_upper()
 		_banner_label.add_theme_color_override("font_color", UI.GOLD if u["side"] == 0 else Color("#ff8a9a"))
 		_banner_face.texture = DB.face(u["id"])
@@ -636,8 +643,8 @@ func _play_action(e: Dictionary, group: Array) -> void:
 		board.highlights = hl
 		var me := _unit_center(v)
 		_fx.aura(me + Vector2(0, v.size.y * 0.3), (DB.evo_color(int(u.get("evo", 0))) if int(u.get("evo", 0)) < 4 else Color("#6a2cff")) if int(u.get("evo", 0)) >= 2 else ec, v.size.x * (0.75 if int(u.get("evo", 0)) >= 2 else 0.55))
-		var ult: bool = u["side"] == 0 and not u["boss"] and DB.rarity_at_least(u["id"], "SSR") and not _ult_seen.has(u["id"])
-		if not bool(Game.s["settings"].get("skip_cutin", false)) and (ult or u["boss"] or shape in ["all", "square", "x"]):
+		var ult: bool = not is_basic and u["side"] == 0 and not u["boss"] and DB.rarity_at_least(u["id"], "SSR") and not _ult_seen.has(u["id"])
+		if not is_basic and not bool(Game.s["settings"].get("skip_cutin", false)) and (ult or u["boss"] or shape in ["all", "square", "x"]):
 			var cd := _ultimate(u) if ult else (0.7 if _cut_in(u) else 0.0)
 			if cd > 0.0:
 				_punch(1.05)
@@ -652,12 +659,16 @@ func _play_action(e: Dictionary, group: Array) -> void:
 		if not is_inside_tree():
 			return
 		if melee and e.has("target") and _views.has(e["target"]):
-			# dash in front of the target, strike, come back later
+			# dash in front of the target leaving afterimage & ribbon trail, strike, come back later
 			var tv: UnitView = _views[e["target"]]
 			dashed = true
 			v.z_index = 40
 			_bsfx("dash")
+			var start_c := _unit_center(v)
 			var dest := tv.global_position + Vector2(-tv.size.x * 0.55 * dir, tv.size.y * 0.05)
+			var dest_c := dest - _fx_layer.get_global_rect().position + v.size * Vector2(0.5, 0.55)
+			_fx.dash_trail(start_c, dest_c, ec, v.size.x * 0.34)
+			_spawn_dash_ghosts(v, v.global_position, dest, ec)
 			var tw := v.create_tween()
 			tw.tween_property(v, "global_position", dest, 0.22 / _speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			await _wait(0.22)
@@ -669,23 +680,28 @@ func _play_action(e: Dictionary, group: Array) -> void:
 			sw.tween_property(v.sprite, "rotation", 0.0, 0.1 / _speed)
 			_bsfx("slash")
 		else:
-			# caster: rise + glow, then release
+			# ranged attacker / support: recoil/rise + elemental charge ring, then release projectile trail
 			_bsfx("cast" if aim != "ally_all" else "buff")
+			var step_vec := Vector2(18 * dir, -18) if (atk_range == "melee" and aim == "ally_all") else Vector2(-10 * dir if is_basic else 14 * dir, -12)
+			if atk_range == "melee" and aim == "ally_all":
+				_fx.dash_trail(_unit_center(v), _unit_center(v) + Vector2(38 * dir, -12), ec, v.size.x * 0.28)
+			else:
+				_vfx_circle(v, ec, 0.78 if is_basic else 1.0)
 			var tw := v.create_tween()
-			tw.tween_property(v, "position", _home[uid] + Vector2(16 * dir, -14), 0.18 / _speed).set_trans(Tween.TRANS_QUAD)
+			tw.tween_property(v, "position", _home[uid] + step_vec, 0.18 / _speed).set_trans(Tween.TRANS_QUAD)
 			tw.parallel().tween_property(v.sprite, "scale", Vector2(1.12, 1.12), 0.18 / _speed)
 			v.flash(Color(1.6, 1.6, 1.6))
-			await _wait(0.25)
+			await _wait(0.22 if is_basic else 0.25)
 			if not is_inside_tree():
 				return
 		_skill_fx(u, e, ec, melee)
-		if _speed <= 2.0 and (u["boss"] or randf() < 0.6):
+		if not is_basic and _speed <= 2.0 and (u["boss"] or randf() < 0.6):
 			Game.voice(u["id"], "skill")
 		_bsfx(ELEMENT_SFX.get(elem, "hit") if aim != "ally_all" else "heal")
-		await _wait(0.18 if melee else 0.3)
+		await _wait(0.18 if melee else 0.28)
 		if not is_inside_tree():
 			return
-		if shape in ["all", "square", "x"] or u["boss"]:
+		if not is_basic and (shape in ["all", "square", "x"] or u["boss"]):
 			_screen_flash(Color(ec.r, ec.g, ec.b, 0.22))
 	var crit_any := false
 	_stack.clear()
@@ -725,7 +741,7 @@ func _play_action(e: Dictionary, group: Array) -> void:
 			"cleanse":
 				var cv: UnitView = _views.get(g["uid"])
 				if cv:
-					for k in ["BURN", "STUN", "DEF ▼", "SILENCE", "HEAL ▼"]:
+					for k in ["BURN", "STUN", "DEF ▼", "ATK ▼", "SILENCE", "HEAL ▼"]:
 						cv.remove_status(k)
 					_float_text(g["uid"], "CLEANSE", Color("#9fe3ff"), 16, Vector2(0, -14))
 			"enrage":
@@ -738,7 +754,7 @@ func _play_action(e: Dictionary, group: Array) -> void:
 					sv.add_status(str(g["kind"]))
 				if str(g["kind"]) in ["ATK ▲", "SHIELD"]:
 					_bsfx("buff")
-				elif str(g["kind"]) in ["DEF ▼", "BURN", "STUN"]:
+				elif str(g["kind"]) in ["DEF ▼", "ATK ▼", "BURN", "STUN"]:
 					_bsfx("debuff")
 	if not _skip and group.size() > 0:
 		_bsfx("crit" if crit_any else "hit")
@@ -771,30 +787,65 @@ func _play_action(e: Dictionary, group: Array) -> void:
 	_banner.create_tween().tween_property(_banner, "modulate:a", 0.0, 0.15)
 	await _wait(0.12 + (0.15 if dashed else 0.0))
 
-## Element + area-shape animation for a skill.
+## Element + area-shape + attack-trail animation for Basic Attacks and Skills.
 func _skill_fx(u: Dictionary, e: Dictionary, ec: Color, melee: bool) -> void:
 	var sk: Dictionary = u["skill"]
-	var shape := str(sk.get("shape", "single"))
+	var is_basic := bool(e.get("basic", false))
+	var shape := str(e.get("shape", sk.get("shape", "single")))
+	var aim := str(e.get("aim", sk.get("aim", "front")))
+	var atk_range := str(e.get("range", DB.attack_range(u["id"])))
 	var elem: String = u["elem"]
 	var side: int = e["target_side"]
 	var board: GridBoard = _enemy_board if side == 1 else _ally_board
 	var cell_size := board.tile_h() * 0.9
-	if str(sk.get("aim", "")) == "ally_all":
-		for c in e["cells"]:
-			_fx.heal(_cell_pos(side, c), cell_size * 0.6)
-		return
 	var v: UnitView = _views.get(e["uid"])
-	var me := _unit_center(v)
+	var me := _unit_center(v) if v else Vector2.ZERO
+	if aim == "ally_all":
+		var ci := 0
+		for c in e["cells"]:
+			var cpos := _cell_pos(side, c)
+			if atk_range == "ranged" and v:
+				_fx.projectile_trail(me, cpos, ec.lightened(0.25), 16.0, 38.0, 0.03 * ci)
+			_fx.heal(cpos, cell_size * 0.6)
+			ci += 1
+		return
 	var cells: Array = e["cells"]
+	if cells.is_empty():
+		return
+	# Ranged attacks & skills always launch glowing comet projectile trails from caster to target area!
+	if not melee and v:
+		if shape in ["single", "cross", "x"]:
+			_fx.projectile_trail(me, _cell_pos(side, cells[0]), ec, 22.0 if is_basic else 25.0, 28.0 if is_basic else 40.0)
+			if shape == "single":
+				_vfx_projectile(v, e, ec)
+		elif shape in ["line", "pierce"]:
+			var row_t: int = cells[0].y
+			var far_t := _cell_pos(side, Vector2i(2, row_t))
+			_fx.projectile_trail(me, far_t, ec, 22.0, 18.0)
+		else:
+			var max_trails := mini(cells.size(), 5)
+			for ti in max_trails:
+				_fx.projectile_trail(me, _cell_pos(side, cells[ti]), ec, 18.0, 44.0, 0.04 * ti)
+	elif melee and cells.size() > 0:
+		# Melee strikes always carve a glowing blade/impact slash trail at the strike point
+		var s_ang := -0.6 if u["side"] == 0 else PI + 0.6
+		_fx.slash(_cell_pos(side, cells[0]), ec, cell_size * (0.9 if is_basic else 1.15), s_ang)
+		if is_basic:
+			_fx.slash(_cell_pos(side, cells[0]), ec.lightened(0.3), cell_size * 0.78, s_ang + 1.1, 0.06)
+
 	match shape:
 		"line", "pierce":
 			var row: int = cells[0].y
 			var far := _cell_pos(side, Vector2i(2, row))
 			if not melee:
 				_fx.beam(me, far + (far - me).normalized() * 60.0, ec, 16.0)
+			else:
+				_fx.dash_trail(_cell_pos(side, cells[0]), far, ec, 22.0)
 			for i in cells.size():
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * 0.7, 0.08 * i)
 		"column":
+			if melee and cells.size() >= 2:
+				_fx.dash_trail(_cell_pos(side, cells[0]), _cell_pos(side, cells[-1]), ec, 24.0)
 			for i in cells.size():
 				_fx.pillar(_cell_pos(side, cells[i]), ec, cell_size * 0.7, 0.07 * i)
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * 0.6, 0.07 * i + 0.1)
@@ -808,7 +859,6 @@ func _skill_fx(u: Dictionary, e: Dictionary, ec: Color, melee: bool) -> void:
 					_fx.meteor(_cell_pos(side, cells[i]), ec, cell_size * 0.55, randf_range(0.0, 0.3))
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * 0.6, randf_range(0.0, 0.25) + 0.3)
 		"square":
-			# a rain of meteors on the 2x2
 			for i in cells.size():
 				_fx.meteor(_cell_pos(side, cells[i]), ec, cell_size * 0.6, 0.09 * i)
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * 0.6, 0.09 * i + 0.36)
@@ -820,11 +870,6 @@ func _skill_fx(u: Dictionary, e: Dictionary, ec: Color, melee: bool) -> void:
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * (0.8 if i == 0 else 0.55), 0.1 + 0.05 * i)
 				_fx.debris(_cell_pos(side, cells[i]), ec, cell_size * 0.4, 0.12 + 0.05 * i)
 		_:
-			if not melee and shape == "single":
-				_vfx_projectile(v, e, ec)
-			if melee and cells.size() > 0:
-				# melee: a crescent slash across the target
-				_fx.slash(_cell_pos(side, cells[0]), ec, cell_size * 0.95, -0.6 if u["side"] == 0 else PI + 0.6)
 			for i in cells.size():
 				var big := i == 0
 				_fx.impact(elem, _cell_pos(side, cells[i]), ec, cell_size * (0.85 if big else 0.6), (0.18 if not melee and shape == "single" else 0.0) + 0.06 * i)
@@ -927,6 +972,31 @@ func _vfx_slash(v: UnitView, col: Color, crit: bool) -> void:
 		pt.tween_property(p, "position", p.position + Vector2(cos(ang), sin(ang)) * dist, 0.35 / _speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		pt.tween_property(p, "modulate:a", 0.0, 0.35 / _speed)
 		pt.chain().tween_callback(p.queue_free)
+
+## Translucent elemental afterimage ghosts left along a melee dash path.
+func _spawn_dash_ghosts(v: UnitView, from_global: Vector2, to_global: Vector2, col: Color) -> void:
+	if _skip or v == null or v.sprite == null or v.sprite.texture == null or Game.reduce_fx():
+		return
+	var f0 := _fx_layer.get_global_rect().position
+	for k in 4:
+		var frac := float(k + 1) / 5.0
+		var delay_s := (0.04 * float(k)) / maxf(_speed, 0.5)
+		var gpos := from_global.lerp(to_global, frac) - f0
+		var ghost := TextureRect.new()
+		ghost.texture = v.sprite.texture
+		ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ghost.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ghost.flip_h = v.sprite.flip_h
+		ghost.size = v.sprite.size if v.sprite.size.x > 4 else v.size
+		ghost.position = gpos
+		ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ghost.modulate = Color(col.r * 1.3 + 0.25, col.g * 1.3 + 0.25, col.b * 1.3 + 0.25, 0.0)
+		_fx_layer.add_child(ghost)
+		var gtw := ghost.create_tween()
+		gtw.tween_interval(delay_s)
+		gtw.tween_property(ghost, "modulate:a", 0.45 - k * 0.06, 0.03)
+		gtw.tween_property(ghost, "modulate:a", 0.0, 0.24 / maxf(_speed, 0.5))
+		gtw.tween_callback(ghost.queue_free)
 
 func _vfx_projectile(v: UnitView, e: Dictionary, col: Color) -> void:
 	if _skip or v == null or not e.has("target"):

@@ -1,15 +1,13 @@
 {
- "v": "f165247b",
+ "v": "f3fb5772",
  "packs": [
   {
-   "file": "art_f165247b_00.pck",
-   "bytes": 4857012,
+   "file": "art_f3fb5772_00.pck",
+   "bytes": 2912934,
    "ids": [
     "abadonia",
     "angela",
-    "aqua",
-    "atalanta",
-    "aura"
+    "aqua"
    ],
    "files": [
     "res://art/characters/heroes/abadonia/char/abadonia_char_evo1.png",
@@ -41,7 +39,26 @@
     "res://art/characters/heroes/aqua/sprite/aqua_sprite_evo2.png",
     "res://art/depth/aqua_char_evo1_depth.png",
     "res://art/depth/aqua_char_evo2_depth.png",
-    "res://art/depth/aqua_char_stage2_depth.png",
+    "res://art/depth/aqua_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_01.pck",
+   "bytes": 5229676,
+   "ids": [
+    "asmodea",
+    "atalanta",
+    "aura"
+   ],
+   "files": [
+    "res://art/characters/heroes/asmodea/char/asmodea_char_evo1.png",
+    "res://art/characters/heroes/asmodea/char/asmodea_char_evo2.png",
+    "res://art/characters/heroes/asmodea/char/asmodea_char_stage2.png",
+    "res://art/characters/heroes/asmodea/sprite/asmodea_sprite_evo1.png",
+    "res://art/characters/heroes/asmodea/sprite/asmodea_sprite_stage2.png",
+    "res://art/depth/asmodea_char_evo1_depth.png",
+    "res://art/depth/asmodea_char_evo2_depth.png",
+    "res://art/depth/asmodea_char_stage2_depth.png",
     "res://art/characters/heroes/atalanta/char/atalanta_char_evo1.png",
     "res://art/characters/heroes/atalanta/char/atalanta_char_evo2.png",
     "res://art/characters/heroes/atalanta/char/atalanta_char_evo3.png",
@@ -73,14 +90,76 @@
    ]
   },
   {
-   "file": "art_f165247b_01.pck",
-   "bytes": 4603350,
+   "file": "art_f3fb5772_02.pck",
+   "bytes": 6276082,
    "ids": [
-    "cthollia",
-    "eropatra",
-    "eurnipha"
+    "azazela"
    ],
    "files": [
+    "res://art/characters/heroes/azazela/char/azazela_char_evo1.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_evo1_alt1.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_evo2.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_evo3.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_stage2.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_stage3.png",
+    "res://art/characters/heroes/azazela/char/azazela_char_stage3_alt1.png",
+    "res://art/characters/heroes/azazela/sprite/azazela_sprite_evo1.png",
+    "res://art/characters/heroes/azazela/sprite/azazela_sprite_evo2.png",
+    "res://art/characters/heroes/azazela/sprite/azazela_sprite_stage2.png",
+    "res://art/characters/heroes/azazela/sprite/azazela_sprite_stage3.png",
+    "res://art/depth/azazela_char_evo1_alt1_depth.png",
+    "res://art/depth/azazela_char_evo1_depth.png",
+    "res://art/depth/azazela_char_evo2_depth.png",
+    "res://art/depth/azazela_char_evo3_depth.png",
+    "res://art/depth/azazela_char_stage2_depth.png",
+    "res://art/depth/azazela_char_stage3_alt1_depth.png",
+    "res://art/depth/azazela_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_03.pck",
+   "bytes": 8935300,
+   "ids": [
+    "bellona"
+   ],
+   "files": [
+    "res://art/characters/heroes/bellona/char/bellona_char_evo1.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_evo2.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_evo2_alt1.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_evo3.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_evo4.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_stage2.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_stage3.png",
+    "res://art/characters/heroes/bellona/char/bellona_char_stage3_alt1.png",
+    "res://art/characters/heroes/bellona/sprite/bellona_sprite_evo1.png",
+    "res://art/characters/heroes/bellona/sprite/bellona_sprite_stage2.png",
+    "res://art/characters/heroes/bellona/sprite/bellona_sprite_stage3.png",
+    "res://art/depth/bellona_char_evo1_depth.png",
+    "res://art/depth/bellona_char_evo2_alt1_depth.png",
+    "res://art/depth/bellona_char_evo2_depth.png",
+    "res://art/depth/bellona_char_evo3_depth.png",
+    "res://art/depth/bellona_char_evo4_depth.png",
+    "res://art/depth/bellona_char_stage2_depth.png",
+    "res://art/depth/bellona_char_stage3_alt1_depth.png",
+    "res://art/depth/bellona_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_04.pck",
+   "bytes": 4897156,
+   "ids": [
+    "cassia",
+    "cthollia"
+   ],
+   "files": [
+    "res://art/characters/heroes/cassia/char/cassia_char_evo1.png",
+    "res://art/characters/heroes/cassia/char/cassia_char_stage2.png",
+    "res://art/characters/heroes/cassia/char/cassia_char_stage3.png",
+    "res://art/characters/heroes/cassia/sprite/cassia_sprite_evo1.png",
+    "res://art/characters/heroes/cassia/sprite/cassia_sprite_stage2.png",
+    "res://art/depth/cassia_char_evo1_depth.png",
+    "res://art/depth/cassia_char_stage2_depth.png",
+    "res://art/depth/cassia_char_stage3_depth.png",
     "res://art/characters/heroes/cthollia/char/cthollia_char_evo1.png",
     "res://art/characters/heroes/cthollia/char/cthollia_char_evo1_a.png",
     "res://art/characters/heroes/cthollia/char/cthollia_char_evo1_b.png",
@@ -99,7 +178,20 @@
     "res://art/depth/cthollia_char_evo3_b_depth.png",
     "res://art/depth/cthollia_char_evo3_depth.png",
     "res://art/depth/cthollia_char_stage2_a_depth.png",
-    "res://art/depth/cthollia_char_stage2_depth.png",
+    "res://art/depth/cthollia_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_05.pck",
+   "bytes": 5243472,
+   "ids": [
+    "eropatra",
+    "eurnipha",
+    "fidelia",
+    "fuji",
+    "furu"
+   ],
+   "files": [
     "res://art/characters/heroes/eropatra/char/eropatra_char_evo1.png",
     "res://art/characters/heroes/eropatra/char/eropatra_char_evo2.png",
     "res://art/characters/heroes/eropatra/char/eropatra_char_evo3.png",
@@ -113,20 +205,7 @@
     "res://art/depth/eropatra_char_stage3_depth.png",
     "res://art/characters/heroes/eurnipha/char/eurnipha_char_evo1.png",
     "res://art/characters/heroes/eurnipha/sprite/eurnipha_sprite_evo1.png",
-    "res://art/depth/eurnipha_char_evo1_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_02.pck",
-   "bytes": 5280772,
-   "ids": [
-    "fidelia",
-    "fuji",
-    "furu",
-    "gala",
-    "gemora"
-   ],
-   "files": [
+    "res://art/depth/eurnipha_char_evo1_depth.png",
     "res://art/characters/heroes/fidelia/char/fidelia_char_evo1.png",
     "res://art/characters/heroes/fidelia/char/fidelia_char_evo1_a.png",
     "res://art/characters/heroes/fidelia/char/fidelia_char_evo2.png",
@@ -169,7 +248,18 @@
     "res://art/depth/furu_char_evo1_a_depth.png",
     "res://art/depth/furu_char_evo1_depth.png",
     "res://art/depth/furu_char_evo2_a_depth.png",
-    "res://art/depth/furu_char_evo2_depth.png",
+    "res://art/depth/furu_char_evo2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_06.pck",
+   "bytes": 3429242,
+   "ids": [
+    "gala",
+    "gemora",
+    "glytta"
+   ],
+   "files": [
     "res://art/characters/heroes/gala/char/gala_char_evo1.png",
     "res://art/characters/heroes/gala/char/gala_char_evo2.png",
     "res://art/characters/heroes/gala/char/gala_char_evo3.png",
@@ -183,18 +273,7 @@
     "res://art/characters/heroes/gemora/sprite/gemora_sprite_evo1.png",
     "res://art/characters/heroes/gemora/sprite/gemora_sprite_stage2.png",
     "res://art/depth/gemora_char_stage2_depth.png",
-    "res://art/depth/gemora_char_stage3_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_03.pck",
-   "bytes": 5981888,
-   "ids": [
-    "glytta",
-    "hyeonxa",
-    "kali"
-   ],
-   "files": [
+    "res://art/depth/gemora_char_stage3_depth.png",
     "res://art/characters/heroes/glytta/char/glytta_char_evo1.png",
     "res://art/characters/heroes/glytta/char/glytta_char_evo1_a.png",
     "res://art/characters/heroes/glytta/char/glytta_char_evo1_b.png",
@@ -209,7 +288,38 @@
     "res://art/depth/glytta_char_evo1_a_depth.png",
     "res://art/depth/glytta_char_evo1_b_depth.png",
     "res://art/depth/glytta_char_evo1_depth.png",
-    "res://art/depth/glytta_char_stage2_depth.png",
+    "res://art/depth/glytta_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_07.pck",
+   "bytes": 5768398,
+   "ids": [
+    "helia"
+   ],
+   "files": [
+    "res://art/characters/heroes/helia/char/helia_char_evo1.png",
+    "res://art/characters/heroes/helia/char/helia_char_evo2.png",
+    "res://art/characters/heroes/helia/char/helia_char_evo3.png",
+    "res://art/characters/heroes/helia/char/helia_char_stage2.png",
+    "res://art/characters/heroes/helia/sprite/helia_sprite_evo1.png",
+    "res://art/characters/heroes/helia/sprite/helia_sprite_evo2.png",
+    "res://art/characters/heroes/helia/sprite/helia_sprite_stage2.png",
+    "res://art/depth/helia_char_evo1_depth.png",
+    "res://art/depth/helia_char_evo2_depth.png",
+    "res://art/depth/helia_char_evo3_depth.png",
+    "res://art/depth/helia_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_08.pck",
+   "bytes": 5050008,
+   "ids": [
+    "hyeonxa",
+    "kali",
+    "kara"
+   ],
+   "files": [
     "res://art/characters/heroes/hyeonxa/char/hyeonxa_char_evo1.png",
     "res://art/characters/heroes/hyeonxa/char/hyeonxa_char_evo1_a.png",
     "res://art/characters/heroes/hyeonxa/char/hyeonxa_char_evo2.png",
@@ -242,20 +352,7 @@
     "res://art/depth/kali_char_evo3_depth.png",
     "res://art/depth/kali_char_evo4_depth.png",
     "res://art/depth/kali_char_stage2_depth.png",
-    "res://art/depth/kali_char_stage3_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_04.pck",
-   "bytes": 5745060,
-   "ids": [
-    "kara",
-    "kyra",
-    "luby",
-    "lucidria",
-    "lumeira"
-   ],
-   "files": [
+    "res://art/depth/kali_char_stage3_depth.png",
     "res://art/characters/heroes/kara/char/kara_char_evo1.png",
     "res://art/characters/heroes/kara/char/kara_char_evo2.png",
     "res://art/characters/heroes/kara/char/kara_char_evo2_alt1.png",
@@ -263,7 +360,42 @@
     "res://art/depth/kara_char_evo1_depth.png",
     "res://art/depth/kara_char_evo2_alt1_depth.png",
     "res://art/depth/kara_char_evo2_depth.png",
-    "res://art/depth/kara_char_stage2_depth.png",
+    "res://art/depth/kara_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_09.pck",
+   "bytes": 5427042,
+   "ids": [
+    "kazumi"
+   ],
+   "files": [
+    "res://art/characters/heroes/kazumi/char/kazumi_char_evo1.png",
+    "res://art/characters/heroes/kazumi/char/kazumi_char_evo1_alt1.png",
+    "res://art/characters/heroes/kazumi/char/kazumi_char_evo2.png",
+    "res://art/characters/heroes/kazumi/char/kazumi_char_evo2_alt1.png",
+    "res://art/characters/heroes/kazumi/char/kazumi_char_evo2_alt2.png",
+    "res://art/characters/heroes/kazumi/char/kazumi_char_stage2.png",
+    "res://art/characters/heroes/kazumi/sprite/kazumi_sprite_evo1.png",
+    "res://art/characters/heroes/kazumi/sprite/kazumi_sprite_stage2.png",
+    "res://art/depth/kazumi_char_evo1_alt1_depth.png",
+    "res://art/depth/kazumi_char_evo1_depth.png",
+    "res://art/depth/kazumi_char_evo2_alt1_depth.png",
+    "res://art/depth/kazumi_char_evo2_alt2_depth.png",
+    "res://art/depth/kazumi_char_evo2_depth.png",
+    "res://art/depth/kazumi_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_10.pck",
+   "bytes": 4883958,
+   "ids": [
+    "kyra",
+    "luby",
+    "lucidria",
+    "lumeira"
+   ],
+   "files": [
     "res://art/characters/heroes/kyra/char/kyra_char_evo1.png",
     "res://art/characters/heroes/kyra/char/kyra_char_evo2.png",
     "res://art/characters/heroes/kyra/char/kyra_char_evo3.png",
@@ -325,14 +457,92 @@
    ]
   },
   {
-   "file": "art_f165247b_05.pck",
-   "bytes": 5685028,
+   "file": "art_f3fb5772_11.pck",
+   "bytes": 3530252,
+   "ids": [
+    "lumina"
+   ],
+   "files": [
+    "res://art/characters/heroes/lumina/char/lumina_char_evo1.png",
+    "res://art/characters/heroes/lumina/char/lumina_char_evo1_alt1.png",
+    "res://art/characters/heroes/lumina/char/lumina_char_evo2.png",
+    "res://art/characters/heroes/lumina/sprite/lumina_sprite_evo1.png",
+    "res://art/characters/heroes/lumina/sprite/lumina_sprite_evo2.png",
+    "res://art/depth/lumina_char_evo1_alt1_depth.png",
+    "res://art/depth/lumina_char_evo1_depth.png",
+    "res://art/depth/lumina_char_evo2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_12.pck",
+   "bytes": 7326404,
+   "ids": [
+    "lunar"
+   ],
+   "files": [
+    "res://art/characters/heroes/lunar/char/lunar_char_evo1.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_evo2.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_evo3.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_evo3_alt1.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_evo4.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_evo4_alt1.png",
+    "res://art/characters/heroes/lunar/char/lunar_char_stage2.png",
+    "res://art/characters/heroes/lunar/sprite/lunar_sprite_evo1.png",
+    "res://art/characters/heroes/lunar/sprite/lunar_sprite_evo2.png",
+    "res://art/characters/heroes/lunar/sprite/lunar_sprite_stage2.png",
+    "res://art/depth/lunar_char_evo1_depth.png",
+    "res://art/depth/lunar_char_evo2_depth.png",
+    "res://art/depth/lunar_char_evo3_alt1_depth.png",
+    "res://art/depth/lunar_char_evo3_depth.png",
+    "res://art/depth/lunar_char_evo4_alt1_depth.png",
+    "res://art/depth/lunar_char_evo4_depth.png",
+    "res://art/depth/lunar_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_13.pck",
+   "bytes": 2558814,
+   "ids": [
+    "mashiro"
+   ],
+   "files": [
+    "res://art/characters/heroes/mashiro/char/mashiro_char_evo1.png",
+    "res://art/characters/heroes/mashiro/char/mashiro_char_evo1_alt1.png",
+    "res://art/characters/heroes/mashiro/char/mashiro_char_evo2.png",
+    "res://art/characters/heroes/mashiro/char/mashiro_char_evo2_alt1.png",
+    "res://art/characters/heroes/mashiro/sprite/mashiro_sprite_evo1.png",
+    "res://art/characters/heroes/mashiro/sprite/mashiro_sprite_stage2.png",
+    "res://art/depth/mashiro_char_evo1_alt1_depth.png",
+    "res://art/depth/mashiro_char_evo1_depth.png",
+    "res://art/depth/mashiro_char_evo2_alt1_depth.png",
+    "res://art/depth/mashiro_char_evo2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_14.pck",
+   "bytes": 6049898,
+   "ids": [
+    "maxima"
+   ],
+   "files": [
+    "res://art/characters/heroes/maxima/char/maxima_char_evo1.png",
+    "res://art/characters/heroes/maxima/char/maxima_char_evo1_alt1.png",
+    "res://art/characters/heroes/maxima/char/maxima_char_stage2.png",
+    "res://art/characters/heroes/maxima/char/maxima_char_stage2_alt1.png",
+    "res://art/characters/heroes/maxima/sprite/maxima_sprite_evo1.png",
+    "res://art/characters/heroes/maxima/sprite/maxima_sprite_stage2.png",
+    "res://art/depth/maxima_char_evo1_alt1_depth.png",
+    "res://art/depth/maxima_char_evo1_depth.png",
+    "res://art/depth/maxima_char_stage2_alt1_depth.png",
+    "res://art/depth/maxima_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_15.pck",
+   "bytes": 2221564,
    "ids": [
     "mei",
-    "micca",
-    "mora",
-    "morana",
-    "ninger"
+    "micca"
    ],
    "files": [
     "res://art/characters/heroes/mei/char/mei_char_evo1.png",
@@ -358,7 +568,53 @@
     "res://art/depth/micca_char_evo2_depth.png",
     "res://art/depth/micca_char_stage2_a_depth.png",
     "res://art/depth/micca_char_stage2_b_depth.png",
-    "res://art/depth/micca_char_stage2_depth.png",
+    "res://art/depth/micca_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_16.pck",
+   "bytes": 7259040,
+   "ids": [
+    "miyu"
+   ],
+   "files": [
+    "res://art/characters/heroes/miyu/char/miyu_char_evo1.png",
+    "res://art/characters/heroes/miyu/char/miyu_char_evo2.png",
+    "res://art/characters/heroes/miyu/char/miyu_char_evo2_alt1.png",
+    "res://art/characters/heroes/miyu/char/miyu_char_evo3.png",
+    "res://art/characters/heroes/miyu/char/miyu_char_stage2.png",
+    "res://art/characters/heroes/miyu/char/miyu_char_stage3.png",
+    "res://art/characters/heroes/miyu/sprite/miyu_sprite_evo1.png",
+    "res://art/characters/heroes/miyu/sprite/miyu_sprite_stage2.png",
+    "res://art/depth/miyu_char_evo1_depth.png",
+    "res://art/depth/miyu_char_evo2_alt1_depth.png",
+    "res://art/depth/miyu_char_evo2_depth.png",
+    "res://art/depth/miyu_char_evo3_depth.png",
+    "res://art/depth/miyu_char_stage2_depth.png",
+    "res://art/depth/miyu_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_17.pck",
+   "bytes": 5558880,
+   "ids": [
+    "mona",
+    "mora"
+   ],
+   "files": [
+    "res://art/characters/heroes/mona/char/mona_char_evo1.png",
+    "res://art/characters/heroes/mona/char/mona_char_evo1_alt1.png",
+    "res://art/characters/heroes/mona/char/mona_char_evo2.png",
+    "res://art/characters/heroes/mona/char/mona_char_evo2_alt1.png",
+    "res://art/characters/heroes/mona/char/mona_char_stage2.png",
+    "res://art/characters/heroes/mona/sprite/mona_sprite_evo1.png",
+    "res://art/characters/heroes/mona/sprite/mona_sprite_stage2.png",
+    "res://art/characters/heroes/mona/sprite/mona_sprite_stage3.png",
+    "res://art/depth/mona_char_evo1_alt1_depth.png",
+    "res://art/depth/mona_char_evo1_depth.png",
+    "res://art/depth/mona_char_evo2_alt1_depth.png",
+    "res://art/depth/mona_char_evo2_depth.png",
+    "res://art/depth/mona_char_stage2_depth.png",
     "res://art/characters/heroes/mora/char/mora_char_evo1.png",
     "res://art/characters/heroes/mora/char/mora_char_evo2.png",
     "res://art/characters/heroes/mora/char/mora_char_stage2.png",
@@ -367,7 +623,17 @@
     "res://art/depth/mora_char_evo1_depth.png",
     "res://art/depth/mora_char_evo2_depth.png",
     "res://art/depth/mora_char_stage2_a_depth.png",
-    "res://art/depth/mora_char_stage2_depth.png",
+    "res://art/depth/mora_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_18.pck",
+   "bytes": 2771880,
+   "ids": [
+    "morana",
+    "ninger"
+   ],
+   "files": [
     "res://art/characters/heroes/morana/char/morana_char_evo1.png",
     "res://art/characters/heroes/morana/char/morana_char_evo2.png",
     "res://art/characters/heroes/morana/char/morana_char_evo2_alt1.png",
@@ -407,14 +673,76 @@
    ]
   },
   {
-   "file": "art_f165247b_06.pck",
-   "bytes": 5015910,
+   "file": "art_f3fb5772_19.pck",
+   "bytes": 6251868,
+   "ids": [
+    "noel"
+   ],
+   "files": [
+    "res://art/characters/heroes/noel/char/noel_char_evo1.png",
+    "res://art/characters/heroes/noel/char/noel_char_evo2.png",
+    "res://art/characters/heroes/noel/char/noel_char_evo3.png",
+    "res://art/characters/heroes/noel/char/noel_char_stage2.png",
+    "res://art/characters/heroes/noel/char/noel_char_stage3.png",
+    "res://art/characters/heroes/noel/sprite/noel_sprite_evo1.png",
+    "res://art/depth/noel_char_evo1_depth.png",
+    "res://art/depth/noel_char_evo2_depth.png",
+    "res://art/depth/noel_char_evo3_depth.png",
+    "res://art/depth/noel_char_stage2_depth.png",
+    "res://art/depth/noel_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_20.pck",
+   "bytes": 3405694,
+   "ids": [
+    "osuri"
+   ],
+   "files": [
+    "res://art/characters/heroes/osuri/char/osuri_char_evo1.png",
+    "res://art/characters/heroes/osuri/char/osuri_char_evo2.png",
+    "res://art/characters/heroes/osuri/char/osuri_char_evo2_alt1.png",
+    "res://art/characters/heroes/osuri/char/osuri_char_evo3.png",
+    "res://art/characters/heroes/osuri/sprite/osuri_sprite_evo1.png",
+    "res://art/characters/heroes/osuri/sprite/osuri_sprite_evo2.png",
+    "res://art/depth/osuri_char_evo1_depth.png",
+    "res://art/depth/osuri_char_evo2_alt1_depth.png",
+    "res://art/depth/osuri_char_evo2_depth.png",
+    "res://art/depth/osuri_char_evo3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_21.pck",
+   "bytes": 6743618,
+   "ids": [
+    "ru"
+   ],
+   "files": [
+    "res://art/characters/heroes/ru/char/ru_char_evo1.png",
+    "res://art/characters/heroes/ru/char/ru_char_evo1_alt1.png",
+    "res://art/characters/heroes/ru/char/ru_char_evo2.png",
+    "res://art/characters/heroes/ru/char/ru_char_evo2_alt1.png",
+    "res://art/characters/heroes/ru/char/ru_char_evo3.png",
+    "res://art/characters/heroes/ru/char/ru_char_stage2.png",
+    "res://art/characters/heroes/ru/char/ru_char_stage3.png",
+    "res://art/characters/heroes/ru/sprite/ru_sprite_evo1.png",
+    "res://art/characters/heroes/ru/sprite/ru_sprite_stage2.png",
+    "res://art/characters/heroes/ru/sprite/ru_sprite_stage3.png",
+    "res://art/depth/ru_char_evo1_alt1_depth.png",
+    "res://art/depth/ru_char_evo1_depth.png",
+    "res://art/depth/ru_char_evo2_alt1_depth.png",
+    "res://art/depth/ru_char_evo2_depth.png",
+    "res://art/depth/ru_char_evo3_depth.png",
+    "res://art/depth/ru_char_stage2_depth.png",
+    "res://art/depth/ru_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_22.pck",
+   "bytes": 2066030,
    "ids": [
     "rubby",
-    "rumi",
-    "schylua",
-    "scylla",
-    "seraph"
+    "rumi"
    ],
    "files": [
     "res://art/characters/heroes/rubby/char/rubby_char_evo1.png",
@@ -441,7 +769,27 @@
     "res://art/depth/rubby_char_stage6_depth.png",
     "res://art/characters/heroes/rumi/char/rumi_char_evo1.png",
     "res://art/characters/heroes/rumi/sprite/rumi_sprite_evo1.png",
-    "res://art/depth/rumi_char_evo1_depth.png",
+    "res://art/depth/rumi_char_evo1_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_23.pck",
+   "bytes": 5747140,
+   "ids": [
+    "scarlet",
+    "schylua"
+   ],
+   "files": [
+    "res://art/characters/heroes/scarlet/char/scarlet_char_evo1.png",
+    "res://art/characters/heroes/scarlet/char/scarlet_char_evo2.png",
+    "res://art/characters/heroes/scarlet/char/scarlet_char_evo2_alt1.png",
+    "res://art/characters/heroes/scarlet/char/scarlet_char_stage2.png",
+    "res://art/characters/heroes/scarlet/sprite/scarlet_sprite_evo1.png",
+    "res://art/characters/heroes/scarlet/sprite/scarlet_sprite_stage2.png",
+    "res://art/depth/scarlet_char_evo1_depth.png",
+    "res://art/depth/scarlet_char_evo2_alt1_depth.png",
+    "res://art/depth/scarlet_char_evo2_depth.png",
+    "res://art/depth/scarlet_char_stage2_depth.png",
     "res://art/characters/heroes/schylua/char/schylua_char_evo1.png",
     "res://art/characters/heroes/schylua/char/schylua_char_evo2.png",
     "res://art/characters/heroes/schylua/char/schylua_char_stage2.png",
@@ -450,7 +798,18 @@
     "res://art/characters/heroes/schylua/sprite/schylua_sprite_stage2.png",
     "res://art/depth/schylua_char_evo1_depth.png",
     "res://art/depth/schylua_char_evo2_depth.png",
-    "res://art/depth/schylua_char_stage2_depth.png",
+    "res://art/depth/schylua_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_24.pck",
+   "bytes": 3618620,
+   "ids": [
+    "scylla",
+    "seraph",
+    "sharas"
+   ],
+   "files": [
     "res://art/characters/heroes/scylla/char/scylla_char_evo1.png",
     "res://art/characters/heroes/scylla/char/scylla_char_evo2.png",
     "res://art/characters/heroes/scylla/char/scylla_char_stage2.png",
@@ -471,16 +830,7 @@
     "res://art/depth/seraph_char_evo2_depth.png",
     "res://art/depth/seraph_char_evo3_alt1_depth.png",
     "res://art/depth/seraph_char_evo3_depth.png",
-    "res://art/depth/seraph_char_stage2_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_07.pck",
-   "bytes": 1724696,
-   "ids": [
-    "sharas"
-   ],
-   "files": [
+    "res://art/depth/seraph_char_stage2_depth.png",
     "res://art/characters/heroes/sharas/char/sharas_char_evo1.png",
     "res://art/characters/heroes/sharas/char/sharas_char_evo1_alt1.png",
     "res://art/characters/heroes/sharas/char/sharas_char_evo1_alt2.png",
@@ -503,11 +853,10 @@
    ]
   },
   {
-   "file": "art_f165247b_08.pck",
-   "bytes": 5740596,
+   "file": "art_f3fb5772_25.pck",
+   "bytes": 4701614,
    "ids": [
-    "shina",
-    "siv"
+    "shina"
    ],
    "files": [
     "res://art/characters/heroes/shina/char/shina_char_evo1.png",
@@ -531,7 +880,41 @@
     "res://art/depth/shina_char_stage3_depth.png",
     "res://art/depth/shina_char_stage4_depth.png",
     "res://art/depth/shina_char_stage5_depth.png",
-    "res://art/depth/shina_char_stage6_depth.png",
+    "res://art/depth/shina_char_stage6_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_26.pck",
+   "bytes": 7053532,
+   "ids": [
+    "sirenna"
+   ],
+   "files": [
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo1.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo2.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo2_alt1.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo2_alt2.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo2_alt3.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_evo2_alt4.png",
+    "res://art/characters/heroes/sirenna/char/sirenna_char_stage2.png",
+    "res://art/characters/heroes/sirenna/sprite/sirenna_sprite_evo1.png",
+    "res://art/characters/heroes/sirenna/sprite/sirenna_sprite_stage2.png",
+    "res://art/depth/sirenna_char_evo1_depth.png",
+    "res://art/depth/sirenna_char_evo2_alt1_depth.png",
+    "res://art/depth/sirenna_char_evo2_alt2_depth.png",
+    "res://art/depth/sirenna_char_evo2_alt3_depth.png",
+    "res://art/depth/sirenna_char_evo2_alt4_depth.png",
+    "res://art/depth/sirenna_char_evo2_depth.png",
+    "res://art/depth/sirenna_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_27.pck",
+   "bytes": 1038982,
+   "ids": [
+    "siv"
+   ],
+   "files": [
     "res://art/characters/heroes/siv/char/siv_char_evo1.png",
     "res://art/characters/heroes/siv/char/siv_char_evo2.png",
     "res://art/characters/heroes/siv/char/siv_char_evo3.png",
@@ -546,12 +929,33 @@
    ]
   },
   {
-   "file": "art_f165247b_09.pck",
-   "bytes": 4961944,
+   "file": "art_f3fb5772_28.pck",
+   "bytes": 5133460,
+   "ids": [
+    "sora"
+   ],
+   "files": [
+    "res://art/characters/heroes/sora/char/sora_char_evo1.png",
+    "res://art/characters/heroes/sora/char/sora_char_evo1_alt1.png",
+    "res://art/characters/heroes/sora/char/sora_char_stage2.png",
+    "res://art/characters/heroes/sora/char/sora_char_stage2_alt1.png",
+    "res://art/characters/heroes/sora/char/sora_char_stage2_alt2.png",
+    "res://art/characters/heroes/sora/sprite/sora_sprite_evo1.png",
+    "res://art/characters/heroes/sora/sprite/sora_sprite_evo2.png",
+    "res://art/characters/heroes/sora/sprite/sora_sprite_stage2.png",
+    "res://art/depth/sora_char_evo1_alt1_depth.png",
+    "res://art/depth/sora_char_evo1_depth.png",
+    "res://art/depth/sora_char_stage2_alt1_depth.png",
+    "res://art/depth/sora_char_stage2_alt2_depth.png",
+    "res://art/depth/sora_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_29.pck",
+   "bytes": 5657808,
    "ids": [
     "spimei",
-    "sven",
-    "tamo"
+    "stella"
    ],
    "files": [
     "res://art/characters/heroes/spimei/char/spimei_char_evo1.png",
@@ -570,6 +974,25 @@
     "res://art/depth/spimei_char_stage2_alt1_depth.png",
     "res://art/depth/spimei_char_stage2_depth.png",
     "res://art/depth/spimei_char_stage3_depth.png",
+    "res://art/characters/heroes/stella/char/stella_char_evo1.png",
+    "res://art/characters/heroes/stella/char/stella_char_evo2.png",
+    "res://art/characters/heroes/stella/char/stella_char_stage2.png",
+    "res://art/characters/heroes/stella/sprite/stella_sprite_evo1.png",
+    "res://art/characters/heroes/stella/sprite/stella_sprite_stage2.png",
+    "res://art/depth/stella_char_evo1_depth.png",
+    "res://art/depth/stella_char_evo2_depth.png",
+    "res://art/depth/stella_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_30.pck",
+   "bytes": 5191860,
+   "ids": [
+    "sven",
+    "tamo",
+    "toka"
+   ],
+   "files": [
     "res://art/characters/heroes/sven/char/sven_char_evo1.png",
     "res://art/characters/heroes/sven/char/sven_char_evo2.png",
     "res://art/characters/heroes/sven/char/sven_char_evo3.png",
@@ -607,21 +1030,7 @@
     "res://art/depth/tamo_char_evo3_alt1_depth.png",
     "res://art/depth/tamo_char_evo3_depth.png",
     "res://art/depth/tamo_char_evo4_depth.png",
-    "res://art/depth/tamo_char_stage2_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_10.pck",
-   "bytes": 5700266,
-   "ids": [
-    "toka",
-    "tora",
-    "tsundae",
-    "valeria",
-    "vexira",
-    "vila"
-   ],
-   "files": [
+    "res://art/depth/tamo_char_stage2_depth.png",
     "res://art/characters/heroes/toka/char/toka_char_evo1.png",
     "res://art/characters/heroes/toka/char/toka_char_evo1_alt1.png",
     "res://art/characters/heroes/toka/char/toka_char_stage2.png",
@@ -637,7 +1046,20 @@
     "res://art/lids/toka_char_evo1_lid.png",
     "res://art/lids/toka_char_stage2_lid.png",
     "res://art/lids/toka_char_stage3_alt1_lid.png",
-    "res://art/lids/toka_char_stage3_lid.png",
+    "res://art/lids/toka_char_stage3_lid.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_31.pck",
+   "bytes": 4361174,
+   "ids": [
+    "tora",
+    "tsundae",
+    "valeria",
+    "vexira",
+    "vila"
+   ],
+   "files": [
     "res://art/characters/heroes/tora/char/tora_char_evo1.png",
     "res://art/characters/heroes/tora/char/tora_char_evo2.png",
     "res://art/characters/heroes/tora/char/tora_char_evo2_alt1.png",
@@ -695,13 +1117,12 @@
    ]
   },
   {
-   "file": "art_f165247b_11.pck",
-   "bytes": 5474760,
+   "file": "art_f3fb5772_32.pck",
+   "bytes": 4725300,
    "ids": [
     "xylia",
-    "yumi",
-    "zennyo",
-    "amatera"
+    "yume",
+    "yumi"
    ],
    "files": [
     "res://art/characters/heroes/xylia/char/xylia_char_evo1.png",
@@ -716,6 +1137,14 @@
     "res://art/depth/xylia_char_evo3_depth.png",
     "res://art/depth/xylia_char_stage2_depth.png",
     "res://art/depth/xylia_char_stage3_depth.png",
+    "res://art/characters/heroes/yume/char/yume_char_evo1.png",
+    "res://art/characters/heroes/yume/char/yume_char_evo2.png",
+    "res://art/characters/heroes/yume/char/yume_char_stage2.png",
+    "res://art/characters/heroes/yume/sprite/yume_sprite_evo1.png",
+    "res://art/characters/heroes/yume/sprite/yume_sprite_stage2.png",
+    "res://art/depth/yume_char_evo1_depth.png",
+    "res://art/depth/yume_char_evo2_depth.png",
+    "res://art/depth/yume_char_stage2_depth.png",
     "res://art/characters/heroes/yumi/char/yumi_char_evo1.png",
     "res://art/characters/heroes/yumi/char/yumi_char_evo2.png",
     "res://art/characters/heroes/yumi/char/yumi_char_evo2_alt1.png",
@@ -725,7 +1154,38 @@
     "res://art/depth/yumi_char_evo1_depth.png",
     "res://art/depth/yumi_char_evo2_alt1_depth.png",
     "res://art/depth/yumi_char_evo2_depth.png",
-    "res://art/depth/yumi_char_stage2_depth.png",
+    "res://art/depth/yumi_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_33.pck",
+   "bytes": 5858030,
+   "ids": [
+    "zara"
+   ],
+   "files": [
+    "res://art/characters/heroes/zara/char/zara_char_evo1.png",
+    "res://art/characters/heroes/zara/char/zara_char_evo1_alt1.png",
+    "res://art/characters/heroes/zara/char/zara_char_evo2.png",
+    "res://art/characters/heroes/zara/char/zara_char_evo2_alt1.png",
+    "res://art/characters/heroes/zara/char/zara_char_stage2.png",
+    "res://art/characters/heroes/zara/sprite/zara_sprite_evo1.png",
+    "res://art/characters/heroes/zara/sprite/zara_sprite_stage2.png",
+    "res://art/characters/heroes/zara/sprite/zara_sprite_stage3.png",
+    "res://art/depth/zara_char_evo1_alt1_depth.png",
+    "res://art/depth/zara_char_evo1_depth.png",
+    "res://art/depth/zara_char_evo2_alt1_depth.png",
+    "res://art/depth/zara_char_evo2_depth.png",
+    "res://art/depth/zara_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_34.pck",
+   "bytes": 2080300,
+   "ids": [
+    "zennyo"
+   ],
+   "files": [
     "res://art/characters/heroes/zennyo/char/zennyo_char_evo1.png",
     "res://art/characters/heroes/zennyo/char/zennyo_char_evo2.png",
     "res://art/characters/heroes/zennyo/char/zennyo_char_evo3.png",
@@ -744,7 +1204,40 @@
     "res://art/depth/zennyo_char_evo5_depth.png",
     "res://art/depth/zennyo_char_evo6_depth.png",
     "res://art/depth/zennyo_char_evo7_depth.png",
-    "res://art/depth/zennyo_char_stage2_depth.png",
+    "res://art/depth/zennyo_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_35.pck",
+   "bytes": 5979218,
+   "ids": [
+    "aeko"
+   ],
+   "files": [
+    "res://art/characters/enemies/aeko/char/aeko_char_evo1.png",
+    "res://art/characters/enemies/aeko/char/aeko_char_evo2.png",
+    "res://art/characters/enemies/aeko/char/aeko_char_evo2_alt1.png",
+    "res://art/characters/enemies/aeko/char/aeko_char_evo3.png",
+    "res://art/characters/enemies/aeko/char/aeko_char_stage2.png",
+    "res://art/characters/enemies/aeko/sprite/aeko_sprite_evo1.png",
+    "res://art/characters/enemies/aeko/sprite/aeko_sprite_stage2.png",
+    "res://art/depth/aeko_char_evo1_depth.png",
+    "res://art/depth/aeko_char_evo2_alt1_depth.png",
+    "res://art/depth/aeko_char_evo2_depth.png",
+    "res://art/depth/aeko_char_evo3_depth.png",
+    "res://art/depth/aeko_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_36.pck",
+   "bytes": 4987300,
+   "ids": [
+    "amatera",
+    "anthis",
+    "bona",
+    "cleara"
+   ],
+   "files": [
     "res://art/characters/enemies/amatera/char/amatera_char_evo1.png",
     "res://art/characters/enemies/amatera/char/amatera_char_evo2.png",
     "res://art/characters/enemies/amatera/char/amatera_char_evo3.png",
@@ -752,21 +1245,7 @@
     "res://art/depth/amatera_char_evo1_depth.png",
     "res://art/depth/amatera_char_evo2_depth.png",
     "res://art/depth/amatera_char_evo3_depth.png",
-    "res://art/depth/amatera_char_stage2_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_12.pck",
-   "bytes": 5458690,
-   "ids": [
-    "anthis",
-    "cleara",
-    "code_zero",
-    "cow_girl",
-    "eroghost",
-    "evy_blood_sage"
-   ],
-   "files": [
+    "res://art/depth/amatera_char_stage2_depth.png",
     "res://art/characters/enemies/anthis/char/anthis_char_evo1.png",
     "res://art/characters/enemies/anthis/char/anthis_char_evo2.png",
     "res://art/characters/enemies/anthis/char/anthis_char_evo2_alt1.png",
@@ -777,6 +1256,11 @@
     "res://art/depth/anthis_char_evo2_depth.png",
     "res://art/depth/anthis_char_stage2_alt1_depth.png",
     "res://art/depth/anthis_char_stage2_depth.png",
+    "res://art/characters/enemies/bona/char/bona_char_evo1.png",
+    "res://art/characters/enemies/bona/char/bona_char_evo1_alt1.png",
+    "res://art/characters/enemies/bona/sprite/bona_sprite_evo1.png",
+    "res://art/depth/bona_char_evo1_alt1_depth.png",
+    "res://art/depth/bona_char_evo1_depth.png",
     "res://art/characters/enemies/cleara/char/cleara_char_evo1.png",
     "res://art/characters/enemies/cleara/char/cleara_char_evo2.png",
     "res://art/characters/enemies/cleara/char/cleara_char_evo2_alt1.png",
@@ -788,7 +1272,17 @@
     "res://art/depth/cleara_char_evo2_depth.png",
     "res://art/depth/cleara_char_evo3_depth.png",
     "res://art/depth/cleara_char_stage2_depth.png",
-    "res://art/depth/cleara_char_stage3_depth.png",
+    "res://art/depth/cleara_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_37.pck",
+   "bytes": 2014780,
+   "ids": [
+    "code_zero",
+    "cow_girl"
+   ],
+   "files": [
     "res://art/characters/enemies/code_zero/char/code_zero_char_evo1.png",
     "res://art/characters/enemies/code_zero/char/code_zero_char_evo1_alt1.png",
     "res://art/characters/enemies/code_zero/char/code_zero_char_evo1_alt2.png",
@@ -816,7 +1310,41 @@
     "res://art/characters/enemies/cow_girl/char/cow_girl_char_evo2_alt1.png",
     "res://art/depth/cow_girl_char_evo1_depth.png",
     "res://art/depth/cow_girl_char_evo2_alt1_depth.png",
-    "res://art/depth/cow_girl_char_evo2_depth.png",
+    "res://art/depth/cow_girl_char_evo2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_38.pck",
+   "bytes": 5453328,
+   "ids": [
+    "dra"
+   ],
+   "files": [
+    "res://art/characters/enemies/dra/char/dra_char_evo1.png",
+    "res://art/characters/enemies/dra/char/dra_char_evo2.png",
+    "res://art/characters/enemies/dra/char/dra_char_evo2_alt1.png",
+    "res://art/characters/enemies/dra/char/dra_char_stage2.png",
+    "res://art/characters/enemies/dra/char/dra_char_stage3.png",
+    "res://art/characters/enemies/dra/sprite/dra_sprite_evo1.png",
+    "res://art/characters/enemies/dra/sprite/dra_sprite_evo2.png",
+    "res://art/characters/enemies/dra/sprite/dra_sprite_stage2.png",
+    "res://art/characters/enemies/dra/sprite/dra_sprite_stage3.png",
+    "res://art/depth/dra_char_evo1_depth.png",
+    "res://art/depth/dra_char_evo2_alt1_depth.png",
+    "res://art/depth/dra_char_evo2_depth.png",
+    "res://art/depth/dra_char_stage2_depth.png",
+    "res://art/depth/dra_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_39.pck",
+   "bytes": 5936810,
+   "ids": [
+    "eroghost",
+    "evy_blood_sage",
+    "gilda"
+   ],
+   "files": [
     "res://art/characters/enemies/eroghost/char/eroghost_char_evo1.png",
     "res://art/characters/enemies/eroghost/char/eroghost_char_evo2.png",
     "res://art/characters/enemies/eroghost/char/eroghost_char_stage2.png",
@@ -831,17 +1359,23 @@
     "res://art/characters/enemies/evy_blood_sage/sprite/evy_blood_sage_sprite_evo1.png",
     "res://art/depth/evy_blood_sage_char_evo1_depth.png",
     "res://art/depth/evy_blood_sage_char_evo2_depth.png",
-    "res://art/depth/evy_blood_sage_char_stage2_depth.png"
+    "res://art/depth/evy_blood_sage_char_stage2_depth.png",
+    "res://art/characters/enemies/gilda/char/gilda_char_evo1.png",
+    "res://art/characters/enemies/gilda/char/gilda_char_evo2.png",
+    "res://art/characters/enemies/gilda/char/gilda_char_evo3.png",
+    "res://art/characters/enemies/gilda/sprite/gilda_sprite_evo1.png",
+    "res://art/characters/enemies/gilda/sprite/gilda_sprite_evo2.png",
+    "res://art/depth/gilda_char_evo1_depth.png",
+    "res://art/depth/gilda_char_evo2_depth.png",
+    "res://art/depth/gilda_char_evo3_depth.png"
    ]
   },
   {
-   "file": "art_f165247b_13.pck",
-   "bytes": 5309976,
+   "file": "art_f3fb5772_40.pck",
+   "bytes": 5366308,
    "ids": [
     "graeae",
-    "gumi_wolf",
-    "hairly",
-    "kurenai"
+    "gru"
    ],
    "files": [
     "res://art/characters/enemies/graeae/char/graeae_char_evo1.png",
@@ -856,6 +1390,31 @@
     "res://art/depth/graeae_char_evo2_alt2_depth.png",
     "res://art/depth/graeae_char_evo2_depth.png",
     "res://art/depth/graeae_char_stage2_depth.png",
+    "res://art/characters/enemies/gru/char/gru_char_evo1.png",
+    "res://art/characters/enemies/gru/char/gru_char_evo2.png",
+    "res://art/characters/enemies/gru/char/gru_char_evo2_alt1.png",
+    "res://art/characters/enemies/gru/char/gru_char_evo2_alt2.png",
+    "res://art/characters/enemies/gru/char/gru_char_stage2.png",
+    "res://art/characters/enemies/gru/sprite/gru_sprite_evo1.png",
+    "res://art/characters/enemies/gru/sprite/gru_sprite_evo2.png",
+    "res://art/characters/enemies/gru/sprite/gru_sprite_stage2.png",
+    "res://art/depth/gru_char_evo1_depth.png",
+    "res://art/depth/gru_char_evo2_alt1_depth.png",
+    "res://art/depth/gru_char_evo2_alt2_depth.png",
+    "res://art/depth/gru_char_evo2_depth.png",
+    "res://art/depth/gru_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_41.pck",
+   "bytes": 5057512,
+   "ids": [
+    "gumi_wolf",
+    "hairly",
+    "kurenai",
+    "lamia"
+   ],
+   "files": [
     "res://art/characters/enemies/gumi_wolf/char/gumi_wolf_char_evo1.png",
     "res://art/characters/enemies/gumi_wolf/char/gumi_wolf_char_evo2.png",
     "res://art/characters/enemies/gumi_wolf/char/gumi_wolf_char_evo3.png",
@@ -890,23 +1449,7 @@
     "res://art/depth/kurenai_char_evo2_depth.png",
     "res://art/depth/kurenai_char_evo3_depth.png",
     "res://art/depth/kurenai_char_stage2_depth.png",
-    "res://art/depth/kurenai_char_stage3_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_14.pck",
-   "bytes": 5658768,
-   "ids": [
-    "lamia",
-    "lolth",
-    "nox",
-    "octavia",
-    "octra",
-    "rin",
-    "roza",
-    "scomantis"
-   ],
-   "files": [
+    "res://art/depth/kurenai_char_stage3_depth.png",
     "res://art/characters/enemies/lamia/char/lamia_char_evo1.png",
     "res://art/characters/enemies/lamia/char/lamia_char_evo1_alt1.png",
     "res://art/characters/enemies/lamia/char/lamia_char_evo2.png",
@@ -916,7 +1459,28 @@
     "res://art/depth/lamia_char_evo1_depth.png",
     "res://art/depth/lamia_char_evo2_depth.png",
     "res://art/depth/lamia_char_evo3_depth.png",
-    "res://art/depth/lamia_char_stage2_depth.png",
+    "res://art/depth/lamia_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_42.pck",
+   "bytes": 5057784,
+   "ids": [
+    "liewom",
+    "lolth",
+    "nox",
+    "octavia"
+   ],
+   "files": [
+    "res://art/characters/enemies/liewom/char/liewom_char_evo1.png",
+    "res://art/characters/enemies/liewom/char/liewom_char_evo2.png",
+    "res://art/characters/enemies/liewom/char/liewom_char_evo3.png",
+    "res://art/characters/enemies/liewom/char/liewom_char_stage2.png",
+    "res://art/characters/enemies/liewom/sprite/liewom_sprite_evo1.png",
+    "res://art/depth/liewom_char_evo1_depth.png",
+    "res://art/depth/liewom_char_evo2_depth.png",
+    "res://art/depth/liewom_char_evo3_depth.png",
+    "res://art/depth/liewom_char_stage2_depth.png",
     "res://art/characters/enemies/lolth/char/lolth_char_evo1.png",
     "res://art/depth/lolth_char_evo1_depth.png",
     "res://art/characters/enemies/nox/char/nox_char_evo1.png",
@@ -932,7 +1496,17 @@
     "res://art/depth/octavia_char_evo1_alt1_depth.png",
     "res://art/depth/octavia_char_evo1_depth.png",
     "res://art/depth/octavia_char_stage2_alt1_depth.png",
-    "res://art/depth/octavia_char_stage2_depth.png",
+    "res://art/depth/octavia_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_43.pck",
+   "bytes": 3790470,
+   "ids": [
+    "octra",
+    "orbis_bunny"
+   ],
+   "files": [
     "res://art/characters/enemies/octra/char/octra_char_evo1.png",
     "res://art/characters/enemies/octra/char/octra_char_evo2.png",
     "res://art/characters/enemies/octra/char/octra_char_evo2_alt1.png",
@@ -949,6 +1523,32 @@
     "res://art/depth/octra_char_stage2_alt1_depth.png",
     "res://art/depth/octra_char_stage2_depth.png",
     "res://art/depth/octra_char_stage3_depth.png",
+    "res://art/characters/enemies/orbis_bunny/char/orbis_bunny_char_evo1.png",
+    "res://art/characters/enemies/orbis_bunny/char/orbis_bunny_char_stage2.png",
+    "res://art/characters/enemies/orbis_bunny/sprite/orbis_bunny_sprite_evo1.png",
+    "res://art/characters/enemies/orbis_bunny/sprite/orbis_bunny_sprite_stage2.png",
+    "res://art/depth/orbis_bunny_char_evo1_depth.png",
+    "res://art/depth/orbis_bunny_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_44.pck",
+   "bytes": 5954714,
+   "ids": [
+    "pixie",
+    "rin",
+    "roza",
+    "scomantis",
+    "selene"
+   ],
+   "files": [
+    "res://art/characters/enemies/pixie/char/pixie_char_evo1.png",
+    "res://art/characters/enemies/pixie/char/pixie_char_stage2.png",
+    "res://art/characters/enemies/pixie/char/pixie_char_stage2_alt1.png",
+    "res://art/characters/enemies/pixie/sprite/pixie_sprite_evo1.png",
+    "res://art/depth/pixie_char_evo1_depth.png",
+    "res://art/depth/pixie_char_stage2_alt1_depth.png",
+    "res://art/depth/pixie_char_stage2_depth.png",
     "res://art/characters/enemies/rin/char/rin_char_evo1.png",
     "res://art/characters/enemies/rin/char/rin_char_evo1_alt1.png",
     "res://art/characters/enemies/rin/char/rin_char_evo1_alt2.png",
@@ -970,23 +1570,7 @@
     "res://art/characters/enemies/scomantis/char/scomantis_char_stage2.png",
     "res://art/depth/scomantis_char_evo1_depth.png",
     "res://art/depth/scomantis_char_evo2_depth.png",
-    "res://art/depth/scomantis_char_stage2_depth.png"
-   ]
-  },
-  {
-   "file": "art_f165247b_15.pck",
-   "bytes": 5744588,
-   "ids": [
-    "selene",
-    "serpentia",
-    "skelinch",
-    "slarkoi",
-    "slime",
-    "svormentis",
-    "veyr_nok",
-    "voodoo"
-   ],
-   "files": [
+    "res://art/depth/scomantis_char_stage2_depth.png",
     "res://art/characters/enemies/selene/char/selene_char_evo1.png",
     "res://art/characters/enemies/selene/char/selene_char_evo1_alt1.png",
     "res://art/characters/enemies/selene/char/selene_char_evo2.png",
@@ -996,7 +1580,20 @@
     "res://art/depth/selene_char_evo1_depth.png",
     "res://art/depth/selene_char_evo2_depth.png",
     "res://art/depth/selene_char_stage2_alt1_depth.png",
-    "res://art/depth/selene_char_stage2_depth.png",
+    "res://art/depth/selene_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_45.pck",
+   "bytes": 5923946,
+   "ids": [
+    "serpentia",
+    "skelinch",
+    "slarkoi",
+    "slime",
+    "snuki"
+   ],
+   "files": [
     "res://art/characters/enemies/serpentia/char/serpentia_char_evo1.png",
     "res://art/characters/enemies/serpentia/char/serpentia_char_stage2.png",
     "res://art/depth/serpentia_char_evo1_depth.png",
@@ -1018,6 +1615,32 @@
     "res://art/depth/slarkoi_char_stage2_depth.png",
     "res://art/characters/enemies/slime/char/slime_char_evo1.png",
     "res://art/depth/slime_char_evo1_depth.png",
+    "res://art/characters/enemies/snuki/char/snuki_char_evo1.png",
+    "res://art/characters/enemies/snuki/char/snuki_char_evo1_alt1.png",
+    "res://art/characters/enemies/snuki/char/snuki_char_stage2.png",
+    "res://art/characters/enemies/snuki/char/snuki_char_stage2_alt1.png",
+    "res://art/characters/enemies/snuki/sprite/snuki_sprite_evo1.png",
+    "res://art/characters/enemies/snuki/sprite/snuki_sprite_stage2.png",
+    "res://art/depth/snuki_char_evo1_alt1_depth.png",
+    "res://art/depth/snuki_char_evo1_depth.png",
+    "res://art/depth/snuki_char_stage2_alt1_depth.png",
+    "res://art/depth/snuki_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_46.pck",
+   "bytes": 5162070,
+   "ids": [
+    "sol",
+    "svormentis",
+    "tenchu"
+   ],
+   "files": [
+    "res://art/characters/enemies/sol/char/sol_char_evo1.png",
+    "res://art/characters/enemies/sol/char/sol_char_stage2.png",
+    "res://art/characters/enemies/sol/sprite/sol_sprite_evo1.png",
+    "res://art/depth/sol_char_evo1_depth.png",
+    "res://art/depth/sol_char_stage2_depth.png",
     "res://art/characters/enemies/svormentis/char/svormentis_char_evo1.png",
     "res://art/characters/enemies/svormentis/char/svormentis_char_evo1_alt1.png",
     "res://art/characters/enemies/svormentis/char/svormentis_char_evo2.png",
@@ -1028,6 +1651,58 @@
     "res://art/depth/svormentis_char_evo2_alt1_depth.png",
     "res://art/depth/svormentis_char_evo2_depth.png",
     "res://art/depth/svormentis_char_stage2_depth.png",
+    "res://art/characters/enemies/tenchu/char/tenchu_char_evo1.png",
+    "res://art/characters/enemies/tenchu/char/tenchu_char_evo2.png",
+    "res://art/characters/enemies/tenchu/char/tenchu_char_stage2.png",
+    "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_evo1.png",
+    "res://art/depth/tenchu_char_evo1_depth.png",
+    "res://art/depth/tenchu_char_evo2_depth.png",
+    "res://art/depth/tenchu_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_47.pck",
+   "bytes": 4981820,
+   "ids": [
+    "undying"
+   ],
+   "files": [
+    "res://art/characters/enemies/undying/char/undying_char_evo1.png",
+    "res://art/characters/enemies/undying/char/undying_char_evo1_alt1.png",
+    "res://art/characters/enemies/undying/char/undying_char_evo2.png",
+    "res://art/characters/enemies/undying/char/undying_char_stage2.png",
+    "res://art/characters/enemies/undying/char/undying_char_stage2_alt1.png",
+    "res://art/characters/enemies/undying/sprite/undying_sprite_evo1.png",
+    "res://art/characters/enemies/undying/sprite/undying_sprite_evo2.png",
+    "res://art/characters/enemies/undying/sprite/undying_sprite_stage2.png",
+    "res://art/depth/undying_char_evo1_alt1_depth.png",
+    "res://art/depth/undying_char_evo1_depth.png",
+    "res://art/depth/undying_char_evo2_depth.png",
+    "res://art/depth/undying_char_stage2_alt1_depth.png",
+    "res://art/depth/undying_char_stage2_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_48.pck",
+   "bytes": 5396888,
+   "ids": [
+    "vaelith_nova",
+    "vespera",
+    "veyr_nok",
+    "voodoo"
+   ],
+   "files": [
+    "res://art/characters/enemies/vaelith_nova/char/vaelith_nova_char_evo1.png",
+    "res://art/characters/enemies/vaelith_nova/char/vaelith_nova_char_stage2.png",
+    "res://art/characters/enemies/vaelith_nova/sprite/vaelith_nova_sprite_evo1.png",
+    "res://art/characters/enemies/vaelith_nova/sprite/vaelith_nova_sprite_stage2.png",
+    "res://art/depth/vaelith_nova_char_evo1_depth.png",
+    "res://art/depth/vaelith_nova_char_stage2_depth.png",
+    "res://art/characters/enemies/vespera/char/vespera_char_evo1.png",
+    "res://art/characters/enemies/vespera/char/vespera_char_stage2.png",
+    "res://art/characters/enemies/vespera/sprite/vespera_sprite_evo1.png",
+    "res://art/depth/vespera_char_evo1_depth.png",
+    "res://art/depth/vespera_char_stage2_depth.png",
     "res://art/characters/enemies/veyr_nok/char/veyr_nok_char_evo1.png",
     "res://art/characters/enemies/veyr_nok/char/veyr_nok_char_evo2.png",
     "res://art/characters/enemies/veyr_nok/char/veyr_nok_char_evo2_alt1.png",
@@ -1047,14 +1722,21 @@
    ]
   },
   {
-   "file": "art_f165247b_16.pck",
-   "bytes": 1836994,
+   "file": "art_f3fb5772_49.pck",
+   "bytes": 3934084,
    "ids": [
+    "wyrm",
     "xaniyus",
     "ygg_naar",
     "ymir"
    ],
    "files": [
+    "res://art/characters/enemies/wyrm/char/wyrm_char_evo1.png",
+    "res://art/characters/enemies/wyrm/char/wyrm_char_stage2.png",
+    "res://art/characters/enemies/wyrm/sprite/wyrm_sprite_evo1.png",
+    "res://art/characters/enemies/wyrm/sprite/wyrm_sprite_stage2.png",
+    "res://art/depth/wyrm_char_evo1_depth.png",
+    "res://art/depth/wyrm_char_stage2_depth.png",
     "res://art/characters/enemies/xaniyus/char/xaniyus_char_evo1.png",
     "res://art/characters/enemies/xaniyus/char/xaniyus_char_evo1_alt1.png",
     "res://art/characters/enemies/xaniyus/char/xaniyus_char_evo2.png",
@@ -1078,6 +1760,21 @@
     "res://art/depth/ymir_char_evo1_depth.png",
     "res://art/depth/ymir_char_stage2_depth.png",
     "res://art/depth/ymir_char_stage3_depth.png"
+   ]
+  },
+  {
+   "file": "art_f3fb5772_50.pck",
+   "bytes": 2298840,
+   "ids": [
+    "yvar"
+   ],
+   "files": [
+    "res://art/characters/enemies/yvar/char/yvar_char_evo1.png",
+    "res://art/characters/enemies/yvar/char/yvar_char_stage2.png",
+    "res://art/characters/enemies/yvar/sprite/yvar_sprite_evo1.png",
+    "res://art/characters/enemies/yvar/sprite/yvar_sprite_stage2.png",
+    "res://art/depth/yvar_char_evo1_depth.png",
+    "res://art/depth/yvar_char_stage2_depth.png"
    ]
   }
  ]

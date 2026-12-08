@@ -482,6 +482,9 @@ func _render_info() -> void:
 			main.toast("%s is now your lobby partner!" % DB.name_of(id), Color("#ff8fb8")), "", Vector2(0, 46))
 		lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(lb)
+		var ib := UI.button("💬 Interact", func(): main.talk(id), "GoldButton", Vector2(0, 46))
+		ib.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(ib)
 		var fb := UI.button("Formation", func(): main.go("formation"), "", Vector2(0, 46))
 		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(fb)
@@ -638,14 +641,15 @@ func _ceremony(after: Callable) -> void:
 	if after.is_valid():
 		oc.finished.connect(after)
 
-## Tap the hero art: head = affection, body = shy, legs = startled (with voice).
+## Tap the hero art: head = affection, body = shy, legs = startled (with voice + interactive hero click lines).
 func _touch_art(ry: float) -> void:
 	if _touch_busy:
 		return
 	_touch_busy = true
-	var cat := "bond" if ry < 0.3 and int(Game.hero(id)["bond"]) >= 3 else ("greet" if ry < 0.3 else "tap")
-	var line := Game.voice(id, cat)
 	Game.tap_hero(id)
+	var zone := "head" if ry < 0.3 else ("body" if ry < 0.62 else "legs")
+	var cat := "bond" if ry < 0.3 and int(Game.hero(id)["bond"]) >= 3 else ("greet" if ry < 0.3 else "tap")
+	var line := Game.hero_click_line(id, zone, cat)
 	CharRig.attach(_art).react(ry)
 	UI.flash_expression(_art, DB.alt_art(id, int(Game.hero(id).get("skin", 0))))
 	var tw := _art.create_tween()
@@ -1253,7 +1257,8 @@ func _render_outfits() -> void:
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fr.add_child(cap)
 		if Game.skin_unlocked(id, i):
-			cap.text = ("EQUIPPED" if eq else "Outfit %d" % (i + 1)) + ("  +%d%%" % int(DB.outfit_bonus(i) * 100) if i > 0 else "")
+			var sp_lbl := ("★ " + DB.special_skin_name(id, i)) if DB.is_special_skin(id, i) else ("Outfit %d" % (i + 1))
+			cap.text = ("EQUIPPED" if eq else sp_lbl) + ("  +%d%%" % int((0.10 if DB.is_special_skin(id, i) else DB.outfit_bonus(i)) * 100) if i > 0 else "")
 			b.pressed.connect(func():
 				Game.sfx("ui_click")
 				Game.set_skin(id, idx)
@@ -1262,9 +1267,9 @@ func _render_outfits() -> void:
 		else:
 			t.modulate = Color(0.15, 0.15, 0.2)
 			cap.text = "LOCKED • " + Game.skin_lock_label(id, i)
-			if i == DB.special_index(id):
-				var is_ev := DB.EVENT_SKINS.has(id) and str(DB.EVENT.get("skin", "")) == id
-				var wb := UI.button("EVENT ▶" if is_ev else "WARDROBE ▶", func(): main.go("event" if is_ev else "wardrobe", {"hero": id}), "GoldButton", Vector2(0, 30))
+			if DB.is_special_skin(id, i):
+				var is_ev := (i == DB.special_index(id)) and DB.EVENT_SKINS.has(id) and str(DB.EVENT.get("skin", "")) == id
+				var wb := UI.button("EVENT ▶" if is_ev else "WARDROBE ▶", func(): main.go("event" if is_ev else "wardrobe", {"hero": id, "idx": idx}), "GoldButton", Vector2(0, 30))
 				wb.add_theme_font_size_override("font_size", 12)
 				wb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 				wb.offset_left = -52

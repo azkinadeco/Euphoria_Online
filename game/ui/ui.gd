@@ -1296,32 +1296,32 @@ static func hero_aura(art: Control, col: Color, strength: float = 0.55) -> Textu
 ## "Costume" block: the hero's costume stages / evolutions as tiles (locked ones show the rank they need).
 ## Picking one wears it (Game.set_costume_form) then calls `after`. null when the hero has no costume set.
 static func costume_section(hid: String, toast: Callable, after: Callable, open_wardrobe: Callable = Callable()) -> VBoxContainer:
-	var forms := DB.special_forms(hid)
+	var cur := int(Game.hero(hid).get("skin", 0))
+	# the costume's stages only show while she wears a special costume (tap the costume outfit first)
+	if not DB.is_special_skin(hid, cur):
+		return null
+	var forms := DB.special_forms(hid, cur)
 	if forms.is_empty():
 		return null
-	var si := DB.special_index(hid)
-	var cur := int(Game.hero(hid).get("skin", 0))
-	# the costume's stages only show while she wears the costume (tap the costume outfit first)
-	if cur != si:
-		return null
+	var si := cur
 	var owned_c := Game.skin_unlocked(hid, si)
 	var box := vbox(8)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(label("COSTUME  •  %s" % str(DB.SPECIAL_SKINS.get(hid, "Costume")).to_upper(), 15, Color("#ffb8d6"), 3))
+	box.add_child(label("COSTUME  •  %s" % DB.special_skin_name(hid, si).to_upper(), 15, Color("#ffb8d6"), 3))
 	box.add_child(wrap_label("Her costume changes as she grows: stages open at 4★ and 5★, evolutions at 6★ and with Azure, Crimson, Violet and Abyss Evolution. Pick the look she wears." if owned_c else "Get this costume in the WARDROBE first; its stages and evolutions then open with her rank.", 13, MUTED))
 	var fg := HFlowContainer.new()
 	fg.add_theme_constant_override("h_separation", 8)
 	fg.add_theme_constant_override("v_separation", 8)
 	box.add_child(fg)
-	var cf := Game.costume_form(hid)
+	var cf := Game.costume_form(hid, si)
 	for k in forms.size():
 		var kk: int = k
 		var fm: Dictionary = forms[k]
-		var open := Game.costume_form_unlocked(hid, kk)
+		var open := Game.costume_form_unlocked(hid, kk, si)
 		var wearing := cur == si and kk == cf
-		var cap := ("WEARING" if wearing else DB.costume_form_label(fm)) if open else "Needs %s" % str(Game.costume_form_req(hid, kk)["label"])
+		var cap := ("WEARING" if wearing else DB.costume_form_label(fm)) if open else "Needs %s" % str(Game.costume_form_req(hid, kk, si)["label"])
 		fg.add_child(costume_tile(str(fm["base"]), cap, open, wearing, func():
-			var err := Game.set_costume_form(hid, kk)
+			var err := Game.set_costume_form(hid, kk, si)
 			if err != "":
 				toast.call(err)
 				return

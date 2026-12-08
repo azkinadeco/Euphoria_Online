@@ -366,5 +366,173 @@
   "dislikes": "People pulling her ears",
   "hobby": "Bunny patrol",
   "cv": "TBA"
+ },
+ "zara": {
+  "birthday": "12-31",
+  "height": 173,
+  "likes": "Starless nights, black coffee, bold mortals",
+  "dislikes": "Boredom, petty arrogance",
+  "hobby": "Shaping miniature galaxies",
+  "cv": "Voice Lab AI"
+ },
+ "bellona": {
+  "birthday": "04-18",
+  "height": 174,
+  "likes": "Fortified walls, hearty stew, polished steel",
+  "dislikes": "Reckless charges, rust",
+  "hobby": "Shield maintenance & chess",
+  "cv": "Voice Lab AI"
+ },
+ "helia": {
+  "birthday": "07-21",
+  "height": 169,
+  "likes": "Sunrise flights, citrus tarts, clear skies",
+  "dislikes": "Damp caves, oversleeping",
+  "hobby": "Dawn aerial patrols",
+  "cv": "Voice Lab AI"
+ },
+ "sirenna": {
+  "birthday": "06-19",
+  "height": 168,
+  "likes": "Moonlit tides, pearl jewelry, duets",
+  "dislikes": "Dry desert winds, off-key singing",
+  "hobby": "Composing tidal arias",
+  "cv": "Voice Lab AI"
+ },
+ "asmodea": {
+  "birthday": "02-14",
+  "height": 171,
+  "likes": "Dark chocolate, velvet cushions, teasing Commander",
+  "dislikes": "Cold tea, dishonest excuses",
+  "hobby": "Perfume blending",
+  "cv": "Voice Lab AI"
+ },
+ "azazela": {
+  "birthday": "10-13",
+  "height": 164,
+  "likes": "High rooftops, sweet crepes (secretly), night breezes",
+  "dislikes": "Stuffy sermons, having her wings poked",
+  "hobby": "Feather-charm crafting",
+  "cv": "Voice Lab AI"
+ },
+ "cassia": {
+  "birthday": "05-05",
+  "height": 167,
+  "likes": "Crimson roses, Earl Grey tea, clean footwork",
+  "dislikes": "Muddy boots, unchivalrous behaviour",
+  "hobby": "Ballroom fencing & pressing flowers",
+  "cv": "Voice Lab AI"
+ },
+ "lumina": {
+  "birthday": "08-15",
+  "height": 163,
+  "likes": "Stargazing, meteor showers, apple pie",
+  "dislikes": "Cloudy nights, gloomy faces",
+  "hobby": "Charting constellations",
+  "cv": "Voice Lab AI"
+ },
+ "mashiro": {
+  "birthday": "01-09",
+  "height": 160,
+  "likes": "Fresh snowfall, hot matcha, quiet reading",
+  "dislikes": "Humid heat, loud arguments",
+  "hobby": "Ice-flower sculpting",
+  "cv": "Voice Lab AI"
+ },
+ "ru": {
+  "birthday": "09-09",
+  "height": 154,
+  "likes": "Mitarashi dango, high rafters, hide-and-seek",
+  "dislikes": "Squeaky floorboards, bitter medicine",
+  "hobby": "Origami shuriken",
+  "cv": "Voice Lab AI"
+ },
+ "stella": {
+  "birthday": "11-23",
+  "height": 172,
+  "likes": "Astral charts, warm milk, honourable vows",
+  "dislikes": "Broken promises, disorder",
+  "hobby": "Night-watch astronomy",
+  "cv": "Voice Lab AI"
+ },
+ "yume": {
+  "birthday": "03-15",
+  "height": 162,
+  "likes": "Fluffy pillows, lavender scent, afternoon naps",
+  "dislikes": "Alarm bells, nightmares",
+  "hobby": "Dream-journal sketching",
+  "cv": "Voice Lab AI"
+ },
+ "kazumi": {
+  "birthday": "08-28",
+  "height": 166,
+  "likes": "Tailwinds, custom gunblades, street yakisoba",
+  "dislikes": "Jammed chambers, sitting still",
+  "hobby": "Gunblade customisation",
+  "cv": "Voice Lab AI"
+ },
+ "lunar": {
+  "birthday": "09-29",
+  "height": 168,
+  "likes": "Crescent nights, silver charms, silent forests",
+  "dislikes": "Blinding spotlights, noisy taverns",
+  "hobby": "Moonlit archery & blade meditation",
+  "cv": "Voice Lab AI"
+ },
+ "noel": {
+  "birthday": "12-24",
+  "height": 155,
+  "likes": "Hot cocoa, knitted scarves, snow runes",
+  "dislikes": "Slushy mud, melted snowmen",
+  "hobby": "Enchanting miniature snowmen",
+  "cv": "Voice Lab AI"
+ },
+ "osuri": {
+  "birthday": "04-27",
+  "height": 165,
+  "likes": "Jade lotuses, green tea, calm ponds",
+  "dislikes": "Perfume that gives away her stealth",
+  "hobby": "Bonsai & calligraphy",
+  "cv": "Voice Lab AI"
+ },
+ "scarlet": {
+  "birthday": "11-04",
+  "height": 170,
+  "likes": "Zeroed scopes, espresso, high vantage points",
+  "dislikes": "Crosswinds, wasted ammo",
+  "hobby": "Long-range marksmanship",
+  "cv": "Voice Lab AI"
+ },
+ "sora": {
+  "birthday": "07-03",
+  "height": 163,
+  "likes": "Dusk skies, fizzy soda, high-speed dives",
+  "dislikes": "Rubber insulation, cages",
+  "hobby": "Cloud-surfing at twilight",
+  "cv": "Voice Lab AI"
+ },
+ "maxima": {
+  "birthday": "05-29",
+  "height": 169,
+  "likes": "Heavy machinery, kittens, spicy curry",
+  "dislikes": "Cheap alloys, being called cute",
+  "hobby": "Tinkering in the armour hangar",
+  "cv": "Voice Lab AI"
+ },
+ "miyu": {
+  "birthday": "03-03",
+  "height": 157,
+  "likes": "Singing duets, strawberry parfaits, glowsticks",
+  "dislikes": "Sore throats, singing alone",
+  "hobby": "Writing cheer songs",
+  "cv": "Voice Lab AI"
+ },
+ "mona": {
+  "birthday": "10-20",
+  "height": 166,
+  "likes": "Starlit ponds, herbal tea, crystal mirrors",
+  "dislikes": "Muddy water, hasty guesses",
+  "hobby": "Water-mirror stargazing",
+  "cv": "Voice Lab AI"
  }
 }

@@ -165,6 +165,14 @@ func _render() -> void:
 		nl.offset_top = -22
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fr.add_child(nl)
+		if known:
+			var tc := DB.enemy_tier_color(eid)
+			var tp := UI.styled_panel(Color(0.05, 0.03, 0.09, 0.88), tc.lightened(0.2), 6, 1, 2.0)
+			tp.position = Vector2(4, 4)
+			tp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var tl := UI.label(DB.enemy_tier_name(eid).to_upper(), 9, tc.lightened(0.35), 2)
+			tp.add_child(tl)
+			fr.add_child(tp)
 		for sp in DB.PET_STORY_REQ.size():
 			if Game.pet_story_state(eid, sp) == "ready":
 				var sd := UI.label("♥", 16, Color("#ff8fb8"), 4)
@@ -220,9 +228,19 @@ func _render_detail() -> void:
 		_render_tame(id)
 		return
 	_detail.add_child(UI.label(DB.title_of(id), 13, Color("#d4b8ff"), 3))
+	var tier_col := DB.enemy_tier_color(id)
+	var trow := UI.hbox(6)
+	var tbadge := UI.styled_panel(Color(tier_col, 0.22), tier_col.lightened(0.25), 8, 1, 5.0)
+	tbadge.add_child(UI.label("TIER • " + DB.enemy_tier_name(id).to_upper(), 11, tier_col.lightened(0.4), 2))
+	trow.add_child(tbadge)
+	var rinfo := DB.role_info(id)
+	var rbadge := UI.styled_panel(Color(Color(str(rinfo[1])), 0.16), Color(str(rinfo[1])), 8, 1, 5.0)
+	rbadge.add_child(UI.label(str(rinfo[0]), 11, Color(str(rinfo[1])).lightened(0.25), 2))
+	trow.add_child(rbadge)
+	_detail.add_child(trow)
 	var el := UI.hbox(6)
 	el.add_child(UI.tex_rect(DB.icon(DB.ELEMENT_ICON.get(DB.element_of(id), "elem_light")), Vector2(22, 22)))
-	el.add_child(UI.label("%s  •  %s" % [DB.element_of(id), DB.role_of(id)], 14, DB.ELEMENT_COLOR.get(DB.element_of(id), UI.TEXT), 2))
+	el.add_child(UI.label("%s  •  %s" % [DB.element_of(id), str(rinfo[0])], 13, DB.ELEMENT_COLOR.get(DB.element_of(id), UI.TEXT), 2))
 	_detail.add_child(el)
 	var sk: Dictionary = DB.skill_of(id)   # with its generated description
 	_detail.add_child(UI.label("Skill: " + str(sk["name"]), 14, UI.GOLD, 2))

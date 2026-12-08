@@ -78,10 +78,11 @@ func _make_unit(d: Dictionary, side: int, order: int) -> Dictionary:
 		st["def"] = int(st["def"] * 1.2)
 	return {
 		"uid": units.size(), "side": side, "id": id, "cell": d["cell"], "order": order,
+		"role": DB.role_of(id), "range": DB.attack_range(id), "turn_n": 0,
 		"hp": st["hp"], "max_hp": st["hp"], "atk": st["atk"], "def": st["def"],
 		"elem": DB.element_of(id), "skill": DB.skill_at(DB.skill_of(id), int(d.get("skill_lv", 1)) + (1 if int(d.get("evo", 0)) >= 2 or int(d.get("awaken", 0)) >= 3 else 0)), "skill_lv": int(d.get("skill_lv", 1)), "boss": boss, "star": star,
 		"level": int(d.get("level", 1)), "alive": true, "stun": 0, "shield": 0,
-		"burns": [], "atk_up": 0.0, "atk_up_r": 0, "def_down": 0.0, "def_down_r": 0,
+		"burns": [], "atk_up": 0.0, "atk_up_r": 0, "atk_down": 0.0, "atk_down_r": 0, "def_down": 0.0, "def_down_r": 0,
 		"taunt": 0, "silence": 0, "heal_block": 0, "revive_used": false, "elite": bool(d.get("elite", false)), "mirror": bool(d.get("mirror", false)), "variant": str(d.get("variant", "")),
 		"passive": DB.passive_of(id), "rage": 0.0, "enraged": false, "crit_bonus": float(b.get("crit", 0.0)), "awaken": int(d.get("awaken", 0)), "evo": int(d.get("evo", 0)), "evo_star": int(d.get("evo_star", 0)),
 		"sets": (b.get("sets", []) as Array).duplicate(),
@@ -193,6 +194,11 @@ func _end_of_round() -> void:
 			if u["def_down_r"] == 0:
 				u["def_down"] = 0.0
 				events.append({"t": "status_end", "uid": u["uid"], "kind": "DEF ▼"})
+		if int(u.get("atk_down_r", 0)) > 0:
+			u["atk_down_r"] = int(u["atk_down_r"]) - 1
+			if int(u["atk_down_r"]) == 0:
+				u["atk_down"] = 0.0
+				events.append({"t": "status_end", "uid": u["uid"], "kind": "ATK ▼"})
 		if u["passive"] == "RAGE" and u["rage"] < 0.4:
 			u["rage"] = minf(0.4, u["rage"] + 0.08)
 			events.append({"t": "passive", "uid": u["uid"], "kind": "RAGE", "text": "RAGE +%d%%" % int(u["rage"] * 100)})
@@ -230,27 +236,73 @@ func _aim(u: Dictionary, aim: String) -> Dictionary:
 		return in_row[-1] if aim == "back" else in_row[0]
 	return foes[0]
 
+func _basic_skill_for(u: Dictionary) -> Dictionary:
+	var is_melee := str(u.get("range", "melee")) == "melee"
+	var role := str(u.get("role", "WARRIOR"))
+	var b_aim := "back" if role == "ASSASSIN" else "front"
+	return {
+		"name": "Melee Strike" if is_melee else "Ranged Shot",
+		"aim": b_aim,
+		"shape": "single",
+		"mult": 0.95 if is_melee else 0.92,
+		"basic": true,
+	}
+
+func _should_use_basic(u: Dictionary, sk: Dictionary) -> bool:
+	# Odd turns (1, 3, 5) unleash the unit's Skill; even turns (2, 4) weave in a Basic Attack
+	# (except ally_all supports when an ally needs revival or emergency healing).
+	var tn := int(u.get("turn_n", 1))
+	if tn % 2 == 1:
+		return false
+	if str(sk.get("aim", "front")) == "ally_all":
+		if sk.has("revive") and not bool(u.get("revive_used", false)):
+			for a in side_units(u["side"], false):
+				if not a["alive"]:
+					return false
+		for a in side_units(u["side"]):
+			if float(a["hp"]) / maxf(1.0, float(a["max_hp"])) < 0.65:
+				return false
+	return true
+
 func _act(u: Dictionary) -> void:
 	if u["stun"] > 0:
 		u["stun"] = 0
 		events.append({"t": "stunned", "uid": u["uid"]})
 		return
+	u["turn_n"] = int(u.get("turn_n", 0)) + 1
 	var sk: Dictionary = u["skill"]
+	var is_basic := false
+	var atk_range := str(u.get("range", DB.attack_range(str(u["id"]))))
 	if u["silence"] > 0:
 		# silenced: a weak basic attack instead of the skill
 		u["silence"] = 0
 		events.append({"t": "status_end", "uid": u["uid"], "kind": "SILENCE"})
-		sk = {"name": "Basic Attack (Silenced)", "aim": "front", "shape": "single", "mult": 0.6}
+		sk = _basic_skill_for(u)
+		sk["name"] = str(sk["name"]) + " (Silenced)"
+		sk["mult"] = 0.65
+		is_basic = true
+	elif _should_use_basic(u, sk):
+		sk = _basic_skill_for(u)
+		is_basic = true
 	if sk.has("taunt"):
 		u["taunt"] = int(sk["taunt"])
 	var aim: String = sk.get("aim", "front")
+	var shape: String = sk.get("shape", "single")
 	if aim == "ally_all":
 		var allies := side_units(u["side"])
-		events.append({"t": "act", "uid": u["uid"], "skill": sk["name"], "cells": allies.map(func(a): return a["cell"]), "target_side": u["side"]})
+		events.append({"t": "act", "uid": u["uid"], "skill": sk["name"], "cells": allies.map(func(a): return a["cell"]), "target_side": u["side"], "basic": false, "range": atk_range, "shape": shape, "aim": aim})
 		for a in allies:
-			_heal(a, int(u["atk"] * float(sk.get("heal", 0.8)) * HEAL_SCALE * rng.randf_range(0.95, 1.05)))
+			if sk.has("heal"):
+				_heal(a, int(u["atk"] * float(sk.get("heal", 0.8)) * HEAL_SCALE * rng.randf_range(0.95, 1.05)))
 			if sk.has("cleanse"):
 				_cleanse(a)
+			if sk.has("team_atk"):
+				a["atk_up"] = maxf(float(a["atk_up"]), float(sk["team_atk"]))
+				a["atk_up_r"] = 2
+				events.append({"t": "status", "uid": a["uid"], "kind": "ATK ▲"})
+			if sk.has("shield_team"):
+				a["shield"] = maxi(int(a["shield"]), int(a["max_hp"] * float(sk["shield_team"])))
+				events.append({"t": "status", "uid": a["uid"], "kind": "SHIELD"})
 		if sk.has("revive") and not u["revive_used"]:
 			for a in side_units(u["side"], false):
 				if not a["alive"]:
@@ -265,9 +317,9 @@ func _act(u: Dictionary) -> void:
 	var target := _aim(u, aim)
 	if target.is_empty():
 		return
-	var cells := DB.shape_cells(sk.get("shape", "single"), target["cell"])
+	var cells := DB.shape_cells(shape, target["cell"])
 	var foe_side: int = 1 - u["side"]
-	events.append({"t": "act", "uid": u["uid"], "skill": sk["name"], "cells": cells, "target_side": foe_side, "target": target["uid"]})
+	events.append({"t": "act", "uid": u["uid"], "skill": sk["name"], "cells": cells, "target_side": foe_side, "target": target["uid"], "basic": is_basic, "range": atk_range, "shape": shape, "aim": aim})
 	var dealt_total := 0
 	for c in cells:
 		var v := unit_at(foe_side, c)
@@ -276,7 +328,7 @@ func _act(u: Dictionary) -> void:
 		var crit_chance := BASE_CRIT + float(sk.get("crit_bonus", 0.0)) + (0.2 if u["passive"] == "PRECISION" else 0.0) + float(u["crit_bonus"])
 		var crit := rng.randf() < crit_chance
 		var em := DB.element_mult(u["elem"], v["elem"])
-		var atk := float(u["atk"]) * (1.0 + float(u["atk_up"]) + float(u["rage"]))
+		var atk := maxf(1.0, float(u["atk"]) * (1.0 + float(u["atk_up"]) + float(u["rage"]) - float(u.get("atk_down", 0.0))))
 		var def := float(v["def"]) * (1.0 - float(v["def_down"]))
 		if u["passive"] == "ARCANE":
 			def *= 0.75
@@ -316,13 +368,17 @@ func _act(u: Dictionary) -> void:
 			if sk.has("burn"):
 				v["burns"].append({"dmg": int(u["atk"] * float(sk["burn"]) * 2.0), "rounds": 2})
 				events.append({"t": "status", "uid": v["uid"], "kind": "BURN"})
-			elif (u["sets"] as Array).has("inferno"):
+			elif not is_basic and (u["sets"] as Array).has("inferno"):
 				v["burns"].append({"dmg": int(u["atk"] * 0.3), "rounds": 2})
 				events.append({"t": "status", "uid": v["uid"], "kind": "BURN"})
 			if sk.has("def_down"):
 				v["def_down"] = float(sk["def_down"])
 				v["def_down_r"] = 2
 				events.append({"t": "status", "uid": v["uid"], "kind": "DEF ▼"})
+			if sk.has("atk_down"):
+				v["atk_down"] = float(sk["atk_down"])
+				v["atk_down_r"] = 2
+				events.append({"t": "status", "uid": v["uid"], "kind": "ATK ▼"})
 			if sk.has("silence") and rng.randf() < float(sk["silence"]):
 				v["silence"] = 1
 				events.append({"t": "status", "uid": v["uid"], "kind": "SILENCE"})
@@ -336,11 +392,15 @@ func _act(u: Dictionary) -> void:
 	if sk.has("taunt") and u["alive"]:
 		events.append({"t": "status", "uid": u["uid"], "kind": "TAUNT"})
 	if sk.has("shield_self") and u["alive"]:
-		u["shield"] = int(u["max_hp"] * float(sk["shield_self"]))
+		u["shield"] = maxi(int(u["shield"]), int(u["max_hp"] * float(sk["shield_self"])))
 		events.append({"t": "status", "uid": u["uid"], "kind": "SHIELD"})
+	if sk.has("shield_team") and u["alive"]:
+		for a in side_units(u["side"]):
+			a["shield"] = maxi(int(a["shield"]), int(a["max_hp"] * float(sk["shield_team"])))
+			events.append({"t": "status", "uid": a["uid"], "kind": "SHIELD"})
 	if sk.has("team_atk"):
 		for a in side_units(u["side"]):
-			a["atk_up"] = float(sk["team_atk"])
+			a["atk_up"] = maxf(float(a["atk_up"]), float(sk["team_atk"]))
 			a["atk_up_r"] = 2
 			events.append({"t": "status", "uid": a["uid"], "kind": "ATK ▲"})
 
@@ -463,11 +523,13 @@ func _heal(t: Dictionary, amt: int) -> void:
 	events.append({"t": "heal", "uid": t["uid"], "amt": amt, "hp": t["hp"]})
 
 func _cleanse(t: Dictionary) -> void:
-	var had: bool = t["burns"].size() > 0 or int(t["stun"]) > 0 or float(t["def_down"]) > 0.0 or int(t["silence"]) > 0 or int(t["heal_block"]) > 0
+	var had: bool = t["burns"].size() > 0 or int(t["stun"]) > 0 or float(t["def_down"]) > 0.0 or float(t.get("atk_down", 0.0)) > 0.0 or int(t["silence"]) > 0 or int(t["heal_block"]) > 0
 	t["burns"] = []
 	t["stun"] = 0
 	t["def_down"] = 0.0
 	t["def_down_r"] = 0
+	t["atk_down"] = 0.0
+	t["atk_down_r"] = 0
 	t["silence"] = 0
 	t["heal_block"] = 0
 	if had:

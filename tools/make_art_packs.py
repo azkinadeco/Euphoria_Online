@@ -16,7 +16,7 @@ Run by tools/publish_web.sh before the export.  Usage: python3 tools/make_art_pa
 import glob, hashlib, json, os, re
 
 CHUNK = 6_000_000          # bytes per pack (small packs = low peak memory on phones, progress survives reloads)
-EVO = re.compile(r"_evo\d|_stage[2-9]")   # deferred forms: evolutions + stage 2..9 (Lv1 = stage1 stays)
+EVO = re.compile(r"_evo|_stage[2-9]")     # deferred forms: evolutions + stage 2..9 (matches *_evo* in export_presets.cfg)
 
 def remap_of(import_text):
     out = []

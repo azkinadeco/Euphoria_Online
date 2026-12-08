@@ -33,7 +33,11 @@ HERO_ORDER = [
     "mora", "abadonia", "aqua", "atalanta", "kali", "zennyo", "rubby", "schylua",
     "vexira", "siv", "sven", "angela", "kara", "mei", "ninger", "spimei",
     "luby", "gala", "morana", "seraph", "tamo", "aura", "fuji", "kyra",
-    "sharas", "toka", "tora", "tsundae", "vila", "yumi"
+    "sharas", "toka", "tora", "tsundae", "vila", "yumi",
+    # 7 December 2026 Heroes (21)
+    "zara", "bellona", "helia", "sirenna", "asmodea", "azazela", "cassia", "lumina",
+    "mashiro", "ru", "stella", "yume", "kazumi", "lunar", "noel", "osuri",
+    "scarlet", "sora", "maxima", "miyu", "mona",
 ]
 
 NPC_ORDER = ["shop1", "shop2", "hairly", "grafity"]
@@ -43,7 +47,10 @@ ENEMY_ORDER = [
     "ex_nymph", "graeae", "gumi_wolf", "hairly", "kurenai", "lamia", "lizamorph",
     "lolth", "nagini", "nox", "octavia", "octra", "rin", "roza", "scomantis",
     "selene", "serpentia", "skelinch", "slarkoi", "slime", "svormentis", "veyr_nok",
-    "voodoo", "xaniyus", "ygg_naar", "ymir"
+    "voodoo", "xaniyus", "ygg_naar", "ymir",
+    # 7 December 2026 Enemies (17)
+    "gru", "aeko", "orbis_bunny", "tenchu", "undying", "vespera", "bona", "gilda",
+    "sol", "vaelith_nova", "wyrm", "yvar", "dra", "snuki", "liewom", "pixie", "sl_013",
 ]
 
 NPC_CATS = {"greet", "tap", "thanks", "poor", "tap_head", "tap_body", "tap_legs", "idle", "browse", "bye"}
@@ -124,6 +131,28 @@ CHARACTER_VOICE_MAP = {
     "tsundae":  {"voiceId": "anime-lilith-menggoda", "vv": 4,  "speed": 0.96, "pitch": 3},  # Menggoda (Shikoku Metan Sexy)
     "vila":     {"voiceId": "anime-hina-ceria",      "vv": 68, "speed": 1.06, "pitch": 2},
     "yumi":     {"voiceId": "anime-momo-imut",       "vv": 45, "speed": 1.02, "pitch": 5},
+    # --- 21 NEW HEROES (7 Dec 2026 — 100% Female Anime JP) ---
+    "zara":     {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.94, "pitch": 2},  # Void Empress (dewasa berwibawa)
+    "bellona":  {"voiceId": "anime-reina-dewasa",    "vv": 2,  "speed": 0.98, "pitch": 2},  # Iron Citadel Knight (tegas dewasa)
+    "helia":    {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.06, "pitch": 3},  # Solar Valkyrie (ceria hangat)
+    "sirenna":  {"voiceId": "anime-lilith-menggoda", "vv": 66, "speed": 0.95, "pitch": 2},  # Tidal Diva (menggoda)
+    "asmodea":  {"voiceId": "anime-lilith-menggoda", "vv": 15, "speed": 0.94, "pitch": 2},  # Crimson Sin (menggoda)
+    "azazela":  {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.04, "pitch": 3},  # Fallenstar Reaper (tsundere)
+    "cassia":   {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.97, "pitch": 2},  # Rose Duelist (elegan dewasa)
+    "lumina":   {"voiceId": "anime-hina-ceria",      "vv": 68, "speed": 1.08, "pitch": 3},  # Starlight Greatsword (ceria)
+    "mashiro":  {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.94, "pitch": 3},  # Frostblossom (dingin lembut)
+    "ru":       {"voiceId": "anime-momo-imut",       "vv": 58, "speed": 1.08, "pitch": 4},  # Shadowfang Kunoichi (imut lincah)
+    "stella":   {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.97, "pitch": 2},  # Celestial Bastion (lembut suci)
+    "yume":     {"voiceId": "anime-yui-lembut",      "vv": 46, "speed": 0.94, "pitch": 3},  # Dreamweaver (lembut mengantuk)
+    "kazumi":   {"voiceId": "anime-akane-kasar",     "vv": 7,  "speed": 1.06, "pitch": 2},  # Stormwind Gunblade (tomboy energik)
+    "lunar":    {"voiceId": "anime-rei-sedih",       "vv": 61, "speed": 0.95, "pitch": 2},  # Crescent Hunter (dingin tenang)
+    "noel":     {"voiceId": "anime-momo-imut",       "vv": 43, "speed": 1.06, "pitch": 5},  # Winter Rune (imut ceria)
+    "osuri":    {"voiceId": "anime-yui-lembut",      "vv": 16, "speed": 0.96, "pitch": 2},  # Jade Lotus Assassin (sopan lembut)
+    "scarlet":  {"voiceId": "anime-reina-dewasa",    "vv": 77, "speed": 0.96, "pitch": 2},  # Crimson Sniper (dewasa keren)
+    "sora":     {"voiceId": "anime-hina-ceria",      "vv": 73, "speed": 1.08, "pitch": 3},  # Duskwing Nightblade (ceria cepat)
+    "maxima":   {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.03, "pitch": 2},  # Titanium Fortress (tegas tsundere)
+    "miyu":     {"voiceId": "anime-momo-imut",       "vv": 1,  "speed": 1.08, "pitch": 5},  # Starsong Idol (imut idol)
+    "mona":     {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.95, "pitch": 3},  # Astral Mirror Witch (lembut misterius)
 
     # --- 4 NPCs (100% Female Anime JP) ---
     "shop1":    {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.05, "pitch": 2},
@@ -164,6 +193,24 @@ CHARACTER_VOICE_MAP = {
     "xaniyus":        {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.96, "pitch": 3},
     "ygg_naar":       {"voiceId": "anime-reina-dewasa",    "vv": 77, "speed": 0.94, "pitch": 2},
     "ymir":           {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.96, "pitch": 2},
+    # --- 17 NEW ENEMIES (7 Dec 2026 — 100% Female Anime JP) ---
+    "gru":            {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.95, "pitch": 2},
+    "aeko":           {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.05, "pitch": 3},
+    "orbis_bunny":    {"voiceId": "anime-momo-imut",       "vv": 58, "speed": 1.08, "pitch": 5},
+    "tenchu":         {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.97, "pitch": 2},
+    "undying":        {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.94, "pitch": 2},
+    "vespera":        {"voiceId": "anime-lilith-menggoda", "vv": 66, "speed": 0.95, "pitch": 2},
+    "bona":           {"voiceId": "anime-momo-imut",       "vv": 45, "speed": 1.06, "pitch": 4},
+    "gilda":          {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.02, "pitch": 2},
+    "sol":            {"voiceId": "anime-rei-sedih",       "vv": 47, "speed": 0.95, "pitch": 2},
+    "vaelith_nova":   {"voiceId": "anime-rika-marah",      "vv": 73, "speed": 1.04, "pitch": 2},
+    "wyrm":           {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.95, "pitch": 3},
+    "yvar":           {"voiceId": "anime-rei-sedih",       "vv": 61, "speed": 0.96, "pitch": 2},
+    "dra":            {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.08, "pitch": 3},
+    "snuki":          {"voiceId": "anime-momo-imut",       "vv": 43, "speed": 1.06, "pitch": 4},
+    "liewom":         {"voiceId": "anime-yui-lembut",      "vv": 46, "speed": 0.98, "pitch": 4},
+    "pixie":          {"voiceId": "anime-momo-imut",       "vv": 1,  "speed": 1.08, "pitch": 5},
+    "sl_013":         {"voiceId": "anime-rei-sedih",       "vv": 48, "speed": 0.96, "pitch": 3},
 }
 
 
@@ -303,6 +350,11 @@ def save_report(rep):
         json.dump(rep, f, ensure_ascii=False, indent=2)
 
 
+class QuotaHoldError(RuntimeError):
+    """Raised when both Gemini TTS and FreeTTS quotas are exhausted and --no-voicevox is active."""
+    pass
+
+
 def synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=True):
     """Synthesize a single line following strict provider priority:
     gemini-tts -> freetts-api -> (voicevox only if allow_voicevox=True)."""
@@ -343,6 +395,8 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=True):
             res = post_json(f"{VOICELAB_BASE}/api/generate", payload, timeout=75)
         except Exception as e:
             err_msg = str(e)
+            if "Operation not permitted" in err_msg or "Connection refused" in err_msg:
+                raise RuntimeError(f"Cannot reach Voice Lab server at {VOICELAB_BASE}: {err_msg}")
             if provider == "gemini-tts":
                 event = f"Gemini TTS error/limit at {cid}_{cat} ({err_msg}) -> switching to freetts-api"
                 print("  [!]", event, flush=True)
@@ -354,12 +408,12 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=True):
             elif provider == "freetts-api":
                 if not allow_voicevox:
                     freetts_retries += 1
-                    if freetts_retries <= 3:
+                    if freetts_retries <= 2:
                         wait_s = 3 * freetts_retries
-                        print(f"  [!] FreeTTS error at {cid}_{cat} ({err_msg}), retrying in {wait_s}s ({freetts_retries}/3)...", flush=True)
+                        print(f"  [!] FreeTTS error at {cid}_{cat} ({err_msg}), retrying in {wait_s}s ({freetts_retries}/2)...", flush=True)
                         time.sleep(wait_s)
                         continue
-                    raise RuntimeError(f"FreeTTS failed after retries at {cid}_{cat} and --no-voicevox is set: {err_msg}")
+                    raise QuotaHoldError(f"Gemini TTS & FreeTTS quota/limit reached at {cid}_{cat}: {err_msg}")
                 event = f"FreeTTS error/limit at {cid}_{cat} ({err_msg}) -> switching to voicevox"
                 print("  [!]", event, flush=True)
                 rep["quota_events"].append({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": event, "char": cid, "cat": cat})
@@ -389,16 +443,16 @@ def synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=True):
             continue
 
         if provider == "freetts-api":
-            if ("FreeTTS" in model or "Neural Turbo" in model) and "429" not in fb:
+            if ("FreeTTS" in model or "Neural Turbo" in model) and "VOICEVOX" not in model.upper() and "429" not in fb and audio_url:
                 return audio_url, model, "freetts", ("FreeTTS" in model)
             if not allow_voicevox:
                 freetts_retries += 1
-                if freetts_retries <= 3:
-                    wait_s = 4 * freetts_retries
-                    print(f"  [!] FreeTTS fallback/limit at {cid}_{cat} ({fb or model}), retrying in {wait_s}s ({freetts_retries}/3)...", flush=True)
+                if freetts_retries <= 2:
+                    wait_s = 3 * freetts_retries
+                    print(f"  [!] FreeTTS fallback/limit at {cid}_{cat} ({fb or model}), retrying in {wait_s}s ({freetts_retries}/2)...", flush=True)
                     time.sleep(wait_s)
                     continue
-                raise RuntimeError(f"FreeTTS unavailable at {cid}_{cat} ({fb or model}) and --no-voicevox is set.")
+                raise QuotaHoldError(f"Gemini TTS & FreeTTS quota exhausted at {cid}_{cat} ({fb or model}); holding remaining clips (--no-voicevox).")
             event = f"FreeTTS quota exhausted at {cid}_{cat} (notice: {fb or model}) -> switching to voicevox"
             print("  [!]", event, flush=True)
             rep["quota_events"].append({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": event, "char": cid, "cat": cat})
@@ -448,6 +502,7 @@ def main():
     group = "all"
     force = False
     allow_voicevox = True
+    status_only = False
     only_chars = set()
 
     i = 0
@@ -460,6 +515,9 @@ def main():
             i += 1
         elif args[i] == "--no-voicevox":
             allow_voicevox = False
+            i += 1
+        elif args[i] == "--status":
+            status_only = True
             i += 1
         elif args[i] == "--reset-provider" and i + 1 < len(args):
             rep = load_report()
@@ -476,6 +534,26 @@ def main():
     rep = load_report()
     queue = build_queue(vl, group=group, only_chars=only_chars if only_chars else None)
     total = len(queue)
+    if status_only:
+        pending = []
+        pending_chars = []
+        done_n = 0
+        for (_, q_cid, q_cat, _) in queue:
+            k = f"{q_cid}_{q_cat}"
+            w = os.path.join(OUT_DIR, f"{k}.wav")
+            if k in rep.get("completed", {}) and os.path.exists(w) and os.path.getsize(w) > 1000:
+                done_n += 1
+            else:
+                pending.append(k)
+                if q_cid not in pending_chars:
+                    pending_chars.append(q_cid)
+        if pending:
+            rep["held_characters"] = pending_chars
+            rep["held_clips_count"] = len(pending)
+            rep["held_clips"] = pending
+            save_report(rep)
+        print(f"=== Voice Queue Status ({group}) === completed={done_n}/{total} held_clips={len(pending)} held_chars={len(pending_chars)}: {pending_chars}", flush=True)
+        return
     print(f"=== Voice Lab Batch Generator === group={group} total_clips={total} active_provider={rep['active_provider']}", flush=True)
 
     done_count = 0
@@ -488,7 +566,22 @@ def main():
 
         vcfg = CHARACTER_VOICE_MAP.get(cid, {"voiceId": "anime-yui-lembut", "vv": 0, "speed": 1.0, "pitch": 2})
         t0 = time.time()
-        audio_url, model, engine_key, is_freetts = synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=allow_voicevox)
+        try:
+            audio_url, model, engine_key, is_freetts = synthesize_line(cid, cat, jp_text, vcfg, rep, allow_voicevox=allow_voicevox)
+        except QuotaHoldError as qerr:
+            held = [f"{q_cid}_{q_cat}" for (_, q_cid, q_cat, _) in queue[idx - 1:]]
+            held_chars = []
+            for (_, q_cid, _, _) in queue[idx - 1:]:
+                if q_cid not in held_chars:
+                    held_chars.append(q_cid)
+            rep["held_reason"] = str(qerr)
+            rep["held_characters"] = held_chars
+            rep["held_clips_count"] = len(held)
+            rep["held_clips"] = held
+            save_report(rep)
+            print(f"\n[HOLD] {qerr}", flush=True)
+            print(f"[HOLD] Completed {done_count}/{total} clips so far. Held {len(held)} clips across {len(held_chars)} characters: {held_chars}", flush=True)
+            return
 
         pitch_factor = VV_PITCH_RESTORE.get(vcfg["vv"], 1.0) if engine_key == "voicevox" else 1.0
         full_url = audio_url if audio_url.startswith("http") else f"{VOICELAB_BASE}{audio_url}"
@@ -520,6 +613,11 @@ def main():
         done_count += 1
         print(f"[{idx}/{total}] ({kind}) {key} -> {vcfg['voiceId']} (vv={vcfg['vv']}) via {model} ({dt:.1f}s)", flush=True)
 
+    rep.pop("held_reason", None)
+    rep.pop("held_characters", None)
+    rep.pop("held_clips_count", None)
+    rep.pop("held_clips", None)
+    save_report(rep)
     print(f"=== Completed {done_count}/{total} clips === Counts: {rep['counts_by_engine']}", flush=True)
     if rep["quota_events"]:
         print("Quota events:", json.dumps(rep["quota_events"][-6:], ensure_ascii=False, indent=2), flush=True)

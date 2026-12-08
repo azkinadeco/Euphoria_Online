@@ -81,7 +81,7 @@ func build() -> void:
 			st.tween_property(_hero_art, "position:x", x0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			st.tween_property(_hero_art, "modulate:a", 1.0, 0.25)).call_deferred()
 		params.erase("swipe")
-	if _enemy == "" and lskin > 0 and lskin == DB.special_index(hid):
+	if _enemy == "" and lskin > 0 and DB.is_special_skin(hid, lskin):
 		# special skin showcase: sparkles around the secretary in her Evolution tier colour (gold before evolving)
 		var lev := int(Game.hero(hid).get("evo", 0))
 		var spc := Color("#ffd479") if lev <= 0 else (DB.evo_color(lev).lightened(0.3) if lev < DB.MAX_EVO else Color("#a66bff"))
@@ -307,7 +307,7 @@ func _build_right_cards() -> void:
 	if not fest.is_empty() and Game.feature_unlocked("festival"):
 		_slides.append({"tag": "SEASONAL FESTIVAL", "tag_col": Color(str(fest["color"])), "title": str(fest["name"]).to_upper(), "sub": "Lantern Charms • %s & %s" % [DB.name_of(fest["featured"][0]).split(" ")[0], DB.name_of(fest["featured"][1]).split(" ")[0]],
 			"bg": fest["bg"], "art": fest["featured"][0], "btn": "VISIT", "route": "festival", "params": {}})
-	_slides.append({"tag": "WARDROBE", "tag_col": Color("#ffd479"), "title": "SPECIAL SKINS", "sub": "%d exclusive outfits • +10%% ATK & HP while worn" % DB.SPECIAL_SKINS.size(),
+	_slides.append({"tag": "WARDROBE", "tag_col": Color("#ffd479"), "title": "SPECIAL SKINS", "sub": "%d exclusive outfits • +10%% ATK & HP while worn" % DB.wardrobe_entries().size(),
 		"bg": "blackmarket", "art": "eropatra", "img": ["res://art/characters/heroes/eropatra/char/eropatra_char_special_alt1.png"], "btn": "WARDROBE", "route": "wardrobe", "params": {}})
 	if Game.feature_unlocked("pass"):
 		_slides.append({"tag": "SEASON PASS", "tag_col": Color("#c77dff"), "title": "PASS Lv.%d / %d" % [Game.pass_level(), DB.PASS_LEVELS], "sub": "Free + Premium rewards • Oath Ring at Lv.30",
@@ -940,14 +940,14 @@ func _on_hero_touch(ry: float, at: Vector2) -> void:
 	var tw := _hero_art.create_tween()
 	match zone:
 		"head":
-			line = Game.voice(hid, "bond" if int(h.get("bond", 1)) >= 3 else "greet")
+			line = Game.hero_click_line(hid, "head", "bond" if int(h.get("bond", 1)) >= 3 else "greet")
 			tw.tween_property(_hero_art, "scale", Vector2(1.02, 0.97), 0.12).set_trans(Tween.TRANS_QUAD)
 			tw.tween_property(_hero_art, "scale", Vector2(0.99, 1.02), 0.12)
 			tw.tween_property(_hero_art, "scale", Vector2.ONE, 0.15)
 			_heart_burst()
 			_float_mark(at, "♥ pat pat", Color("#ff8fb8"))
 		"body":
-			line = Game.voice(hid, "tap")
+			line = Game.hero_click_line(hid, "body", "tap")
 			for i in 3:
 				tw.tween_property(_hero_art, "rotation", 0.02, 0.06)
 				tw.tween_property(_hero_art, "rotation", -0.02, 0.06)
@@ -957,7 +957,7 @@ func _on_hero_touch(ry: float, at: Vector2) -> void:
 			mt.tween_property(_hero_art, "self_modulate", Color.WHITE, 0.6)
 			_float_mark(at, "///", Color("#ff6f9a"))
 		_:
-			line = Game.voice(hid, "tap")
+			line = Game.hero_click_line(hid, "legs", "tap")
 			tw.tween_property(_hero_art, "position:y", base_y - 34, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(_hero_art, "position:y", base_y, 0.3).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 			_float_mark(_hero_center() - Vector2(0, _hero_art.size.y * 0.42), "!", Color("#ffd479"), 56)
@@ -1465,17 +1465,19 @@ func _next_outfit() -> void:
 	var n := DB.art_list(hid).size()
 	var cur := int(Game.hero(hid).get("skin", 0))
 	# wearing a costume with several unlocked stages: step through the stages before the next outfit
-	if cur == DB.special_index(hid) and DB.special_forms(hid).size() > 1:
-		var cf := Game.costume_form(hid)
-		for k in range(cf + 1, DB.special_forms(hid).size()):
-			if Game.costume_form_unlocked(hid, k):
-				Game.set_costume_form(hid, k)
+	if DB.is_special_skin(hid, cur) and DB.special_forms(hid, cur).size() > 1:
+		var forms := DB.special_forms(hid, cur)
+		var cf := Game.costume_form(hid, cur)
+		for k in range(cf + 1, forms.size()):
+			if Game.costume_form_unlocked(hid, k, cur):
+				Game.set_costume_form(hid, k, cur)
 				Game.sfx("star_up")
-				main.toast("Costume: %s" % DB.costume_form_label(DB.special_forms(hid)[k]), UI.GOLD)
+				main.toast("Costume: %s" % DB.costume_form_label(forms[k]), UI.GOLD)
 				main.replace("lobby")
 				return
 		# past the last stage: start from the first stage next time this costume comes round
-		Game.hero(hid)["costume_form"] = 0
+		var fkey := "costume_form2" if cur == DB.special2_index(hid) else "costume_form"
+		Game.hero(hid)[fkey] = 0
 	for i in range(1, n + 1):
 		var k := (cur + i) % n
 		if Game.skin_unlocked(hid, k):

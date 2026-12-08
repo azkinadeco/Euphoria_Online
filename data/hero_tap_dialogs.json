@@ -1,0 +1,527 @@
+{
+ "zara": {
+  "head": [
+   "Touching the crown of the Void Empress? ...Strange how warm your hand feels.",
+   "Hmph. Only you are permitted to pat eternity itself."
+  ],
+  "body": [
+   "Careful, Commander. Lean any closer and my gravity will never let you go.",
+   "Fufu... staring into the cosmic abyss? The abyss is staring right back at you."
+  ],
+  "legs": [
+   "Kneeling before your Empress? Good—Wait, don't tickle my ankle!",
+   "Step lightly. Even stars bend beneath my heels."
+  ],
+  "prompt": [
+   "Even eternity feels fleeting beside you. Tell me, Commander—what do you seek in my Void?",
+   [
+    "\"A future with you.\"",
+    "\"Unstoppable power.\""
+   ],
+   [
+    "Fufu... greedy mortal. Very well—I grant you both myself and eternity.",
+    "Power? Then stand beside my throne and watch creation bow."
+   ]
+  ]
+ },
+ "bellona": {
+  "head": [
+   "A-a head pat during inspection?! My helmet isn't hiding my blush at all!",
+   "Mm... thank you, Commander. Even an iron wall likes feeling appreciated."
+  ],
+  "body": [
+   "Citadel armour thickness: maximum! ...Wait, why does my heart still race when you tap there?!",
+   "Reporting! Morale just rose by two hundred percent!"
+  ],
+  "legs": [
+   "My greaves are braced! Nothing can knock me down—except maybe you teasing me!",
+   "C-Commander, eyes up front during formation drills!"
+  ],
+  "prompt": [
+   "My shield has no cracks, Commander. Want to test my defense or take a break together?",
+   [
+    "\"Rest your shield beside me.\"",
+    "\"Show me your strongest stance!\""
+   ],
+   [
+    "...Yes, sir. Setting the greatshield down—just for a few quiet minutes with you.",
+    "Hah! Watch closely—nothing in this world gets past Bellona Bulwark!"
+   ]
+  ]
+ },
+ "helia": {
+  "head": [
+   "Ehehe, patting my head makes my halo glow twice as bright!",
+   "Careful, I'm warm like morning sunshine—don't get dazzled!"
+  ],
+  "body": [
+   "Hey~ That tickles my wings! Look, golden feathers are fluttering everywhere!",
+   "Feeling cold, Commander? Come hug your personal sun!"
+  ],
+  "legs": [
+   "Ready to leap into the dawn sky whenever you give the word!",
+   "Whoa! Don't tug my ankle ribbon, I'll tumble out of the air!"
+  ],
+  "prompt": [
+   "The sun is shining just for us! Where should I fly you today, Commander?",
+   [
+    "\"Above the clouds, just us two.\"",
+    "\"Straight to the front lines!\""
+   ],
+   [
+    "Hold tight to me then—nobody above the clouds can interrupt us!",
+    "That's the spirit! My solar spear is already blazing!"
+   ]
+  ]
+ },
+ "sirenna": {
+  "head": [
+   "Ara~ Stroking a siren's hair? Careful, that's how sailors fall hopelessly in love♪",
+   "Mm... your hand feels like warm sunlight reaching the ocean floor."
+  ],
+  "body": [
+   "Fufu, listening to my heartbeat or my melody? Both are beating in your rhythm~",
+   "Naughty Commander~ Touching a diva without buying a front-row ticket first?"
+  ],
+  "legs": [
+   "Even on land, my steps flow like ocean waves. Care to dance?",
+   "Ahn~ Careful, the seafoam lace is delicate!"
+  ],
+  "prompt": [
+   "I'm composing a private aria tonight, Commander. What mood would you like me to sing?",
+   [
+    "\"Something gentle, just for me.\"",
+    "\"A song that turns the tide of battle!\""
+   ],
+   [
+    "Fufu, close your eyes then... this lullaby belongs only to your ears♪",
+    "Then listen as the whole ocean rises at our command!"
+   ]
+  ]
+ },
+ "asmodea": {
+  "head": [
+   "Mm♡ Stroking my horns so tenderly... are you trying to tame a Sin Sovereign?",
+   "Careful, darling—keep spoiling me and I won't let you leave tonight♡"
+  ],
+  "body": [
+   "Fufu, drawn to the heat? My flames only burn those I dislike~",
+   "Ahn... your touch is far more intoxicating than any mortal temptation."
+  ],
+  "legs": [
+   "Admiring my heels, Commander? Come closer, I don't bite... hard♡",
+   "Oh my, bold eyes you have. I adore honesty."
+  ],
+  "prompt": [
+   "A contract with Asmodea grants your deepest wish, darling. What shall we seal tonight?",
+   [
+    "\"Stay by my side forever.\"",
+    "\"Burn every obstacle in our path.\""
+   ],
+   [
+    "Fufu♡ Signed upon your lips—now you're mine for eternity.",
+    "Gladly! Watch the battlefield turn into our crimson garden!"
+   ]
+  ]
+ },
+ "azazela": {
+  "head": [
+   "H-hey! Stop ruffling my hair like I'm some stray angel! ...I didn't say stop completely!",
+   "Ugh, why is your hand so warm?! It's messing up my cool reaper vibe!"
+  ],
+  "body": [
+   "D-don't poke my wings! Fallen feathers are super sensitive, idiot!",
+   "W-what are you staring at?! My scythe is over HERE!"
+  ],
+  "legs": [
+   "I'm not tripping! These boots were made for sky-reaping!",
+   "Hya! Warn a girl before you tap down there!"
+  ],
+  "prompt": [
+   "Hmph, since you keep clicking on me, you obviously want something! Spit it out!",
+   [
+    "\"I just wanted to see your smile.\"",
+    "\"Let's go sharpen your scythe.\""
+   ],
+   [
+    "M-my smile?! Idiot, don't say stuff like that out of nowhere... *blush*",
+    "Oh! Now you're talking! Come on, watch my new crescent swing!"
+   ]
+  ]
+ },
+ "cassia": {
+  "head": [
+   "Oh my~ Adjusting the rose in my hair, Commander? How chivalrous of you.",
+   "Fufu, even the proudest duelist melts under a gentle touch like yours."
+  ],
+  "body": [
+   "En garde! ...Oh, it's only you. My guard seems to slip whenever you're near.",
+   "Careful of the rose brooch—though its thorns never prick someone I cherish."
+  ],
+  "legs": [
+   "Footwork is the soul of fencing! Would you care for a waltz instead?",
+   "Kya! That was an unannounced lunge, Commander!"
+  ],
+  "prompt": [
+   "A duelist fights best with a clear pledge. To whom should I dedicate today's rose?",
+   [
+    "\"Dedicate it to our bond.\"",
+    "\"To flawless victory!\""
+   ],
+   [
+    "Gladly, my Commander. This crimson rose blooms solely for you.",
+    "Magnificent! Watch my blade paint a masterpiece on the field!"
+   ]
+  ]
+ },
+ "lumina": {
+  "head": [
+   "Ehehe, head pats recharge my starlight faster than resting!",
+   "Careful of my hairpins—they sparkle extra bright when I'm happy!"
+  ],
+  "body": [
+   "Whoa! Testing my core balance? Solid as a shooting star!",
+   "My heart's shining almost as bright as my greatsword right now!"
+  ],
+  "legs": [
+   "Ready to dash across the battlefield in one bound!",
+   "Hey, haha, that tickles!"
+  ],
+  "prompt": [
+   "Look how bright my starlight blade is glowing! Want to make a wish on it?",
+   [
+    "\"Wish that we always fight together.\"",
+    "\"Wish for a critical strike!\""
+   ],
+   [
+    "Wish granted! No matter where the stars lead, I'm right beside you!",
+    "Leave it to me—one flash and the boss won't know what hit 'em!"
+   ]
+  ]
+ },
+ "mashiro": {
+  "head": [
+   "...Mm. Your palm is warm. Snowflakes melt right away on my hair when you touch me.",
+   "Just a little longer... please don't pull your hand back yet."
+  ],
+  "body": [
+   "My pulse feels faster than usual. Is this... because of your warmth?",
+   "Careful—my frost blade chills the air, so stay close to me."
+  ],
+  "legs": [
+   "Snow crunches softly underfoot... I like walking in step with you.",
+   "...! You surprised me, Commander."
+  ],
+  "prompt": [
+   "...It's snowing quietly. What would you like to do together, Commander?",
+   [
+    "\"Share a warm cup of tea.\"",
+    "\"Practice spellblade forms.\""
+   ],
+   [
+    "...Warm tea with you sounds wonderful. My hands already feel warmer.",
+    "Understood. Watch the frost blossoms bloom along my edge."
+   ]
+  ]
+ },
+ "ru": {
+  "head": [
+   "Nyaa~ Head pats?! A kunoichi's greatest weakness has been discovered!",
+   "Ehehe, scratch behind my ears—I mean, my headband—one more time!"
+  ],
+  "body": [
+   "Poof! Smoke bomb—aw, you caught me before I could vanish!",
+   "Hidden kunai check: all accounted for! Heart rate check: super fast!"
+  ],
+  "legs": [
+   "Silent ninja footwork! Tip-toe, tip-toe~",
+   "Hyau! Don't grab a ninja's ankle, I'll drop from the ceiling!"
+  ],
+  "prompt": [
+   "Psst, Commander! Secret ninja report—I've got free time! What's my covert mission?",
+   [
+    "\"Sneak off for sweet dango together.\"",
+    "\"Scout the enemy backline!\""
+   ],
+   [
+    "Best mission EVER! My lips are sealed—unless there's sweet soy glaze!",
+    "Roger that! Blink once and their backline's already gone!"
+   ]
+  ]
+ },
+ "stella": {
+  "head": [
+   "C-Commander... patting a knight's head in full regalia is against protocol... yet comforting.",
+   "May the starlight bless the hand that guides us."
+  ],
+  "body": [
+   "My celestial breastplate never wavers—though your closeness tests my composure!",
+   "Stand right behind me whenever danger approaches."
+  ],
+  "legs": [
+   "Planted firm like a pillar of heaven!",
+   "Oh! Forgive me, you startled me for a heartbeat."
+  ],
+  "prompt": [
+   "The night watch is calm, Commander. How may your Celestial Bastion serve you?",
+   [
+    "\"Keep me company under the stars.\"",
+    "\"Fortify our frontline defense.\""
+   ],
+   [
+    "...Nothing would honour me more than watching the constellations beside you.",
+    "At once! Neither blade nor spell shall breach our formation!"
+   ]
+  ]
+ },
+ "yume": {
+  "head": [
+   "Mmm~ Keep patting my head like that and I'll fall asleep right on your shoulder♪",
+   "Fufu, soft hands... feels just like the dream I had last night~"
+  ],
+  "body": [
+   "Poke me again and I'll pull you straight into a daydream with me♪",
+   "Are you checking if I'm real or an illusion? Touch closer and find out~"
+  ],
+  "legs": [
+   "Floating half in a dream makes footsteps light as clouds~",
+   "Kyan! That woke me right up, naughty Commander!"
+  ],
+  "prompt": [
+   "Yawn~ Come rest a moment, Commander. What kind of dream shall I weave for you?",
+   [
+    "\"A cozy dream with you in it.\"",
+    "\"A dream where our enemies fall asleep!\""
+   ],
+   [
+    "Hehe, rest your head right here then... I'm already in it♪",
+    "Leave it to Yume—one swing and they won't wake till tomorrow!"
+   ]
+  ]
+ },
+ "kazumi": {
+  "head": [
+   "Haha, watch the hair! The wind took ten minutes to style it this cool!",
+   "Aw, alright, a pat from my favourite partner isn't half bad!"
+  ],
+  "body": [
+   "Careful, gunblade holster's strapped right there! Always ready to draw!",
+   "Feeling the breeze? Stick with me and you'll never get bogged down!"
+  ],
+  "legs": [
+   "Light boots, fast draw—that's how a wind-runner fights!",
+   "Whoa! Testing my reflexes, boss? Nearly jumped ten feet!"
+  ],
+  "prompt": [
+   "Gunblade's polished and gleaming! How do you want me fighting next round, partner?",
+   [
+    "\"Watch my back and stay safe.\"",
+    "\"Go full throttle with wind shots!\""
+   ],
+   [
+    "Heh, deal! We go out together and we come back grinning together!",
+    "Haha, music to my ears! Full burst coming right up!"
+   ]
+  ]
+ },
+ "lunar": {
+  "head": [
+   "...Stroking a hunter's head under the crescent moon? You truly fear nothing.",
+   "Mm... quiet moments like this make the long night worth enduring."
+  ],
+  "body": [
+   "My cloak Drinks in the moonlight—stay beneath it if you wish to hide from the world.",
+   "Your pulse is calm. Good. Mine... is slightly less calm near you."
+  ],
+  "legs": [
+   "Not even dry leaves rustle beneath my stride.",
+   "...! Fast reflexes, Commander. You caught me off guard."
+  ],
+  "prompt": [
+   "The eclipse approaches, Commander. Where should I turn my crescent blades?",
+   [
+    "\"Stay close and guard my shadow.\"",
+    "\"Hunt down their strongest threat.\""
+   ],
+   [
+    "As you wish. Until dawn breaks, I am bound to your shadow.",
+    "Consider the target already marked by moonlight."
+   ]
+  ]
+ },
+ "noel": {
+  "head": [
+   "Ehehe~ Your hand is so warm! Careful or you'll melt the snowflakes in my hair!",
+   "More head pats please! It charges up my winter rune power!"
+  ],
+  "body": [
+   "Look, look! When you tap me, tiny ice sparkles pop out like fireworks!",
+   "Hyaa! Cold hands?! Wait—yours are actually super toasty!"
+  ],
+  "legs": [
+   "Snow boots laced tight! Ready to skate right into spell range!",
+   "Wawa! Don't trip me, I'll spill my rune pouch!"
+  ],
+  "prompt": [
+   "Ta-da! I carved a brand-new frost rune! Want to see what it does, Commander?",
+   [
+    "\"Make snow flowers fall around us!\"",
+    "\"Freeze the enemies solid!\""
+   ],
+   [
+    "Yay, look up! Twinkling snow petals that don't feel cold at all!",
+    "Hehe, icy spellblade mode activated! Nobody's moving an inch!"
+   ]
+  ]
+ },
+ "osuri": {
+  "head": [
+   "M-my lord... receiving praise like this makes my heart stray from silent discipline...",
+   "Your hand is gentle... like spring wind over a lotus pond."
+  ],
+  "body": [
+   "My blades are hidden within my sleeves—please be careful where you reach, my lord!",
+   "...Even trained shinobi blush when looked at so earnestly."
+  ],
+  "legs": [
+   "Swift enough to cross water ripples without sinking.",
+   "Ah! My lord, you startled your own shadow guard!"
+  ],
+  "prompt": [
+   "No eyes watch us now, my lord. What command do you have for Osuri?",
+   [
+    "\"Drop your guard and relax with me.\"",
+    "\"Eliminate our foes swiftly.\""
+   ],
+   [
+    "...Yes, my lord. Beside you, I need no mask at all.",
+    "By the jade lotus—it shall be done in a single breath."
+   ]
+  ]
+ },
+ "scarlet": {
+  "head": [
+   "Hmph... messing up an Imperial officer's hair? Lucky for you I allow special privileges.",
+   "Mm... not bad, Commander. Steady hands—you'd make a fine spotter."
+  ],
+  "body": [
+   "Careful around the crimson coat—spare high-calibre rounds are lined inside.",
+   "Trying to distract the empire's sharpest sniper? ...It's working."
+  ],
+  "legs": [
+   "Kneeling firing stance requires rock-steady poise. Don't poke!",
+   "Hey! Eyes on the tactical map, Commander—or at least on my eyes!"
+  ],
+  "prompt": [
+   "Crosshairs calibrated. Give me my firing priority, Commander.",
+   [
+    "\"Cover me—you're my most trusted partner.\"",
+    "\"Take out their backline in one shot.\""
+   ],
+   [
+    "Fufu... hearing that makes every battle worth fighting. Nobody touches you while I'm aiming.",
+    "Target acquired. One pull of the trigger and they're history."
+   ]
+  ]
+ },
+ "sora": {
+  "head": [
+   "Hehe, feel that tingle? That's happy static electricity!",
+   "Pat me more and my wings start flapping on their own!"
+  ],
+  "body": [
+   "Zap~! Gotcha! Just kidding, I dialled the voltage way down for you!",
+   "My heart beats at lightning speed whenever we talk like this!"
+  ],
+  "legs": [
+   "Ready for take-off in three, two, one—!",
+   "Whoa! Careful, I almost kicked into supersonic dash!"
+  ],
+  "prompt": [
+   "Night breeze feels awesome! Wanna race across the rooftops or talk strategy?",
+   [
+    "\"Fly with me under the stars.\"",
+    "\"Strike like lightning in battle!\""
+   ],
+   [
+    "Woohoo! Grab my hand—I'll show you the prettiest view above the clouds!",
+    "You got it! Fast, flashy, and undefeated!"
+   ]
+  ]
+ },
+ "maxima": {
+  "head": [
+   "H-hey! Stop patting me like I'm cute! I'm a heavy-armoured fortress, got it?!",
+   "...Ugh, fine, two more pats. Don't grin like that!"
+  ],
+  "body": [
+   "Go ahead, knock on the plating! Solid titanium—zero dents!",
+   "W-wait, that spot isn't armoured, don't poke my waist!"
+  ],
+  "legs": [
+   "Hydraulic stabilizers locked! Not even a dragon tail can sweep me!",
+   "Hey! Quit testing my knee joints!"
+  ],
+  "prompt": [
+   " Shields are at 100%, Commander! What's our next move?",
+   [
+    "\"Take a breather—you've earned it.\"",
+    "\"Hold the front line for everyone!\""
+   ],
+   [
+    "...Oh. Thanks, boss. Sitting down next to you feels lighter than taking off my armour.",
+    "Leave it to Maxima! Not a scratch reaches the squad!"
+   ]
+  ]
+ },
+ "miyu": {
+  "head": [
+   "Ehehe~ Head pats feel like applause straight to my heart♪",
+   "Careful of my star ribbon! It wiggles when I'm super happy!"
+  ],
+  "body": [
+   "La-la-la~♪ Oh! Tapping out a beat on my shoulder, Commander?",
+   "Hehe, hug recharge complete! Ready to sing three encores!"
+  ],
+  "legs": [
+   "One-two, step-turn! Practising my idol stage choreo!",
+   "Kyaa! You nearly made me miss a step, silly Commander♪"
+  ],
+  "prompt": [
+   "Mic check, one-two~♪ Who gets Miyu's special spotlight buff right now?",
+   [
+    "\"Sing a duet with me!\"",
+    "\"Cheer on the whole team!\""
+   ],
+   [
+    "Yay!! Best duet in the galaxy—our hearts are totally in harmony♡",
+    "Here goes~! Everyone's attack and spirits, soar to the stars♪"
+   ]
+  ]
+ },
+ "mona": {
+  "head": [
+   "Oh my~ Mind the witch's hat, Commander... though your touch is lovely.",
+   "Fufu, the stars foretold you'd spoil me today."
+  ],
+  "body": [
+   "Peer into my water mirror closely—do you see who occupies my thoughts?",
+   "Ah... touching my astral shawl sends starlight ripples everywhere~"
+  ],
+  "legs": [
+   "Treading across starlit water takes grace, you know.",
+   "Kya! You nearly splashed my scrying basin, Commander!"
+  ],
+  "prompt": [
+   "My astral mirror shows two auspicious paths today. Which destiny do you choose?",
+   [
+    "\"A quiet evening gazing at reflections with you.\"",
+    "\"An overwhelming arcane tide in battle.\""
+   ],
+   [
+    "Fufu, my favourite prophecy came true. Sit closer to the mirror with me.",
+    "Then watch the stars drown our enemies in radiant tide!"
+   ]
+  ]
+ }
+}

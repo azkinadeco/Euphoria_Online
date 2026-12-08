@@ -309,8 +309,8 @@ func _thumb(k: int) -> Control:
 
 ## "Stage 2", "Evolution 1", "Special Skin" from the outfit index.
 func _outfit_label(id: String, idx: int) -> String:
-	if idx == DB.special_index(id):
-		return "✦ " + str(DB.SPECIAL_SKINS.get(id, "Special Skin"))
+	if DB.is_special_skin(id, idx):
+		return "✦ " + DB.special_skin_name(id, idx)
 	var p: String = DB.art_list(id)[idx]
 	var b := p.get_file().get_basename()
 	var m := RegEx.create_from_string("(stage|evo)(\\d+)").search(b)

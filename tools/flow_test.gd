@@ -304,9 +304,9 @@ func _run() -> void:
 	var rsum := 0.0
 	for rv in DB.gacha_rates().values():
 		rsum += float(rv)
-	check(absf(rsum - 1.0) < 0.000001 and not DB.gacha_rates().has("GR") and not DB.gacha_rates().has("OR"), "full table adds to 100%, empty tiers left out")
+	check(absf(rsum - 1.0) < 0.000001 and not DB.gacha_rates().has("GR") and DB.gacha_rates().has("OR"), "full table adds to 100%, empty GR tier left out, OR active")
 	check(absf(float(DB.gacha_rates()["MR"]) - 0.00001) < 0.00000001 and absf(float(DB.gacha_rates()["LR"]) - 0.0001) < 0.0000001 and absf(float(DB.gacha_rates()["SSR"]) - 0.07) < 0.0000001, "MR 0.001%, LR 0.01%, SSR 7% as on the 20 Nov sheet")
-	check(DB.rarity_of("cthollia") == "MR" and DB.rarity_of("morana") == "LR" and DB.rarity_of("valeria") == "UR" and DB.rarity_of("sven") == "LR" and DB.rarity_of("rumi") == "N" and DB.rarity_of("tamo") == "UR" and DB.rarity_of("vexira") == "N" and DB.rarity_of("eropatra") == "UR" and DB.rarity_of("tora") == "SSR" and DB.rarity_of("vila") == "SR", "heroes moved to their new tiers (20 Nov sheet)")
+	check(DB.rarity_of("zara") == "OR" and DB.rarity_of("cthollia") == "MR" and DB.rarity_of("morana") == "LR" and DB.rarity_of("valeria") == "UR" and DB.rarity_of("sven") == "LR" and DB.rarity_of("rumi") == "N" and DB.rarity_of("tamo") == "LR" and DB.rarity_of("vexira") == "N" and DB.rarity_of("eropatra") == "UR" and DB.rarity_of("tora") == "SSR" and DB.rarity_of("vila") == "SR", "heroes moved to their updated rarity tiers (7 Dec sheet)")
 	check(DB.BANNERS.size() == 4 and DB.BANNERS.filter(func(b): return str(b["featured"]) != "").size() == 2, "two rate-up banners + Standard + Normal")
 	var nrt := DB.gacha_rates(["N", "R", "SR", "SSR"])
 	var nsum := 0.0
@@ -561,17 +561,24 @@ func _run() -> void:
 	check(int(G.s["pass"]["exp"]) == pe0 + 25, "dungeon gives pass exp")
 
 	print("[voice / memories content]")
+	var held_voice_chars := {}
+	if FileAccess.file_exists("res://data/voice_generation_report.json"):
+		var vrep: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/voice_generation_report.json"))
+		if vrep is Dictionary:
+			for hvc in vrep.get("held_characters", []):
+				held_voice_chars[str(hvc)] = true
 	var vmiss: Array = []
 	var mmiss: Array = []
 	for hid in DB.HEROES.keys():
 		for cat in ["greet", "tap", "bond", "skill", "win", "summon"]:
 			var vd: Dictionary = DB.voice(hid, cat)
-			if str(vd["path"]) == "" or not ResourceLoader.exists(vd["path"]) or str(vd["en"]) == "":
+			var need_wav: bool = not held_voice_chars.has(str(hid))
+			if str(vd["path"]) == "" or str(vd["en"]) == "" or str(vd.get("jp", "")) == "" or (need_wav and not (ResourceLoader.exists(vd["path"]) or FileAccess.file_exists(vd["path"]))):
 				vmiss.append("%s_%s" % [hid, cat])
 		for ep in 3:
 			if DB.bond_story(hid, ep).size() < 3 or DB.bond_story_title(hid, ep) == DB.BOND_STORY_TITLES[ep]:
 				mmiss.append("%s_%d" % [hid, ep])
-	check(vmiss.is_empty(), "every hero has 6 voiced lines %s" % str(vmiss.slice(0, 5)))
+	check(vmiss.is_empty(), "every hero has 6 voiced lines (or held pending quota) %s" % str(vmiss.slice(0, 5)))
 	check(mmiss.is_empty(), "every hero has 3 custom memories %s" % str(mmiss.slice(0, 5)))
 	check(DB.bond_story("shina", 0)[0][0] == "shina", "memory lines formatted [speaker, text]")
 
@@ -626,7 +633,7 @@ func _run() -> void:
 	G.s["mail_deleted"] = md
 
 	print("[battle systems]")
-	check(DB.passive_of("lucidria") == "GUARD" and DB.passive_of("furu") == "GRACE" and DB.passive_of("rumi") == "ARCANE", "role passives mapped")
+	check(DB.passive_of("fidelia") == "GUARD" and DB.passive_of("lucidria") == "RAGE" and DB.passive_of("aqua") == "GRACE" and DB.passive_of("mora") == "ARCANE", "role passives mapped")
 	var syn: Dictionary = DB.synergy(["fidelia", "scylla", "valeria", "shina"])
 	check(syn["element"] == "WATER" and int(syn["count"]) == 3 and is_equal_approx(float(syn["bonus"]), 0.10), "water synergy x3 = +10% (ice counts as water)")
 	var bs0 := BattleSim.new()
@@ -646,8 +653,8 @@ func _run() -> void:
 	for sd in 30:
 		var sb := BattleSim.new()
 		var team := [{"id": "shina", "cell": Vector2i(0, 1), "level": 30, "star": 5}, {"id": "furu", "cell": Vector2i(1, 1), "level": 30, "star": 4},
-			{"id": "lucidria", "cell": Vector2i(0, 0), "level": 30, "star": 4}, {"id": "rumi", "cell": Vector2i(2, 1), "level": 30, "star": 4}]
-		sb.setup(team, DB.stage(5)["enemies"], sd + 1, DB.stage(5)["mod"])
+			{"id": "fidelia", "cell": Vector2i(0, 0), "level": 30, "star": 4}, {"id": "mora", "cell": Vector2i(2, 1), "level": 30, "star": 4}]
+		sb.setup(team, DB.stage(23)["enemies"], sd + 1, DB.stage(23)["mod"])
 		sb.run()
 		for ev in sb.events:
 			found_enrage = found_enrage or ev["t"] == "enrage"
@@ -799,7 +806,7 @@ func _run() -> void:
 			ch_line = ln
 	check(ch_line.size() == 5 and (ch_line[2] as Array).size() == 3, "memory contains a 3-option choice")
 	check(int(ch_line[4][DB.liking("shina")]) == 40, "liked option gives most bond")
-	check(DB.liking("lucidria") == 0 and DB.liking("kali") == 1 and DB.liking("xylia") == 2, "personality preferences by role")
+	check(DB.liking("fidelia") == 0 and DB.liking("kali") == 1 and DB.liking("mora") == 2, "personality preferences by role")
 	var t0: int = G.talks_left()
 	var tl: Array = G.start_talk("furu")
 	check(t0 == 3 and tl.size() == 2 and G.talks_left() == 2, "daily talk builds a scene and consumes a talk")
@@ -982,7 +989,7 @@ func _run() -> void:
 	G._sanitize()
 	check(G.amount("skin_ticket") == tk0 + 1, "withdrawn skin refund happens once")
 	G.s["items"]["skin_ticket"] = tk0
-	var ssh := "ninger"
+	var ssh := "mei"
 	if not G.owns(ssh):
 		G.add_hero(ssh)
 	var spi := DB.special_index(ssh)
@@ -1107,7 +1114,7 @@ func _run() -> void:
 	G.set_companion("slime")
 	print("[companion assist & pet stories]")
 	var csim := BattleSim.new()
-	csim.setup(G.ally_team({"mode": "story", "stage": 1}), G.enemies_for({"mode": "story", "stage": 40}), 3)
+	csim.setup([{"id": "fidelia", "cell": Vector2i(0, 1), "level": 30, "star": 3}], [{"id": "slime", "cell": Vector2i(0, 1), "level": 30, "star": 3}], 3)
 	csim.companion = G.companion_assist()
 	csim.run()
 	var cev: Array = csim.events.filter(func(ev): return ev["t"] == "companion")
@@ -1123,7 +1130,11 @@ func _run() -> void:
 		if (not arl.is_empty() and ResourceLoader.exists(str(arl["depth"]))) or (hrig.has("neck") and hrig.has("bones")):
 			auto_ok += 1
 	check(auto_ok == DB.hero_ids().size(), "every hero has a live rig (pivot or depth) (%d/%d)" % [auto_ok, DB.hero_ids().size()])
-	check(DB.HERO_RIGS.size() == DB.hero_ids().size(), "every hero's base art has a pivot rig")
+	var hero_base_rigs := 0
+	for hid_r in DB.hero_ids():
+		if DB.char_rig(DB.art(hid_r, 0)).has("neck"):
+			hero_base_rigs += 1
+	check(hero_base_rigs == DB.hero_ids().size(), "every hero's base art has a pivot rig (%d/%d)" % [hero_base_rigs, DB.hero_ids().size()])
 	var eye_ok := 0
 	for rp in DB.HERO_RIGS.keys():
 		var ey: Array = DB.HERO_RIGS[rp].get("eyes", [])
@@ -1196,6 +1207,7 @@ func _run() -> void:
 		var ssim := BattleSim.new()
 		ssim.setup(G.ally_team({"mode": "story", "stage": 1}), G.enemies_for({"mode": "story", "stage": 8}), sseed)
 		var svu: Dictionary = ssim.units.filter(func(u): return u["id"] == hid_s)[0]
+		svu["hp"] = int(svu["max_hp"] * 0.7)
 		if sseed == 5:
 			check((svu["sets"] as Array).has("vampire"), "battle unit carries its gear sets")
 		ssim.run()
@@ -1334,13 +1346,13 @@ func _run() -> void:
 	G.s["gear"].clear()
 	var grig: Dictionary = DB.live_rig(DB.art("glytta", 3))
 	check(not grig.is_empty() and ResourceLoader.exists(str(grig["depth"])) and not grig.get("generic", false) and not DB.char_rig(DB.art("glytta", 1)).is_empty() and not DB.char_rig(DB.art("glytta", 0)).is_empty(), "Glytta evo2 keeps her hand-made rig; other forms = pivot rigs")
-	check(DB.HEROES.size() == 46, "46 heroes (%d)" % DB.HEROES.size())
+	check(DB.HEROES.size() == 67, "67 heroes (%d)" % DB.HEROES.size())
 	for ne in ["scomantis", "skelinch", "serpentia", "voodoo", "lizamorph"]:
 		check(DB.ENEMIES.has(ne) and DB.art(ne, 0) != null and DB.sprite(ne, 1) != null, "new enemy %s" % ne) if not (DB.ENEMIES.has(ne) and DB.art(ne, 0) != null) else null
 	check(DB.special_index("luby") == -1 and DB.art_list("luby").size() == 6 and DB.art_path("luby", 5).ends_with("luby_char_evo4.png") and DB.alt_art("luby", 4) != null, "Luby: 6 outfits, the old special skin is her last evolution")
 	for nh in ["gala", "morana", "seraph", "tamo"]:
 		check(DB.HEROES.has(nh) and DB.art(nh, 0) != null and DB.sprite(nh) != null, "8 Nov hero %s has stats, art and sprite" % nh)
-	check(DB.special_index("morana") == -1 and DB.special_index("tamo") == -1 and DB.art_path("tamo", 99).ends_with("tamo_char_evo4.png"), "Morana and Tamo: former special skins are the last evolution")
+	check(DB.special_index("morana") == -1 and DB.special_index("tamo") > 0 and DB.art_path("tamo", DB.special_index("tamo") - 1).ends_with("tamo_char_evo4.png"), "Morana keeps last evo; Tamo adds Foxfire Atelier special skin after evo4")
 	check(DB.ENEMIES.has("octra") and DB.art("octra", 0) != null and DB.PET_LINES.has("octra"), "Octra enemy is fightable and tameable")
 	check(DB.ENEMIES.has("hairly") and DB.ENEMIES.has("svormentis") and DB.ENEMIES.has("ymir") and DB.art("ymir", 0) != null, "3 new enemies with art")
 	check(DB.lobby_art("angela") != null and not DB.art_list("angela").any(func(p): return "lobby" in str(p)), "lobby pose separate from outfits")
@@ -2061,7 +2073,7 @@ func _run() -> void:
 		if str(DB.skill_of(esd).get("desc", "")).length() < 20:
 			esd_missing.append(esd)
 	check(esd_missing.is_empty(), "every enemy skill has a description %s" % str(esd_missing))
-	check(DB.skill_of("selene")["desc"].contains("130%") and DB.skill_of("lolth")["desc"].contains("Silence"), "descriptions follow the skill numbers")
+	check(DB.skill_of("selene")["desc"].contains("160%") and DB.skill_of("lolth")["desc"].contains("Silence"), "descriptions follow the skill numbers")
 	check(not DB.ENEMIES["selene"]["skill"].has("desc"), "the const enemy table stays untouched")
 
 	print("[world boss rotation]")

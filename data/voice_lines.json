@@ -3170,5 +3170,1449 @@
     "The throne... crumbles..."
    ]
   }
+ },
+ "zara": {
+  "pitch": 1.1,
+  "rate": 158,
+  "lines": {
+   "greet": [
+    "虚無の玉座から降りてきたわ、司令官。私の退屈を壊してみせて。",
+    "I stepped down from the Void Throne, Commander. Shatter my boredom."
+   ],
+   "tap": [
+    "ふふ、虚無の女帝に気安く触れるなんて…いい度胸ね、もっと近くへ来なさい。",
+    "Fufu, touching the Void Empress so casually... bold. Come closer."
+   ],
+   "bond": [
+    "星々が消えても、あなたの魂だけは私の宇宙に閉じ込めておくわ。",
+    "Even when the stars fade, I will keep your soul safe inside my universe."
+   ],
+   "skill": [
+    "ヴォイド・シンギュラリティ、全てを呑み込め！",
+    "Void Singularity — devour everything!"
+   ],
+   "win": [
+    "虚無の前では、神話すら塵にすぎないわ。",
+    "Before the Void, even myths are nothing but dust."
+   ],
+   "summon": [
+    "永劫の虚無女帝、ザラ。あなたの世界ごと、私のものにしてあげる。",
+    "Zara, Void Empress of Eternity. Your world—and you—now belong to me."
+   ],
+   "hurt": [
+    "くっ…面白いじゃない…！",
+    "Tch... how amusing...!"
+   ],
+   "ko": [
+    "虚無は…決して滅びない…",
+    "The Void... never truly fades..."
+   ]
+  }
+ },
+ "bellona": {
+  "pitch": 1.08,
+  "rate": 162,
+  "lines": {
+   "greet": [
+    "城塞の盾ベローナ、異常なし。あなたの背後は私が死守します。",
+    "Bellona of the Iron Citadel reporting. Your back is guarded with my life."
+   ],
+   "tap": [
+    "ちょ、ちょっと司令官！鎧の隙間を突かないでください、くすぐったいです！",
+    "H-hey, Commander! Don't poke between my armour plates, that tickles!"
+   ],
+   "bond": [
+    "この大盾を置くのは、あなたの隣にいる時だけと決めています。",
+    "I only ever set this greatshield down when I am beside you."
+   ],
+   "skill": [
+    "アイアン・シタデル・ブルワーク！一歩も通さん！",
+    "Iron Citadel Bulwark! Not a single step further!"
+   ],
+   "win": [
+    "防衛完了。仲間は一人も倒させません。",
+    "Defense complete. Not a single comrade falls on my watch."
+   ],
+   "summon": [
+    "鉄壁の守護者ベローナ・ブルワーク。我が盾に誓ってあなたを守り抜きます。",
+    "Bellona Bulwark, Aegis of the Citadel. By my shield, I swear to protect you."
+   ],
+   "hurt": [
+    "この程度、盾に傷すらつかぬ！",
+    "This won't even scratch my shield!"
+   ],
+   "ko": [
+    "盾が…砕けるなんて…すまない…",
+    "My shield... shattered... forgive me..."
+   ]
+  }
+ },
+ "helia": {
+  "pitch": 1.14,
+  "rate": 175,
+  "lines": {
+   "greet": [
+    "夜明けの太陽が昇ったわよ、司令官！今日も眩しく勝利しましょう！",
+    "The dawn sun has risen, Commander! Let's shine brightly and win today!"
+   ],
+   "tap": [
+    "あっ、翼の羽根は熱いから気をつけて…って、もう慣れてるみたいね。",
+    "Ah, careful, my solar feathers run warm... though it seems you're used to me."
+   ],
+   "bond": [
+    "太陽が毎日昇るのはね、あなたの笑顔を一番最初に照らしたいからよ。",
+    "The reason the sun rises every morning is to light up your smile first."
+   ],
+   "skill": [
+    "ソーラー・ドーン・ジャッジメント！光よ燃え上がれ！",
+    "Solar Dawn Judgement! Blaze forth, O light!"
+   ],
+   "win": [
+    "暁の光の前に、闇は残らないわ！",
+    "No shadow survives before the light of dawn!"
+   ],
+   "summon": [
+    "暁天の戦乙女ヘリア、推参！あなたの道を黄金の光で照らすわ！",
+    "Helia, Solar Dawn Valkyrie, has arrived! I'll light your path in gold!"
+   ],
+   "hurt": [
+    "きゃっ！まだ光は消えないわ！",
+    "Kya! My light isn't out yet!"
+   ],
+   "ko": [
+    "太陽が…沈んでいく…",
+    "The sun... is setting..."
+   ]
+  }
+ },
+ "sirenna": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "あら司令官、私の潮騒の歌に誘われて来たのかしら？ふふ、歓迎するわ♪",
+    "Ara, Commander~ Did my tidal song lure you in? Fufu, welcome♪"
+   ],
+   "tap": [
+    "あんっ、鱗に触れるなんて大胆ね…溺れても知らないわよ？",
+    "Ahn, touching my scales so boldly... don't blame me if you drown in me~"
+   ],
+   "bond": [
+    "深海のどんな真珠より、私の歌を聴くあなたの瞳が一番綺麗よ。",
+    "More than any pearl in the abyss, your eyes listening to my song shine brightest."
+   ],
+   "skill": [
+    "アビサル・サイレン・アリア！波よ踊り狂いなさい！",
+    "Abyssal Siren Aria! Waves, dance wildly!"
+   ],
+   "win": [
+    "アンコールはもう終わり？物足りない相手だったわね♪",
+    "No encore left in them? What a disappointing audience♪"
+   ],
+   "summon": [
+    "深淵の歌姫シレーナよ。あなたの心、最後の一滴まで響かせてあげる♪",
+    "I am Sirenna, the Abyssal Tidal Diva. Let me resonate through your heart♪"
+   ],
+   "hurt": [
+    "いやんっ、喉を傷つけないで！",
+    "Ahn, watch the throat!"
+   ],
+   "ko": [
+    "歌声が…泡になって消える…",
+    "My song... dissolving into foam..."
+   ]
+  }
+ },
+ "asmodea": {
+  "pitch": 1.1,
+  "rate": 164,
+  "lines": {
+   "greet": [
+    "ふふ、禁断の果実を味わいに来たのね司令官。遠慮なんていらないわ♡",
+    "Fufu, come to taste forbidden fruit, Commander? No need to hold back♡"
+   ],
+   "tap": [
+    "んっ…そんなに熱心に撫でられたら、私の炎が暴走しちゃうわよ♡",
+    "Mm... if you stroke me so eagerly, my crimson flames will run wild♡"
+   ],
+   "bond": [
+    "七つの大罪すべてを重ねても、あなたを愛する罪には敵わないわ。",
+    "All seven deadly sins combined pale beside the sin of loving you."
+   ],
+   "skill": [
+    "クリムゾン・シン・カタクリズム！燃え尽きなさい！",
+    "Crimson Sin Cataclysm! Burn to cinders!"
+   ],
+   "win": [
+    "ふふ、甘い絶望の味はどうだったかしら？",
+    "Fufu, how did sweet despair taste?"
+   ],
+   "summon": [
+    "紅蓮の罪姫アスモデアよ。身も心も、私と契約しましょう♡",
+    "Asmodea, Crimson Sin Sovereign. Seal a contract with me, body and soul♡"
+   ],
+   "hurt": [
+    "あんっ…乱暴な人ね…！",
+    "Ahn... how rough of you...!"
+   ],
+   "ko": [
+    "紅い炎が…冷めていくなんて…",
+    "My crimson flame... growing cold..."
+   ]
+  }
+ },
+ "azazela": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "堕ちた星の死神に用？…べ、別に暇だったわけじゃないけど、付き合ってあげる。",
+    "Need a fallen-star reaper? ...I-it's not like I was free, but I'll tag along."
+   ],
+   "tap": [
+    "ひゃっ！？黒い翼は敏感なんだから、急に触らないでよバカ！",
+    "Hya!? My black wings are sensitive, don't grab them out of nowhere, dummy!"
+   ],
+   "bond": [
+    "天界から堕ちてよかったって思ってる。だって地上で、あんたに出会えたから。",
+    "I'm glad I fell from heaven. Because down here... I met you."
+   ],
+   "skill": [
+    "フォールンスター・リーパー！星屑に還れ！",
+    "Fallenstar Reaper! Return to stardust!"
+   ],
+   "win": [
+    "ふん、堕天使の鎌を甘く見た罰よ！",
+    "Hmph! That's the price for underestimating a fallen angel's scythe!"
+   ],
+   "summon": [
+    "堕星の刈り手アザゼラよ。あんたの敵、全部私が刈り取ってあげる！",
+    "Azazela, the Fallenstar Reaper! Point at your enemies and I'll reap them all!"
+   ],
+   "hurt": [
+    "いたっ！調子に乗らないでよ！",
+    "Ow! Don't get cocky!"
+   ],
+   "ko": [
+    "黒い羽根が…散っちゃう…",
+    "My black feathers... are scattering..."
+   ]
+  }
+ },
+ "cassia": {
+  "pitch": 1.12,
+  "rate": 172,
+  "lines": {
+   "greet": [
+    "薔薇の剣士カシア、参りましたわ。棘に刺さらないよう気をつけてね、司令官。",
+    "Cassia, Phantom Rose Duelist, at your side. Mind the thorns, Commander."
+   ],
+   "tap": [
+    "まあ、薔薇の花びらより優しい指先ですこと…少し照れてしまいますわ。",
+    "Oh my, fingertips gentler than rose petals... you're making me blush."
+   ],
+   "bond": [
+    "私のレイピアが咲かせる赤い薔薇は、すべてあなたへの誓いの花ですわ。",
+    "Every crimson rose bloomed by my rapier is a vow dedicated to you."
+   ],
+   "skill": [
+    "ファントム・ローズ・フィナーレ！華麗に散りなさい！",
+    "Phantom Rose Finale! Scatter gracefully!"
+   ],
+   "win": [
+    "一輪の乱れもなし。完璧な決闘でしたわ。",
+    "Not a single petal out of place. A flawless duel."
+   ],
+   "summon": [
+    "幻薔薇の決闘者カシア。あなたの名誉のため、この剣を捧げますわ。",
+    "Cassia, Phantom Rose Duelist. For your honour, I offer my blade."
+   ],
+   "hurt": [
+    "きゃっ…ドレスが破れますわ！",
+    "Kya... you'll tear my dress!"
+   ],
+   "ko": [
+    "薔薇が…枯れてしまいますわ…",
+    "The roses... are wilting..."
+   ]
+  }
+ },
+ "lumina": {
+  "pitch": 1.15,
+  "rate": 178,
+  "lines": {
+   "greet": [
+    "星光の刃は曇りなし！司令官、今日も真っ直ぐ斬り開いていこう！",
+    "My starlight blade is crystal clear! Let's cleave straight ahead today, Commander!"
+   ],
+   "tap": [
+    "わわっ！大剣を背負ってる時にくすぐらないでよ、バランス崩れちゃう！",
+    "Wawa! Don't tickle me while I'm carrying my greatsword, I'll lose balance!"
+   ],
+   "bond": [
+    "どんな暗闇でも迷わないよ。あなたが私の北極星になってくれたから。",
+    "I'll never lose my way in the dark—because you became my North Star."
+   ],
+   "skill": [
+    "ルミナ・スターライト・クリーヴ！閃光よ断ち切れ！",
+    "Lumina Starlight Cleave! Flash and sever!"
+   ],
+   "win": [
+    "星の一閃、決まったね！司令官、見ててくれた？",
+    "Starlight strike nailed it! Did you see that, Commander?"
+   ],
+   "summon": [
+    "星光の大剣士ルミナ・クリーヴ！あなたの未来を切り拓く剣になるよ！",
+    "Lumina Cleave, Starlight Greatsword! I'll carve open your future!"
+   ],
+   "hurt": [
+    "うわっ！まだ折れないよ！",
+    "Whoa! My blade won't break!"
+   ],
+   "ko": [
+    "星の光が…かすんでく…",
+    "The starlight... is dimming..."
+   ]
+  }
+ },
+ "mashiro": {
+  "pitch": 1.12,
+  "rate": 160,
+  "lines": {
+   "greet": [
+    "…雪は静かで好き。司令官の隣も、同じくらい落ち着く。",
+    "...I like the quiet snow. Standing beside you feels just as peaceful."
+   ],
+   "tap": [
+    "ん…頬が冷たい？なら、あなたの掌でもう少し温めて。",
+    "Mm... my cheeks are cold? Then warm them a little longer with your hands."
+   ],
+   "bond": [
+    "氷の花は春に溶けるけれど…あなたへの想いは、ずっと溶けない。",
+    "Ice blossoms melt in spring... yet my feelings for you never melt away."
+   ],
+   "skill": [
+    "白銀魔剣・氷華一閃！凍てつきなさい。",
+    "Frostblossom Spellblade — Frozen Flash! Freeze solid."
+   ],
+   "win": [
+    "…静寂が戻ったわ。帰りましょう、司令官。",
+    "...Silence has returned. Let's go home, Commander."
+   ],
+   "summon": [
+    "氷華の魔剣士マシロ。…私の刃と魔力、あなたに預ける。",
+    "Mashiro, Frostblossom Spellblade. ...I entrust my blade and magic to you."
+   ],
+   "hurt": [
+    "くっ…冷気が乱れる…",
+    "Ngh... my frost wavers..."
+   ],
+   "ko": [
+    "白い雪に…還るだけ…",
+    "Drifting back... into white snow..."
+   ]
+  }
+ },
+ "ru": {
+  "pitch": 1.18,
+  "rate": 182,
+  "lines": {
+   "greet": [
+    "しーっ、司令官。影の中からずっと護衛してたよ、気づいた？",
+    "Shh, Commander~ I've been guarding you from your shadow this whole time. Notice me?"
+   ],
+   "tap": [
+    "にゃっ！？くノ一の背後を取るなんて、司令官のほうが忍者みたい！",
+    "Nya!? Sneaking up on a kunoichi—Commander, you're more ninja than I am!"
+   ],
+   "bond": [
+    "影は光がないと生まれないの。だから私、ずっとあなたの光にくっついてるね。",
+    "A shadow cannot exist without light. So I'm sticking right beside you forever."
+   ],
+   "skill": [
+    "秘剣・影牙瞬殺！影ごと斬るよ！",
+    "Secret Art: Shadowfang Instant Kill! Severing your very shadow!"
+   ],
+   "win": [
+    "任務完了っ！ご褒美にお団子食べにいこ、司令官！",
+    "Mission accomplished! Let's go eat sweet dango as my reward, Commander!"
+   ],
+   "summon": [
+    "影牙のくノ一、ルウ参上！音もなく敵を片付けちゃうよ！",
+    "Ru, Shadowfang Kunoichi, reporting in! I'll silence your foes without a sound!"
+   ],
+   "hurt": [
+    "ひゃうっ！変わり身が間に合わない！",
+    "Hyau! Too fast for a substitution!"
+   ],
+   "ko": [
+    "影に…潜って休むね…",
+    "Slipping back... into the shadows to rest..."
+   ]
+  }
+ },
+ "stella": {
+  "pitch": 1.1,
+  "rate": 164,
+  "lines": {
+   "greet": [
+    "天穹の聖盾ステラ・イージス、御前に。いかなる災厄も私が受け止めます。",
+    "Stella Aegis, Celestial Bastion Knight, before you. I shall weather every calamity."
+   ],
+   "tap": [
+    "司令官、勤務中に頭を撫でられるのは…その、兜がなくても恥ずかしいです。",
+    "Commander, patting my head on duty is... w-well, embarrassing even without a helm."
+   ],
+   "bond": [
+    "星座が夜空を守るように、私はあなたの見る夢を永遠に守り続けます。",
+    "Just as constellations guard the night sky, I will guard your dreams forever."
+   ],
+   "skill": [
+    "セレスティアル・イージス・陣開！聖なる壁よ！",
+    "Celestial Aegis Formation! Rise, sacred wall!"
+   ],
+   "win": [
+    "星の加護は揺るぎません。勝利をあなたに。",
+    "The blessing of the stars stands unbroken. Victory is yours."
+   ],
+   "summon": [
+    "星盾の聖騎士ステラ・イージス。あなたの揺るがぬ砦となりましょう。",
+    "Stella Aegis, Celestial Bastion. Allow me to become your unyielding fortress."
+   ],
+   "hurt": [
+    "ぐっ…聖盾はまだ健在です！",
+    "Ngh... the sacred shield still holds!"
+   ],
+   "ko": [
+    "星の盾に…ひびが…申し訳ありません…",
+    "A crack... in the starlight shield... forgive me..."
+   ]
+  }
+ },
+ "yume": {
+  "pitch": 1.14,
+  "rate": 164,
+  "lines": {
+   "greet": [
+    "ふわぁ…おはよ、司令官。今ね、夢の中でもあなたとデートしてたのよ♪",
+    "Fwaa~ Morning, Commander. I was just on a date with you inside my dream♪"
+   ],
+   "tap": [
+    "んんっ…そこ触ると夢と現実が混ざっちゃう…ふふ、もっと続けて？",
+    "Mmm... touching there blurs dream and reality... fufu, don't stop~"
+   ],
+   "bond": [
+    "悪夢は全部、私の刀で食べてあげる。あなたは甘い夢だけ見ててね。",
+    "My blade will devour every nightmare for you. You only need to dream sweet dreams."
+   ],
+   "skill": [
+    "ドリームウィーバー・ミラージュ！夢幻に眠れ！",
+    "Dreamweaver Mirage! Slumber in illusion!"
+   ],
+   "win": [
+    "おやすみなさい…いい夢が見られるといいわね♪",
+    "Goodnight~ Hope they have a pleasant dream♪"
+   ],
+   "summon": [
+    "夢紡ぎの剣士ユメよ。今夜からあなたの夢に毎日お邪魔するね♪",
+    "I'm Yume, the Dreamweaver Blade. Starting tonight, I'll visit your dreams every night♪"
+   ],
+   "hurt": [
+    "きゃんっ…目が覚めちゃうじゃない！",
+    "Kyan... you'll wake me right up!"
+   ],
+   "ko": [
+    "もうちょっと…眠らせて…",
+    "Let me sleep... just a little longer..."
+   ]
+  }
+ },
+ "kazumi": {
+  "pitch": 1.14,
+  "rate": 184,
+  "lines": {
+   "greet": [
+    "よっ、司令官！風向きは最高、ガンブレードの弾倉も満タンだよ！",
+    "Yo, Commander! Wind's blowing our way and my gunblade chamber's fully loaded!"
+   ],
+   "tap": [
+    "おっと！引き金に指がかかってる時に驚かせないでってば！あぶないなぁ、もう！",
+    "Whoa there! Don't startle me while my finger's near the trigger! Jeez, you're reckless!"
+   ],
+   "bond": [
+    "風はどこへでも吹くけどさ…私の帰る場所は、あんたの隣って決めてるんだ。",
+    "The wind blows everywhere... yet I've already decided my home is right next to you."
+   ],
+   "skill": [
+    "ストームウィンド・ガンブレード、全弾斉射っ！",
+    "Stormwind Gunblade — Full Burst Volley!"
+   ],
+   "win": [
+    "ふぅ、風穴あけてやったぜ！次も頼むよ、相棒！",
+    "Phew, blew 'em clean away! Count on me next fight too, partner!"
+   ],
+   "summon": [
+    "疾風の銃剣士カズミだ！遠距離も近距離も、まとめて任せておきな！",
+    "Kazumi, Stormwind Gunblade! Up close or from afar, leave the whole field to me!"
+   ],
+   "hurt": [
+    "ちっ、かすり傷だよ！",
+    "Tch, barely a graze!"
+   ],
+   "ko": [
+    "風が…止まっちまったか…",
+    "Guess the wind... died down..."
+   ]
+  }
+ },
+ "lunar": {
+  "pitch": 1.1,
+  "rate": 164,
+  "lines": {
+   "greet": [
+    "三日月が昇ったわね、司令官。今夜の狩り、静かに始めましょう。",
+    "The crescent moon is high, Commander. Let tonight's hunt begin in silence."
+   ],
+   "tap": [
+    "っ…耳元に息を吹きかけないで。月影の狩人が動揺するでしょう…",
+    "Ah... don't breathe so close to my ear. Even a moonlit hunter loses composure..."
+   ],
+   "bond": [
+    "満ち欠けする月と違って、あなたに向けるこの想いだけはいつも満月よ。",
+    "Unlike the waxing and waning moon, my devotion to you is forever full."
+   ],
+   "skill": [
+    "クレセント・エクリプス・ハント！月影に沈め！",
+    "Crescent Eclipse Hunt! Sink beneath moonshadow!"
+   ],
+   "win": [
+    "月光が獲物を捉えたわ。逃がしはしない。",
+    "Moonlight caught its quarry. None escape."
+   ],
+   "summon": [
+    "月蝕の狩人ルナール。闇夜を駆ける刃として、あなたに仕えるわ。",
+    "Lunar, Crescent Eclipse Hunter. As a blade racing through night, I serve you."
+   ],
+   "hurt": [
+    "くっ…月が雲に隠れた隙に…！",
+    "Tch... striking while clouds veiled the moon...!"
+   ],
+   "ko": [
+    "月明かりが…消えていく…",
+    "The moonlight... fades to black..."
+   ]
+  }
+ },
+ "noel": {
+  "pitch": 1.16,
+  "rate": 174,
+  "lines": {
+   "greet": [
+    "冬のルーンがキラキラ光ってるよ、司令官！今日は雪魔法の実験日和だね！",
+    "My winter runes are sparkling, Commander! Perfect weather for snow-magic experiments!"
+   ],
+   "tap": [
+    "ひゃあっ！マフラー引っ張っちゃダメ〜！首元が一番くすぐったいんだから！",
+    "Hyaa! No pulling my scarf~! My neck is super ticklish, you know!"
+   ],
+   "bond": [
+    "どんな吹雪の夜でもね、あなたと手を繋いでると春みたいにポカポカするんだよ。",
+    "Even on the stormiest blizzard night, holding your hand feels warm like spring."
+   ],
+   "skill": [
+    "ウィンター・ルーン・ブリザード！結晶よ弾けろ！",
+    "Winter Rune Blizzard! Shatter, frost crystals!"
+   ],
+   "win": [
+    "やったぁ！雪のルーン、大成功だよ司令官！",
+    "Yay! My snow runes worked like a charm, Commander!"
+   ],
+   "summon": [
+    "冬ルーンの魔導士ノエルだよ！冷たくて可愛い魔法、いっぱい見せてあげるね！",
+    "I'm Noel, Winter Rune Enchantress! Watch me cast lots of cool and cute magic!"
+   ],
+   "hurt": [
+    "わわっ、ルーンが割れちゃう！",
+    "Wawa, my runes will crack!"
+   ],
+   "ko": [
+    "雪だるまみたいに…溶けちゃうぅ…",
+    "Melting away... like a little snowman..."
+   ]
+  }
+ },
+ "osuri": {
+  "pitch": 1.12,
+  "rate": 170,
+  "lines": {
+   "greet": [
+    "翡翠の蓮は泥に染まらず、私の刃は迷いに染まらない…ご命令を、主様。",
+    "A jade lotus stays unstained, and my blade knows no hesitation... Your orders, my lord."
+   ],
+   "tap": [
+    "あっ…主様、そのように髪を梳かれては…暗殺者の仮面が剥がれてしまいます。",
+    "Ah... my lord, if you stroke my hair like that... my assassin's mask slips away."
+   ],
+   "bond": [
+    "命を奪うためだけに鍛えたこの手が、今はあなたを守る温もりを知りました。",
+    "These hands trained only to take lives have learned the warmth of protecting you."
+   ],
+   "skill": [
+    "翡翠蓮華・絶影斬！音もなく散りなさい！",
+    "Jade Lotus — Severing Shadow Slash! Scatter without a sound!"
+   ],
+   "win": [
+    "一太刀にて決着。主様のお手を煩わせるまでもありません。",
+    "Settled in a single stroke. No need to trouble your hands, my lord."
+   ],
+   "summon": [
+    "翠蓮の刺客オスリ。我が影と刃、今日より主様に捧げます。",
+    "Osuri, Jade Lotus Assassin. From this day forth, my shadow and blade are yours."
+   ],
+   "hurt": [
+    "くっ…不覚を取りました…！",
+    "Ngh... careless of me...!"
+   ],
+   "ko": [
+    "主様…どうか、ご無事で…",
+    "My lord... please stay safe..."
+   ]
+  }
+ },
+ "scarlet": {
+  "pitch": 1.1,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "照準完了よ、司令官。帝国の紅き狙撃手からは、一ミリたりとも逃げられないわ。",
+    "Target locked, Commander. Not a millimetre escapes the Imperial Crimson Sniper."
+   ],
+   "tap": [
+    "こら、スコープを覗いてる時に肩を抱かないで…心拍数が上がって狙いが狂うでしょ。",
+    "Hey, don't wrap your arm around me while I'm sighting... my pulse jumps off target."
+   ],
+   "bond": [
+    "千里先の標的は撃ち抜けても、隣にいるあなたの視線からは逃げられないわね。",
+    "I can snipe a mark a thousand miles out, yet I can't dodge your gaze right beside me."
+   ],
+   "skill": [
+    "インペリアル・クリムゾン・ショット！心臓を撃ち抜く！",
+    "Imperial Crimson Shot! Straight through the heart!"
+   ],
+   "win": [
+    "ワンショット・ワンキル。弾薬の無駄遣いは嫌いなの。",
+    "One shot, one kill. I despise wasting ammunition."
+   ],
+   "summon": [
+    "紅帝の狙撃手スカーレット・インペリア。戦場のすべてを私の射程に収めるわ。",
+    "Scarlet Imperia, Crimson Sniper. Every inch of the battlefield lies in my sights."
+   ],
+   "hurt": [
+    "ちっ…風を計算し損ねたわ！",
+    "Tch... misjudged the crosswind!"
+   ],
+   "ko": [
+    "最後の弾丸は…あなたに託すわ…",
+    "My final round... I leave to you..."
+   ]
+  }
+ },
+ "sora": {
+  "pitch": 1.14,
+  "rate": 180,
+  "lines": {
+   "greet": [
+    "宵闇の風と紫電が鳴ってる…行こう司令官、夜空は私たちのステージだ！",
+    "Dusk wind and violet lightning are humming... Let's roll, Commander—the night sky is ours!"
+   ],
+   "tap": [
+    "ひゃっ！背中の翼に電気が走ってるから、触るとビリッてするよ…って、平気なの！？",
+    "Hya! Static's coursing through my wings, you'll get zapped—wait, you don't mind!?"
+   ],
+   "bond": [
+    "夜が明けるのが怖くなくなったんだ。どんな夜でも、あなたが隣を飛んでくれるから。",
+    "I'm not afraid of nightfall anymore—because you fly right beside me through the dark."
+   ],
+   "skill": [
+    "ダスクウィング・サンダーダイヴ！夜空を裂け！",
+    "Duskwing Thunder Dive! Tear across the night sky!"
+   ],
+   "win": [
+    "紫電一閃！夜の空で私より速い奴なんていないよ！",
+    "Violet lightning flash! Nobody outflies me under the night stars!"
+   ],
+   "summon": [
+    "宵翼の夜刃ソラ・ナイトフォール！雷より速く駆けつけたよ、よろしくね！",
+    "Sora Nightfall, Duskwing Nightblade! Arrived faster than lightning—count on me!"
+   ],
+   "hurt": [
+    "うわっ、痺れたぁ…！",
+    "Whoa, that stung...!"
+   ],
+   "ko": [
+    "翼の稲妻が…消えてく…",
+    "The lightning in my wings... is fading..."
+   ]
+  }
+ },
+ "maxima": {
+  "pitch": 1.08,
+  "rate": 162,
+  "lines": {
+   "greet": [
+    "重装要塞マキシマ、展開完了！どんな砲撃だろうと私が全部弾き返してやるわ！",
+    "Titanium Fortress Maxima deployed! Bring any bombardment—I'll bounce it all back!"
+   ],
+   "tap": [
+    "おいおい司令官、装甲じゃなくて頬っぺたをつつくのは反則だろ…顔が熱くなる！",
+    "Hey now, Commander, poking my cheek instead of my armour is cheating... makes me blush!"
+   ],
+   "bond": [
+    "最強の装甲にも弱点が一つだけできたわ。…あんたに優しくされることよ、バカ。",
+    "Even the toughest titanium armour found one weak spot... you being sweet to me, dummy."
+   ],
+   "skill": [
+    "チタニウム・フォートレス・スラム！粉々に砕けろ！",
+    "Titanium Fortress Slam! Shatter to pieces!"
+   ],
+   "win": [
+    "ハッ！私の装甲を抜ける奴なんて百年早いのよ！",
+    "Ha! Anyone hoping to pierce my armour is a hundred years too early!"
+   ],
+   "summon": [
+    "鋼鉄の守護要塞マキシマよ！あんたは私の後ろで安心して指揮してなさい！",
+    "I'm Maxima, Titanium Fortress Guard! Stand behind me and command without worry!"
+   ],
+   "hurt": [
+    "ぐっ、いい重さじゃないの！",
+    "Guh, nice heavy punch!"
+   ],
+   "ko": [
+    "装甲圧…限界突破…くそっ…",
+    "Armour pressure... past critical... damn..."
+   ]
+  }
+ },
+ "miyu": {
+  "pitch": 1.22,
+  "rate": 186,
+  "lines": {
+   "greet": [
+    "きらきら星のリズムに合わせて〜♪ 司令官、ミユの応援ソング聴いてくれる？",
+    "In tune with the twinkling stars~♪ Commander, wanna hear Miyu's cheer song?"
+   ],
+   "tap": [
+    "きゃあっ♪ ほっぺぷにぷにしないで〜、歌ってる途中で笑っちゃうよぉ！",
+    "Kyaa♪ Don't squish my cheeks~, you'll make me giggle right in the middle of my song!"
+   ],
+   "bond": [
+    "ミユの一番大事なラブソングはね、ステージじゃなくてあなた一人だけに歌うんだよ♡",
+    "Miyu's most precious love song isn't for the stage—it's sung for you alone♡"
+   ],
+   "skill": [
+    "スターソング・ハーモニー！みんなに光の祝福を〜♪",
+    "Starsong Harmony! Starlight blessings for everyone~♪"
+   ],
+   "win": [
+    "いぇーい、大合唱で大勝利〜！アンコールいくよっ♪",
+    "Yay, grand chorus victory~! Ready for an encore♪"
+   ],
+   "summon": [
+    "星歌のハーモニスト、ミユだよっ♪ みんなの力を百倍にしちゃうからね！",
+    "Miyu, the Starsong Harmonist, is here♪ I'll boost everyone's power a hundredfold!"
+   ],
+   "hurt": [
+    "ふぇぇん、音が外れちゃう〜！",
+    "Fween, knocked me off pitch~!"
+   ],
+   "ko": [
+    "マイクの灯りが…消えちゃうよぉ…",
+    "The light on my mic... is going out..."
+   ]
+  }
+ },
+ "mona": {
+  "pitch": 1.12,
+  "rate": 166,
+  "lines": {
+   "greet": [
+    "水鏡の星盤にあなたの姿が映っていたわ、司令官。今日も運命通りね。",
+    "Your reflection appeared in my astral water-mirror, Commander. Right on fate's schedule."
+   ],
+   "tap": [
+    "あらっ…鏡の水面を揺らさないで。私のドキドキまで波紋になってバレちゃうじゃない。",
+    "Oh my... don't ripple the mirror's water. You'll expose the pounding of my heart too."
+   ],
+   "bond": [
+    "何千通りの未来を鏡で覗いたけれど、私が幸せそうに笑う未来には必ずあなたがいたわ。",
+    "I peered into thousands of futures, and every future where I smiled had you beside me."
+   ],
+   "skill": [
+    "アストラル・ミラー・リフレクション！星の潮流よ降り注げ！",
+    "Astral Mirror Reflection! Cascade, astral tide!"
+   ],
+   "win": [
+    "鏡が映した通りの結末ね。お見事よ、司令官。",
+    "Just the ending my mirror foretold. Splendidly done, Commander."
+   ],
+   "summon": [
+    "星鏡の魔女モナ。水と星が織りなす神秘、あなたの采配に捧げるわ。",
+    "Mona, Astral Mirror Witch. The mysteries of water and stars are yours to command."
+   ],
+   "hurt": [
+    "きゃっ…鏡にひびが入るわ！",
+    "Kya... you'll crack my mirror!"
+   ],
+   "ko": [
+    "水鏡が…砕けて散るわ…",
+    "The water mirror... shatters away..."
+   ]
+  }
+ },
+ "gru": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "魔王の骸骨玉座へようこそ…私を倒した責任、とってもらうわよ。",
+    "Welcome to the Dreadbone Throne... you beat me, so take responsibility."
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、骨の鎧がくすぐったいのよ！",
+    "Kyaaah! Stop that, my bone armour is ticklish!"
+   ],
+   "talk": [
+    "うるさいわね！魔王だって夜には寂しくなるのよ、隣に座りなさい。",
+    "Quiet! Even a Demon Lord gets lonely at night—sit beside me."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…魔王の角を撫でるなんて命知らずね♡",
+    "Ahhh... mm, feels so good... stroking a Demon Lord's horns, how fearless♡"
+   ],
+   "thanks": [
+    "なんですかこの貢ぎ物…悪くないわ、玉座の一番近くに飾っておく。",
+    "What's this offering... not bad, I'll keep it right beside my throne."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！ドレッドボーン・リープ！",
+    "Go, go! Dreadbone Reap!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why would you...! Stop that!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…魔王の冠が…落ちる…",
+    "Uhhh... ahhh... my Demon Lord crown... falls..."
+   ]
+  }
+ },
+ "aeko": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "紅角の悪魔アエコよ！あんた、いい闘気してるじゃない！",
+    "I'm Aeko, the Crimson Horn Fiend! You've got some fiery spirit!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、角の根元は弱点なの！",
+    "Kyaaah! Stop, the base of my horns is my weak spot!"
+   ],
+   "talk": [
+    "うるさいっ！悪魔が人間のキャンプで丸くなって何が悪いわけ！？",
+    "Shut up! What's wrong with a fiend curling up by a human campfire!?"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…尻尾が勝手にパタパタしちゃう♡",
+    "Ahhh... mm, feels good... my tail's wagging on its own♡"
+   ],
+   "thanks": [
+    "えっ、なんですかこれ！？私に？…へへ、一生宝物にする！",
+    "Wait, what is this!? For me? ...Hehe, I'll treasure it forever!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！クリムゾン・ホーン・クラッシュ！",
+    "Take this! Crimson Horn Crash!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ouch, why...! Please stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…角の炎が…消えちゃう…",
+    "Uhhh... ahhh... the fire on my horns... fades..."
+   ]
+  }
+ },
+ "orbis_bunny": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "ぴょん♪ 軌道砲うさぎ、ターゲットをあなたから護衛対象に変更したよ！",
+    "Hop♪ Orbital Cannon Bunny has switched your tag from target to VIP!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてください〜、うさ耳センサーが過熱しちゃう！",
+    "Kyaaah! Stop~, my bunny-ear sensors are overheating!"
+   ],
+   "talk": [
+    "うるさい通信は全部ミュート！あなたの声だけ受信するね♪",
+    "Muting all noisy channels! Receiving only your voice now♪"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…耳の後ろ気持ちいい〜♡ 出力上昇しちゃう！",
+    "Ahhh... behind the ears feels amazing~♡ Power output rising!"
+   ],
+   "thanks": [
+    "わあ、なんですかこれ！キャノンの中に大事にしまっておくね！",
+    "Whoa, what's this?! I'll store it safely inside my orbital pod!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！オービタル・バニー・レーザー！",
+    "Fire, fire! Orbital Bunny Laser!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください〜！",
+    "Kyaaah! Ow, why...! Stop~!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…バッテリー…切れちゃう…",
+    "Uhhh... ahhh... battery... empty..."
+   ]
+  }
+ },
+ "tenchu": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "血月の天狗テンチュウ…我が疾風を見切るとは、見事な采配だ。",
+    "Tenchu of the Bloodmoon... reading my gale strikes shows fine command."
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、黒羽根を逆撫でするな！",
+    "Kyaaah! Stop, don't ruffle my black feathers backward!"
+   ],
+   "talk": [
+    "うるさいぞ…風の音を聞け。今夜は穏やかで悪くない。",
+    "Too loud... listen to the wind. Tonight is calm enough."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…くっ、気持ちいいなど…天狗の誇りが緩む…",
+    "Ahhh... tch, feeling this good... a tengu's pride is slipping..."
+   ],
+   "thanks": [
+    "なんですか、この贈り物は…礼を言う、懐に収めておこう。",
+    "What is this gift... you have my thanks. I shall keep it close."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！天誅・血月疾風斬！",
+    "Strike! Bloodmoon Gale Slash!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…風に乗れぬとは…",
+    "Uhhh... ahhh... my wings fail the wind..."
+   ]
+  }
+ },
+ "undying": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "灰の不死者アンダイイングよ…私の魂の灯火、あなたが持つ気？",
+    "I am Undying, Lich Queen of Ash... dare you hold my soul-lantern?"
+   ],
+   "tap": [
+    "やめてください…あぁっ、冷たい肌なのにあなたの手は熱いわ…",
+    "Stop that... ahhh, my skin is cold yet your hand burns so warm..."
+   ],
+   "talk": [
+    "うるさい生者ね…でも、その賑やかさが少しだけ懐かしいわ。",
+    "What a noisy mortal... yet that liveliness feels nostalgic."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…千年ぶりに胸が熱くなるわ♡",
+    "Ahhh... mm, feels wonderful... my chest feels warm after a millennium♡"
+   ],
+   "thanks": [
+    "あら、なんですか？死者への供物じゃなくてプレゼント？嬉しいわ。",
+    "Oh, what is this? A present rather than a funeral offering? Lovely."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！アッシュ・ネクロマンシー！",
+    "Rise! Ash Necromancy!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください！",
+    "Kyaaah! Ow, why...! Stop that!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…また灰に…還るだけ…",
+    "Uhhh... ahhh... returning once more... to ash..."
+   ]
+  }
+ },
+ "vespera": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "ふふ、宵毒の女王ヴェスペラよ。ひと刺しで夢中にしてあげる♡",
+    "Fufu, Vespera, Nightsting Matriarch. One sting and you'll be hooked♡"
+   ],
+   "tap": [
+    "やめてください…あんっ、毒針の近くは敏感なのよ…！",
+    "Please stop... ahn, right near my stinger is sensitive...!"
+   ],
+   "talk": [
+    "うるさい子ね〜、じっとしてれば甘い毒だけにしてあげるわ♪",
+    "Noisy darling~ Hold still and I'll only use the sweet venom♪"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいいわ…毒まで甘く溶けちゃいそう♡",
+    "Ahhh... mm, feels so good... even my venom is melting sweet♡"
+   ],
+   "thanks": [
+    "あら、なんですか？素敵な蜜ね、あなたを一番のお気に入りにしてあげる♡",
+    "My, what's this? Lovely nectar—you're officially my favourite♡"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！ナイトスティング・ヴェノム！",
+    "Pierce them! Nightsting Venom!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…翅が…痺れて…",
+    "Uhhh... ahhh... my wings... are numb..."
+   ]
+  }
+ },
+ "bona": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "呪いの人形アイドル、ボナだよ♪ 私のステージ、特等席で見せてあげる！",
+    "Cursed Marionette Idol Bona here♪ Front-row seat just for you!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてください〜、操り糸が絡まっちゃうよぉ！",
+    "Kyaaah! Stop~, my marionette strings will tangle!"
+   ],
+   "talk": [
+    "うるさいアンチは呪っちゃうぞ♪ …あ、司令官は推しだから特別ね！",
+    "Noisy hecklers get cursed♪ ...You're my number-one fan though!"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…なでなで気持ちいい〜♡ 人形なのにドキドキする！",
+    "Ahhh... head pats feel amazing~♡ My doll heart is pounding!"
+   ],
+   "thanks": [
+    "えっ、なんですかこれ！差し入れ！？ステージ衣装に飾っちゃうね♪",
+    "Wait, what's this?! Backstage gift!? Pinning it right on my outfit♪"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！マリオネット・カース・アンコール！",
+    "Sing! Marionette Curse Encore!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください〜！",
+    "Kyaaah! Ow, why...! Stop~!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…糸が切れて…お辞儀しちゃう…",
+    "Uhhh... ahhh... strings cut... curtain call..."
+   ]
+  }
+ },
+ "gilda": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "異端の黄金戦乙女ギルダ。天に見放されても、我が槍は折れぬ！",
+    "Gilda, Gilded Valkyrie Heretic. Forsaken by heaven, my spear remains unbroken!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、黄金の羽根はくすぐったいの！",
+    "Kyaaah! Stop, my gilded wings are ticklish!"
+   ],
+   "talk": [
+    "うるさいわね…祈りなど捨てたけれど、あなたの言葉だけは信じてあげる。",
+    "Hush... I abandoned prayer, yet I'll believe in your words."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…こんな優しい手、天界にもなかったわ。",
+    "Ahhh... mm, feels so warm... even heaven knew no touch this gentle."
+   ],
+   "thanks": [
+    "なんですか、私に贈り物？…ふん、大事にしてあげるわ。",
+    "What is this, a gift for me? ...Hmph, I'll guard it well."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！ギルデッド・ヘレシー・ランス！",
+    "Pierce! Gilded Heresy Lance!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…黄金の翼が…折れる…",
+    "Uhhh... ahhh... my golden wings... falter..."
+   ]
+  }
+ },
+ "sol": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "太陽炉の巨兵ソル、再起動…新たな主としてあなたを登録しました。",
+    "Sunforged Colossus Sol rebooted... registering you as my new master."
+   ],
+   "tap": [
+    "きゃあああっ！やめてください、炉心装甲に触れると熱いですよ！",
+    "Kyaaah! Please stop, touching my solar core plating runs hot!"
+   ],
+   "talk": [
+    "うるさい警報は止めました。あなたのそばでは出力が穏やかになります。",
+    "Silenced the noisy alarms. Near you, my core output calms down."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいいです…冷却と保温が同時に起きています。",
+    "Ahhh... mm, that feels nice... cooling and warming all at once."
+   ],
+   "thanks": [
+    "なんですか、この綺麗な石は…太陽炉の横に飾っておきますね。",
+    "What is this pretty gem... I'll display it beside my solar core."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！サンフォージド・イージス・バースト！",
+    "Ignite! Sunforged Aegis Burst!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…太陽炉が…減衰します…",
+    "Uhhh... ahhh... solar core... dimming..."
+   ]
+  }
+ },
+ "vaelith_nova": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "超新星の破壊者ヴァエリス・ノヴァよ！星ごと吹き飛ばされたい？",
+    "Vaelith Nova, Supernova Starbreaker! Want to be blown past the stars?"
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、星のコアが暴発しちゃうでしょ！",
+    "Kyaaah! Stop that, you'll make my star-core detonate!"
+   ],
+   "talk": [
+    "うるさいわね！爆発ばっかりじゃないわよ、静かに星を見るのも好きなの！",
+    "Quiet! I don't ONLY blow things up—I like stargazing quietly too!"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…超新星みたいに頭が真っ白になる…♡",
+    "Ahhh... mm, feels good... my mind's going white like a supernova...♡"
+   ],
+   "thanks": [
+    "えっ、なんですかこれ！可愛いじゃない…燃やさないように気をつけるわ！",
+    "Wait, what's this?! So cute... I'll be super careful not to scorch it!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！スーパーノヴァ・ブレイカー！",
+    "Erupt! Supernova Breaker!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…星屑に…なっちゃう…",
+    "Uhhh... ahhh... turning to... stardust..."
+   ]
+  }
+ },
+ "wyrm": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "深氷の古竜ウィルムよ…氷河のルーンを解いたのはあなたが初めてね。",
+    "I am Wyrm of the Abyssal Frost... you are the first to thaw my runes."
+   ],
+   "tap": [
+    "やめてください…あぁっ、竜の角は一番敏感な場所なのよ…！",
+    "Please stop... ahhh, a dragon's horns are her most sensitive spot...!"
+   ],
+   "talk": [
+    "うるさい吹雪も止んだわね…あなたの隣、思っていたよりずっと温かいわ。",
+    "The noisy blizzard calmed... beside you is far warmer than I imagined."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいいわ…氷の鱗がとろけてしまいそう♡",
+    "Ahhh... mm, feels lovely... my frost scales feel ready to melt♡"
+   ],
+   "thanks": [
+    "あら、なんですか？竜の財宝に新しい一番のお気に入りが増えたわ。",
+    "Oh, what is this? My dragon hoard just gained a new favourite treasure."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！アビサル・ルーン・ブレス！",
+    "Freeze! Abyssal Rune Breath!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…氷河の底へ…眠るわ…",
+    "Uhhh... ahhh... sinking back... into glacial sleep..."
+   ]
+  }
+ },
+ "yvar": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "蒼氷炎の魔導士イヴァール。氷と炎、どちらで試されたいかしら？",
+    "Yvar, Frostpyre Runemage. Ice or flame—which trial do you prefer?"
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、魔導書が落ちちゃうじゃない！",
+    "Kyaaah! Stop that, you'll make me drop my grimoire!"
+   ],
+   "talk": [
+    "うるさいわね、詠唱中よ…って、あなたが相手じゃ集中できないわ。",
+    "Too loud, I'm chanting... though with you watching, I lose focus."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…んっ、気持ちいい…氷の魔力が熱くなっちゃう…♡",
+    "Ahhh... mm, feels good... my frost mana is burning hot...♡"
+   ],
+   "thanks": [
+    "なんですか、これ…栞にぴったりね。毎日開くたびにあなたを思い出すわ。",
+    "What's this... a lovely bookmark. Every page will remind me of you."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！フロストパイア・ルーンストーム！",
+    "Unleash! Frostpyre Runestorm!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…ルーンの火が…消える…",
+    "Uhhh... ahhh... my rune-fire... fades..."
+   ]
+  }
+ },
+ "dra": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "がおーっ！竜鱗の格闘娘ドラだよ！力比べなら負けないんだから！",
+    "Rawr! Scaled Drake Brawler Dra here! Nobody beats me in a brawl!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてくださいっ、脇腹の鱗が柔らかいのバレちゃう！",
+    "Kyaaah! Stop, you'll find out the scales on my sides are soft!"
+   ],
+   "talk": [
+    "うるさいな〜、お腹が鳴ったのはトレーニングのせいだよ！お肉ちょうだい！",
+    "Quit teasing~! My stomach growled from training! Gimme meat!"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…顎の下なでなで気持ちいい〜♡ ゴロゴロ鳴っちゃう！",
+    "Ahhh... chin scratches feel so good~♡ Making me purr like a hatchling!"
+   ],
+   "thanks": [
+    "わあっ、なんですかこれ！おやつ！？司令官だいすきっ！",
+    "Whoa, what's this?! Snacks!? Love ya, Commander!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！ドレイク・クロー・ラッシュ！",
+    "Smash 'em! Drake Claw Rush!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてくださいっ！",
+    "Kyaaah! Ow, why...! Stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…お腹ぺこぺこで…力が出ない…",
+    "Uhhh... ahhh... too hungry... can't stand..."
+   ]
+  }
+ },
+ "snuki": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "こんこんっ♪ 雪尾の幻術師スヌキだよ、化かし合いは私の勝ちかな？",
+    "Kon-kon♪ Snowtail Illusionist Snuki here! Did my snow mirage fool ya?"
+   ],
+   "tap": [
+    "きゃあああっ！やめてください〜、ふさふさの雪尻尾を掴まないで！",
+    "Kyaaah! Stop~, don't grab my fluffy snow-tail!"
+   ],
+   "talk": [
+    "うるさい吹雪の夜はね、私の尻尾をマフラーにして温まっていいよ♪",
+    "On noisy blizzard nights, you can wrap my fluffy tail round like a scarf♪"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…耳も尻尾も気持ちいい〜♡ 幻術が解けちゃうよぉ！",
+    "Ahhh... ears and tail feel amazing~♡ My illusions are popping right off!"
+   ],
+   "thanks": [
+    "えへへ、なんですかこれ？油揚げより嬉しいプレゼントだね！",
+    "Ehehe, what's this? Even better than fried tofu—thank you!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！スノウテイル・ミラージュ！",
+    "Dazzle! Snowtail Mirage!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください〜！",
+    "Kyaaah! Ow, why...! Stop~!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…雪の中に…かくれんぼ…",
+    "Uhhh... ahhh... hiding back... in the snowdrifts..."
+   ]
+  }
+ },
+ "liewom": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "ぽわわ〜♪ 胞子花のいたずらっ子リエウォムだよ、甘い香り嗅いでみる？",
+    "Powawa~♪ Sporebloom Trickster Liewom here, wanna sniff my sweet spores?"
+   ],
+   "tap": [
+    "きゃあああっ！やめてください〜、つつくと眠り胞子がパフッて出ちゃうよ！",
+    "Kyaaah! Stop~, poking me puffs sleepy spores everywhere!"
+   ],
+   "talk": [
+    "うるさい虫さんは眠らせちゃうけど、司令官には元気が出る香りをあげるね♪",
+    "Noisy bugs get put to sleep, while Commander gets energizing floral scent♪"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…頭のお花なでられると気持ちいい〜♡ 満開になっちゃう！",
+    "Ahhh... patting my head-flower feels lovely~♡ Blooming wide open!"
+   ],
+   "thanks": [
+    "わぁ、なんですかこれ〜！綺麗なお水みたいに嬉しい、ありがとう♪",
+    "Waa, what's this~! Refreshing as morning dew—thank you♪"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！スポアブルーム・ヘイズ！",
+    "Puff, puff! Sporebloom Haze!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください〜！",
+    "Kyaaah! Ow, why...! Stop~!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…花びらが…しぼんじゃう…",
+    "Uhhh... ahhh... my petals... are drooping..."
+   ]
+  }
+ },
+ "pixie": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "きらりんっ♪ 朝露の妖精ピクシーだよ！ケガしたらすぐ治してあげるね！",
+    "Kirarin♪ Dewdrop Fairy Pixie here! Scrape your knee and I'll mend it quick!"
+   ],
+   "tap": [
+    "きゃあああっ！やめてください〜、妖精の羽根をつまむと飛べなくなるぅ！",
+    "Kyaaah! Stop~, pinching fairy wings makes me wobble mid-air!"
+   ],
+   "talk": [
+    "うるさいって怒らないで〜、あなたの肩の上、特等席でお気に入りなの♪",
+    "Don't call me noisy~, your shoulder is my favourite perch in camp♪"
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…指先でなでなで気持ちいい〜♡ キラキラ粉が出ちゃう！",
+    "Ahhh... fingertip pats feel wonderful~♡ Sprinkling happy fairy dust!"
+   ],
+   "thanks": [
+    "えっ、なんですかこれ！？角砂糖みたいに甘くて可愛いプレゼント、ありがとう！",
+    "Ooh, what's this!? Cute as a sugar cube—thank you so much!"
+   ],
+   "skill": [
+    "いけっ、いけぇっ！デュードロップ・フェアリーヒール！",
+    "Sparkle! Dewdrop Fairy Heal!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください〜！",
+    "Kyaaah! Ow, why...! Stop~!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…葉っぱの上で…おやすみ…",
+    "Uhhh... ahhh... napping on a leaf..."
+   ]
+  }
+ },
+ "sl_013": {
+  "pitch": 1.12,
+  "rate": 168,
+  "lines": {
+   "greet": [
+    "試作防衛人形ＳＬー０１３、起動。…マスターをあなたに更新しました。",
+    "Prototype Sentinel Doll SL-013 online. ...Master authority transferred to you."
+   ],
+   "tap": [
+    "きゃあああっ！やめてください、関節ユニットをくすぐるのは規定外です！",
+    "Kyaaah! Please stop, tickling joint servos violates protocol!"
+   ],
+   "talk": [
+    "うるさいノイズはありません…あなたの心音、とても心地よいリズムです。",
+    "No noisy static detected... your heartbeat has a soothing rhythm."
+   ],
+   "bond": [
+    "あぁっ…あぁんっ…頭部センサー、気持ちいいと記録…もっと撫でてください。",
+    "Ahhh... head sensor logging 'pleasant'... please continue patting."
+   ],
+   "thanks": [
+    "なんですか、このリボンは…私の装甲に似合いますか？嬉しいです。",
+    "What is this ribbon... does it suit my plating? Happiness module active."
+   ],
+   "skill": [
+    "いけっ、いけぇっ！センチネル・パルス・ガード！",
+    "Deploy! Sentinel Pulse Guard!"
+   ],
+   "hurt": [
+    "きゃあああっ！痛いっ、なんでくれ…！やめてください！",
+    "Kyaaah! Ow, why...! Please stop!"
+   ],
+   "ko": [
+    "うぅっ…あぁっ…スリープモードへ…移行…",
+    "Uhhh... ahhh... entering... sleep mode..."
+   ]
+  }
  }
 }

@@ -537,6 +537,28 @@ func redeem(code: String) -> Dictionary:
 	var c := code.strip_edges().to_upper().replace(" ", "").replace("-", "")
 	if c == "":
 		return {"error": "Enter a code first."}
+	if c == "DEUZMACHINA":
+		# Admin Mode code: unlock every hero, special costume, and enemy (including all forms)
+		for hid in DB.HEROES.keys():
+			if not owns(str(hid)):
+				s["heroes"][str(hid)] = _new_hero(str(hid))
+		for we in DB.wardrobe_entries():
+			var wh := str(we["hero"])
+			var wi := int(we["idx"])
+			var have: Array = s["skins_bought"].get(wh, [])
+			if wi > 0 and not have.has(wi):
+				have.append(wi)
+				s["skins_bought"][wh] = have
+		var b: Dictionary = s.get("bestiary", {})
+		for eid in DB.ENEMIES.keys():
+			b[str(eid)] = maxi(int(b.get(str(eid), 0)), 1200)
+		s["bestiary"] = b
+		var admin_give := {"gems": 50000, "gold": 5000000, "hero_exp": 1000000, "star_stone": 2000, "skin_ticket": 10, "oath_ring": 10}
+		give(admin_give)
+		notify("ADMIN MODE: All 67 Heroes, Special Skins & 50 Enemies Unlocked!", Color("#7dffb0"))
+		mark_dirty()
+		save_game()
+		return {"give": admin_give, "admin": true}
 	if not DB.REDEEM_CODES.has(c):
 		return {"error": "That code doesn't exist."}
 	var used: Array = s.get("redeemed", [])
@@ -884,7 +906,7 @@ func stat_bonus(id: String) -> Dictionary:
 	for k in b.keys():
 		b[k] += cb
 	var sk := int(hero(id).get("skin", 0))
-	var ob := 0.10 if sk == DB.special_index(id) else DB.outfit_bonus(sk)
+	var ob := 0.10 if DB.is_special_skin(id, sk) else DB.outfit_bonus(sk)
 	b["atk"] += ob
 	b["hp"] += ob
 	b["crit"] = 0.0
@@ -1271,14 +1293,14 @@ func skin_unlocked(id: String, i: int) -> bool:
 		return false
 	if (s["skins_bought"].get(id, []) as Array).has(i):
 		return true
-	if i == DB.special_index(id):
-		return false    # special skins come only from the Wardrobe
+	if DB.is_special_skin(id, i):
+		return false    # special skins come only from the Wardrobe / Event
 	var ms := skin_milestones(id)
 	return bool(ms[clampi(skin_requirement(id, i), 0, ms.size() - 1)]["ok"])
 
 func skin_lock_label(id: String, i: int) -> String:
-	if i == DB.special_index(id):
-		return ("EVENT • " + str(DB.EVENT_SKINS[id]).to_upper()) if DB.EVENT_SKINS.has(id) else "SPECIAL • WARDROBE"
+	if DB.is_special_skin(id, i):
+		return ("EVENT • " + str(DB.EVENT_SKINS[id]).to_upper()) if (i == DB.special_index(id) and DB.EVENT_SKINS.has(id)) else "SPECIAL • WARDROBE"
 	var ms := skin_milestones(id)
 	return str(ms[clampi(skin_requirement(id, i), 0, ms.size() - 1)]["label"])
 
@@ -1292,10 +1314,19 @@ func unlocked_skins(id: String) -> int:
 
 # =================================================================== costume forms (special skin stages / evolutions)
 
+func _resolve_special_idx(id: String, idx: int = -1) -> int:
+	if idx >= 0 and DB.is_special_skin(id, idx):
+		return idx
+	var cur := int(hero(id).get("skin", -1))
+	if DB.is_special_skin(id, cur):
+		return cur
+	return DB.special_index(id)
+
 ## Rank needed for costume form `k`: stage 1 always, stage 2 / 3 at 4 / 5 stars, evolution 1 at 6 gold stars,
 ## evolution 2..5 at Azure / Crimson / Violet / Abyss. {"star", "evo", "label"}
-func costume_form_req(id: String, k: int) -> Dictionary:
-	var f := DB.special_forms(id)
+func costume_form_req(id: String, k: int, idx: int = -1) -> Dictionary:
+	var si := _resolve_special_idx(id, idx)
+	var f := DB.special_forms(id, si)
 	if k < 0 or k >= f.size():
 		return {"star": 99, "evo": 99, "label": "?"}
 	var fm: Dictionary = f[k]
@@ -1308,33 +1339,37 @@ func costume_form_req(id: String, k: int) -> Dictionary:
 	var e := clampi(n - 1, 1, DB.MAX_EVO)
 	return {"star": DB.MAX_STAR, "evo": e, "label": DB.evo_name(e)}
 
-func costume_form_unlocked(id: String, k: int) -> bool:
-	if not owns(id) or not skin_unlocked(id, DB.special_index(id)):
+func costume_form_unlocked(id: String, k: int, idx: int = -1) -> bool:
+	var si := _resolve_special_idx(id, idx)
+	if not owns(id) or si < 0 or not skin_unlocked(id, si):
 		return false
-	var r := costume_form_req(id, k)
+	var r := costume_form_req(id, k, si)
 	var h := hero(id)
 	return int(h.get("star", 1)) >= int(r["star"]) and int(h.get("evo", 0)) >= int(r["evo"])
 
 ## Chosen costume form; -1 / locked = the highest unlocked one.
-func costume_form(id: String) -> int:
-	var f := DB.special_forms(id)
+func costume_form(id: String, idx: int = -1) -> int:
+	var si := _resolve_special_idx(id, idx)
+	var f := DB.special_forms(id, si)
 	if f.is_empty() or not owns(id):
 		return 0
-	var want := int(hero(id).get("costume_form", -1))
-	if want >= 0 and want < f.size() and costume_form_unlocked(id, want):
+	var fkey := "costume_form2" if si == DB.special2_index(id) else "costume_form"
+	var want := int(hero(id).get(fkey, -1))
+	if want >= 0 and want < f.size() and costume_form_unlocked(id, want, si):
 		return want
 	var best := 0
 	for k in f.size():
-		if costume_form_unlocked(id, k):
+		if costume_form_unlocked(id, k, si):
 			best = k
 	return best
 
-func set_costume_form(id: String, k: int) -> String:
-	if not costume_form_unlocked(id, k):
-		return "Unlocks at %s." % str(costume_form_req(id, k)["label"])
-	hero(id)["costume_form"] = k
-	Tele.log_event("costume", {"h": id, "f": DB.costume_form_label(DB.special_forms(id)[k])})
-	var si := DB.special_index(id)
+func set_costume_form(id: String, k: int, idx: int = -1) -> String:
+	var si := _resolve_special_idx(id, idx)
+	if not costume_form_unlocked(id, k, si):
+		return "Unlocks at %s." % str(costume_form_req(id, k, si)["label"])
+	var fkey := "costume_form2" if si == DB.special2_index(id) else "costume_form"
+	hero(id)[fkey] = k
+	Tele.log_event("costume", {"h": id, "f": DB.costume_form_label(DB.special_forms(id, si)[k])})
 	if si > 0 and skin_unlocked(id, si):
 		hero(id)["skin"] = si   # choosing a costume form also wears the costume
 	mark_dirty()
@@ -1381,6 +1416,7 @@ func tap_hero(id: String) -> String:
 	var h := hero(id)
 	if h.is_empty():
 		return ""
+	h["taps"] = int(h.get("taps", 0)) + 1
 	quest_progress("bond")
 	if int(s["quests"]["progress"].get("tap_" + id, 0)) < 5:
 		s["quests"]["progress"]["tap_" + id] = int(s["quests"]["progress"].get("tap_" + id, 0)) + 1
@@ -1390,7 +1426,24 @@ func tap_hero(id: String) -> String:
 		cat = "bond"
 	elif randf() < 0.3:
 		cat = "greet"
-	return voice(id, cat)
+	var v := voice(id, cat)
+	return DB.hero_tap_line(id, "body", int(h["taps"]) - 1, v)
+
+## Plays the zone's voice clip and returns the hero's cycling zone-specific interactive click line.
+func hero_click_line(id: String, zone: String, cat: String) -> String:
+	var v := voice(id, cat)
+	var step := maxi(0, int(hero(id).get("taps", 1)) - 1)
+	return DB.hero_tap_line(id, zone, step, v)
+
+## Builds a hero's personal interactive click dialogue (2-choice prompt from hero_tap_dialogs.json, or a talk topic).
+func hero_interact_dialogue(id: String) -> Array:
+	var td := DB.hero_tap_dialog(id)
+	if td.has("prompt"):
+		var p: Array = td["prompt"]
+		if p.size() >= 3:
+			return [[id, str(p[0])], ["?", id, p[1], p[2], [25, 18]]]
+	var topic: Array = DB.TALK_TOPICS[randi() % DB.TALK_TOPICS.size()]
+	return [[id, topic[0]], DB.choice_line(id, topic[1], 0.5)]
 
 ## "5 Nov 2026" style date the Oath was sworn (older saves: "a day to remember").
 func oath_date(id: String) -> String:
@@ -1886,8 +1939,10 @@ func stat_value(stat: String) -> int:
 		"tamed": return tamed_count()
 		"special_skins":
 			var sk := 0
-			for hid in DB.SPECIAL_SKINS.keys():
-				if DB.special_index(hid) >= 0 and (s["skins_bought"].get(hid, []) as Array).any(func(x): return int(x) == DB.special_index(hid)):
+			for we in DB.wardrobe_entries():
+				var wh := str(we["hero"])
+				var wi := int(we["idx"])
+				if wi >= 0 and (s["skins_bought"].get(wh, []) as Array).any(func(x): return int(x) == wi):
 					sk += 1
 			return sk
 		"guild_level": return int(s["guild"]["level"]) if in_guild() else 0
@@ -3447,8 +3502,8 @@ func buy_costume(id: String, idx: int) -> String:
 		return "Already unlocked."
 	if not owns(id):
 		return "Recruit this hero first."
-	if idx == DB.special_index(id):
-		if DB.EVENT_SKINS.has(id):
+	if DB.is_special_skin(id, idx):
+		if idx == DB.special_index(id) and DB.EVENT_SKINS.has(id):
 			return "Event reward: earn it in %s." % DB.EVENT_SKINS[id]
 		if not spend("skin_ticket", 1) and not spend("gems", DB.SPECIAL_PRICE):
 			return "Need a Special Skin Ticket or %d Gems." % DB.SPECIAL_PRICE
@@ -4108,6 +4163,12 @@ func start_talk(id: String) -> Array:
 	s["quests"]["progress"]["talks"] = int(s["quests"]["progress"].get("talks", 0)) + 1
 	quest_progress("bond")
 	mark_dirty()
+	var td := DB.hero_tap_dialog(id)
+	if td.has("prompt") and (not bool(hero(id).get("prompt_seen", false)) or randf() < 0.6):
+		hero(id)["prompt_seen"] = true
+		var p: Array = td["prompt"]
+		if p.size() >= 3:
+			return [[id, str(p[0])], ["?", id, p[1], p[2], [40, 28]]]
 	var topic: Array = DB.TALK_TOPICS[randi() % DB.TALK_TOPICS.size()]
 	return [[id, topic[0]], DB.choice_line(id, topic[1], 0.6)]
 

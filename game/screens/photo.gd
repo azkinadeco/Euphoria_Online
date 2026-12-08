@@ -213,8 +213,8 @@ func _apply_all() -> void:
 		(_vals[k] as Label).text = vt.get(k, "")
 
 func _outfit_name() -> String:
-	if _skin == DB.special_index(_hero):
-		return str(DB.SPECIAL_SKINS.get(_hero, "Special"))
+	if DB.is_special_skin(_hero, _skin):
+		return DB.special_skin_name(_hero, _skin)
 	return "Outfit %d" % (_skin + 1)
 
 func _build_frame() -> void:

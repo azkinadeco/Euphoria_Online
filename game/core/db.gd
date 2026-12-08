@@ -201,20 +201,71 @@ static func role_group(id: String) -> String:
 	return str(ROLE_GROUP.get(role_of(id), "DPS"))
 
 const ROLE_INFO := {
-	"TANK": ["TANK", "#7fb8ff", "Front-line wall: soaks hits and protects the team."],
+	"TANK": ["TANK", "#7fb8ff", "Front-line wall: soaks hits, shields allies and draws fire."],
 	"KNIGHT": ["TANK", "#7fb8ff", "Armoured guard: holds the line and shields allies."],
 	"PALADIN": ["TANK • SUPPORT", "#9fd8ff", "Holy guard: tanks damage and backs up allies."],
-	"WARRIOR": ["DPS • BRUISER", "#ff9a5c", "Melee fighter: steady damage that grows each round."],
-	"ASSASSIN": ["DPS • ASSASSIN", "#ff5c8a", "Burst killer: big crits on priority targets."],
-	"RANGER": ["DPS • RANGED", "#9be36b", "Sharpshooter: hits the back line from afar."],
-	"MAGE": ["MAGE • AoE", "#c58cff", "Spellcaster: area damage that pierces armour."],
+	"WARRIOR": ["FIGHTER", "#ff9a5c", "Battle fighter: steady damage that grows each round."],
+	"ASSASSIN": ["ASSASSIN", "#ff5c8a", "Burst killer: high crits on priority targets."],
+	"RANGER": ["FIGHTER • RANGED", "#9be36b", "Sharpshooter: hits the back line from afar."],
+	"MAGE": ["MAGE", "#c58cff", "Spellcaster: arcane damage that pierces 25% DEF."],
 	"WARLOCK": ["MAGE • CURSE", "#b06cff", "Dark caster: area damage plus debuffs."],
-	"HEALER": ["SUPPORT • HEALER", "#6be0a0", "Keeps the team alive with heals and cleanses."],
-	"BUFFER": ["SUPPORT • BUFFER", "#ffd479", "Empowers allies with buffs and shields."],
+	"HEALER": ["SUPPORT • HEAL", "#6be0a0", "Keeps the team alive with heals and cleanses."],
+	"BUFFER": ["SUPPORT • BUFF/DEBUFF", "#ffd479", "Empowers allies with buffs/shields and weakens foes."],
 }
 
 static func role_info(id: String) -> Array:
-	return ROLE_INFO.get(role_of(id), ["DPS", "#ff9a5c", "Deals damage."])
+	var base: Array = ROLE_INFO.get(role_of(id), ["FIGHTER", "#ff9a5c", "Deals damage."])
+	var rng_tag := "MELEE" if attack_range(id) == "melee" else "RANGED"
+	return ["%s • %s" % [str(base[0]), rng_tag], base[1], base[2]]
+
+# ---------------------------------------------------------------- enemy difficulty tiers (owner's sheet, 7 Dec 2026)
+const ENEMY_TIER_ORDER := ["EASY", "NORMAL", "MIDDLE", "HARD", "ULTRA_HARD", "DEVIL", "DEMON_LORD", "DEMON_GOD", "EX_VOID"]
+const ENEMY_TIER_NAME := {
+	"EASY": "Easy",
+	"NORMAL": "Normal",
+	"MIDDLE": "Middle",
+	"HARD": "Hard",
+	"ULTRA_HARD": "Ultra Hard",
+	"DEVIL": "Devil",
+	"DEMON_LORD": "Demon Lord",
+	"DEMON_GOD": "Demon God",
+	"EX_VOID": "Ex Void",
+}
+const ENEMY_TIER_COLOR := {
+	"EASY": Color("#9aa0ab"),        # grey
+	"NORMAL": Color("#5fa8ff"),      # blue
+	"MIDDLE": Color("#c77dff"),      # purple
+	"HARD": Color("#ff9238"),        # orange
+	"ULTRA_HARD": Color("#ff4747"),  # red
+	"DEVIL": Color("#b0224e"),       # burgundy
+	"DEMON_LORD": Color("#ff2f86"),  # magenta red
+	"DEMON_GOD": Color("#262038"),   # black hologram
+	"EX_VOID": Color("#120a24"),     # cosmic black
+}
+
+static func enemy_tier(id: String) -> String:
+	var bid := base_id(id)
+	return str(ENEMIES.get(bid, {}).get("tier", "NORMAL"))
+
+static func enemy_tier_rank(t: String) -> int:
+	var i := ENEMY_TIER_ORDER.find(t)
+	return i if i >= 0 else 1
+
+static func enemy_tier_name(id: String) -> String:
+	var t := enemy_tier(id)
+	return str(ENEMY_TIER_NAME.get(t, t.replace("_", " ").capitalize()))
+
+static func enemy_tier_color(id: String) -> Color:
+	var t := enemy_tier(id)
+	return ENEMY_TIER_COLOR.get(t, Color("#5fa8ff"))
+
+static func attack_range(id: String) -> String:
+	var bid := base_id(id)
+	if HEROES.has(bid):
+		return str(HEROES[bid].get("range", "melee"))
+	if ENEMIES.has(bid):
+		return str(ENEMIES[bid].get("range", "melee"))
+	return "melee"
 
 static func passive_of(id: String) -> String:
 	var r := role_of(id)
@@ -266,237 +317,329 @@ const ELEMENT_ICON := {"FIRE": "elem_fire", "WATER": "elem_water", "ICE": "elem_
 const SHAPES := ["single", "pierce", "line", "column", "cross", "square", "x", "all"]
 
 const HEROES := {
-	"fidelia": {"rarity": "SSR", "role": "PALADIN", "hp": 2600, "atk": 120, "def": 120,
+	# ---- Core & Launch Heroes (updated to 7 Dec 2026 Rarity, Role & Melee/Ranged spec)
+	"fidelia": {"rarity": "SSR", "role": "TANK", "range": "melee", "hp": 2950, "atk": 135, "def": 142,
 		"skill": {"name": "Tidal Bulwark", "aim": "front", "shape": "single", "mult": 1.1, "shield_self": 0.25,
 		"taunt": 2, "desc": "Strikes the front enemy for 110% ATK and shields herself for 25% Max HP. Taunts enemies for 2 rounds."}},
-	"lucidria": {"rarity": "UR", "role": "TANK", "hp": 2800, "atk": 110, "def": 130,
-		"skill": {"name": "Ancient Mace Slam", "aim": "front", "shape": "pierce", "mult": 1.0, "stun": 0.35,
-		"taunt": 1, "desc": "Smashes the front enemy and the one behind it for 100% ATK. 35% chance to Stun. Taunts enemies for 1 round."}},
-	"eurnipha": {"rarity": "SSR", "role": "WARRIOR", "hp": 2000, "atk": 170, "def": 80,
-		"skill": {"name": "Void Siphon", "aim": "front", "shape": "single", "mult": 1.5, "drain": 0.4,
-		"desc": "Drains the front enemy for 150% ATK, healing 40% of the damage dealt."}},
-	"rumi": {"rarity": "N", "role": "MAGE", "hp": 1400, "atk": 210, "def": 50,
+	"lucidria": {"rarity": "UR", "role": "WARRIOR", "range": "melee", "hp": 2550, "atk": 250, "def": 108,
+		"skill": {"name": "Ancient Mace Slam", "aim": "front", "shape": "pierce", "mult": 1.25, "stun": 0.35,
+		"shield_self": 0.15, "desc": "Dashes in to smash the front enemy and behind for 125% ATK (35% Stun) and shields herself for 15% Max HP."}},
+	"eurnipha": {"rarity": "SSR", "role": "MAGE", "range": "melee", "hp": 1880, "atk": 235, "def": 74,
+		"skill": {"name": "Void Siphon", "aim": "front", "shape": "cross", "mult": 1.25, "drain": 0.4,
+		"desc": "Closes in with an arcane cross siphon for 125% ATK, healing 40% of the damage dealt."}},
+	"rumi": {"rarity": "N", "role": "MAGE", "range": "ranged", "hp": 1400, "atk": 210, "def": 50,
 		"skill": {"name": "Crimson Exorcism", "aim": "back", "shape": "single", "mult": 1.6, "execute": 0.8,
-		"desc": "Hits the furthest enemy in her row for 160% ATK. +80% damage to targets under 35% HP."}},
-	"mora": {"rarity": "SR", "role": "MAGE", "hp": 1450, "atk": 180, "def": 55,
-		"skill": {"name": "Chronos Ring", "aim": "front", "shape": "column", "mult": 0.8,
-		"desc": "Strikes the whole column of the front enemy for 80% ATK."}},
-	"furu": {"rarity": "R", "role": "HEALER", "hp": 1700, "atk": 150, "def": 70,
-		"skill": {"name": "Sacred Benediction", "aim": "ally_all", "shape": "all", "heal": 0.9,
-		"cleanse": true, "desc": "Heals every ally for 90% ATK. Cleanses Burn, Stun, Silence and DEF/Heal debuffs."}},
-	"glytta": {"rarity": "UR", "role": "WARRIOR", "hp": 2100, "atk": 190, "def": 85,
-		"skill": {"name": "Crystal Waltz", "aim": "front", "shape": "line", "mult": 0.9,
-		"desc": "Dances through the entire enemy row for 90% ATK."}},
-	"hyeonxa": {"rarity": "SSR", "role": "WARLOCK", "hp": 1600, "atk": 200, "def": 60,
-		"skill": {"name": "Nine-Fang Venom", "aim": "front", "shape": "cross", "mult": 0.75, "burn": 0.3,
-		"silence": 0.3, "desc": "Cross-shaped venom burst for 75% ATK. Poisons for 30% ATK each round (2 rounds). 30% chance to Silence."}},
-	"scylla": {"rarity": "UR", "role": "ASSASSIN", "hp": 1500, "atk": 240, "def": 55,
-		"skill": {"name": "Kraken Ambush", "aim": "back", "shape": "single", "mult": 1.9, "crit_bonus": 0.3,
-		"desc": "Ambushes the furthest enemy in her row for 190% ATK. +30% Crit chance."}},
-	"lumeira": {"rarity": "R", "role": "BUFFER", "hp": 1550, "atk": 170, "def": 60,
-		"skill": {"name": "Astral Wing Hymn", "aim": "front", "shape": "column", "mult": 0.6, "team_atk": 0.2,
-		"desc": "Hits a column for 60% ATK and grants all allies +20% ATK for 2 rounds."}},
-	"gemora": {"rarity": "SSR", "role": "RANGER", "hp": 1500, "atk": 225, "def": 55,
-		"skill": {"name": "Void Railgun", "aim": "front", "shape": "line", "mult": 1.0, "crit_bonus": 0.2,
-		"desc": "Fires through the entire row for 100% ATK. +20% Crit chance."}},
-	"shina": {"rarity": "LR", "role": "WARRIOR", "hp": 2500, "atk": 260, "def": 100,
-		"skill": {"name": "Dragonic Inferno", "aim": "front", "shape": "square", "mult": 1.3, "burn": 0.35,
-		"desc": "Engulfs a 2x2 area for 130% ATK and Burns for 35% ATK each round (2 rounds)."}},
-	"xylia": {"rarity": "UR", "role": "WARLOCK", "hp": 1800, "atk": 300, "def": 70,
-		"skill": {"name": "Pandemonium Blueprint", "aim": "front", "shape": "x", "mult": 1.5, "def_down": 0.25,
-		"desc": "X-shaped demonic seal for 150% ATK. Reduces DEF by 25% for 2 rounds."}},
-	"micca": {"rarity": "MR", "role": "MAGE", "hp": 1700, "atk": 290, "def": 65,
-		"skill": {"name": "Pandora Unboxed", "aim": "front", "shape": "all", "mult": 0.9, "stun": 0.2,
-		"desc": "Unleashes chaos on ALL enemies for 90% ATK. 20% chance to Stun each."}},
-	"cthollia": {"rarity": "MR", "role": "WARLOCK", "hp": 2000, "atk": 270, "def": 80,
-		"skill": {"name": "Abyssal Maelstrom", "aim": "front", "shape": "cross", "mult": 1.15, "stun": 0.25,
-		"desc": "Cross-shaped maelstrom for 115% ATK. 25% chance to Freeze."}},
-	"valeria": {"rarity": "UR", "role": "KNIGHT", "hp": 3000, "atk": 220, "def": 150,
-		"skill": {"name": "Frostvale Judgement", "aim": "front", "shape": "column", "mult": 1.0, "stun": 0.4, "shield_self": 0.2,
-		"desc": "Freezes a whole column for 100% ATK (40% Freeze) and shields herself for 20% Max HP."}},
-	"eropatra": {"rarity": "UR", "role": "ASSASSIN", "hp": 1900, "atk": 310, "def": 70,
-		"skill": {"name": "Serpent Empress Fang", "aim": "back", "shape": "pierce", "mult": 2.0, "burn": 0.3,
-		"heal_block": 1, "desc": "Strikes the furthest enemy in her row (and behind) for 200% ATK, Burning for 2 rounds. Blocks healing for 2 rounds."}},
+		"desc": "Fires an exorcism talisman at the furthest enemy in her row for 160% ATK. +80% damage to targets under 35% HP."}},
+	"mora": {"rarity": "SR", "role": "MAGE", "range": "ranged", "hp": 1520, "atk": 205, "def": 58,
+		"skill": {"name": "Chronos Ring", "aim": "front", "shape": "column", "mult": 0.95,
+		"desc": "Projects time-rings down the whole column of the front enemy for 95% ATK."}},
+	"furu": {"rarity": "R", "role": "WARRIOR", "range": "melee", "hp": 1850, "atk": 185, "def": 78,
+		"skill": {"name": "Radiant Halberd Strike", "aim": "front", "shape": "pierce", "mult": 1.25, "drain": 0.35,
+		"desc": "Charges through the front enemy and behind with holy light for 125% ATK, healing herself for 35% of damage dealt."}},
+	"glytta": {"rarity": "UR", "role": "WARRIOR", "range": "melee", "hp": 2400, "atk": 265, "def": 98,
+		"skill": {"name": "Crystal Waltz", "aim": "front", "shape": "line", "mult": 1.15,
+		"desc": "Dances through the entire enemy row with crystal blades for 115% ATK."}},
+	"hyeonxa": {"rarity": "SSR", "role": "MAGE", "range": "ranged", "hp": 1680, "atk": 235, "def": 62,
+		"skill": {"name": "Nine-Fang Venom", "aim": "front", "shape": "cross", "mult": 0.85, "burn": 0.3,
+		"silence": 0.35, "desc": "Cross-shaped venom spell for 85% ATK. Poisons for 30% ATK each round (2 rounds). 35% chance to Silence."}},
+	"scylla": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1850, "atk": 305, "def": 68,
+		"skill": {"name": "Kraken Ambush", "aim": "back", "shape": "single", "mult": 2.05, "crit_bonus": 0.3,
+		"desc": "Ambushes the furthest enemy in her row for 205% ATK. +30% Crit chance."}},
+	"lumeira": {"rarity": "R", "role": "MAGE", "range": "melee", "hp": 1620, "atk": 185, "def": 64,
+		"skill": {"name": "Astral Wing Slash", "aim": "front", "shape": "column", "mult": 0.9, "team_atk": 0.15,
+		"desc": "Sweeps her astral butterfly wings in melee across a column for 90% ATK and grants allies +15% ATK for 2 rounds."}},
+	"gemora": {"rarity": "SSR", "role": "ASSASSIN", "range": "ranged", "hp": 1600, "atk": 255, "def": 58,
+		"skill": {"name": "Void Railgun", "aim": "back", "shape": "line", "mult": 1.1, "crit_bonus": 0.25,
+		"desc": "Snipes through the entire row from afar for 110% ATK. +25% Crit chance."}},
+	"shina": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2250, "atk": 335, "def": 82,
+		"skill": {"name": "Dragonic Inferno", "aim": "front", "shape": "square", "mult": 1.4, "burn": 0.35, "crit_bonus": 0.2,
+		"desc": "Blitzes a 2x2 area in dragonfire for 140% ATK (+20% Crit) and Burns for 35% ATK each round (2 rounds)."}},
+	"xylia": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1860, "atk": 308, "def": 70,
+		"skill": {"name": "Pandemonium Blueprint", "aim": "back", "shape": "x", "mult": 1.45, "def_down": 0.25, "crit_bonus": 0.2,
+		"desc": "Dashes in to carve an X-shaped demonic seal for 145% ATK (+20% Crit). Reduces DEF by 25% for 2 rounds."}},
+	"micca": {"rarity": "MR", "role": "WARRIOR", "range": "melee", "hp": 2980, "atk": 325, "def": 118,
+		"skill": {"name": "Pandora Unboxed", "aim": "front", "shape": "all", "mult": 0.95, "stun": 0.25,
+		"desc": "Leaps into the fray and unleashes Pandora chaos on ALL enemies for 95% ATK. 25% chance to Stun each."}},
+	"cthollia": {"rarity": "MR", "role": "WARRIOR", "range": "melee", "hp": 3080, "atk": 320, "def": 122,
+		"skill": {"name": "Abyssal Maelstrom", "aim": "front", "shape": "cross", "mult": 1.3, "stun": 0.25, "drain": 0.25,
+		"desc": "Crashes into a cross-shaped maelstrom for 130% ATK (25% Freeze) and drains 25% of damage dealt."}},
+	"valeria": {"rarity": "UR", "role": "WARRIOR", "range": "melee", "hp": 2650, "atk": 258, "def": 112,
+		"skill": {"name": "Frostvale Judgement", "aim": "front", "shape": "column", "mult": 1.15, "stun": 0.35, "shield_self": 0.2,
+		"desc": "Cleaves a whole column with frost steel for 115% ATK (35% Freeze) and shields herself for 20% Max HP."}},
+	"eropatra": {"rarity": "UR", "role": "MAGE", "range": "ranged", "hp": 1920, "atk": 305, "def": 72,
+		"skill": {"name": "Serpent Empress Curse", "aim": "back", "shape": "pierce", "mult": 1.85, "burn": 0.3,
+		"heal_block": 1, "desc": "Casts twin serpent flames through the furthest enemy (and behind) for 185% ATK, Burning and blocking healing for 2 rounds."}},
 	# ---- November 2026 heroes
-	"abadonia": {"rarity": "LR", "role": "KNIGHT", "hp": 3100, "atk": 230, "def": 150,
-		"skill": {"name": "Lion Sovereign's Charge", "aim": "front", "shape": "pierce", "mult": 1.3, "shield_self": 0.25, "stun": 0.2,
-		"taunt": 2, "desc": "Rides through the front enemy and the one behind for 130% ATK (20% Stun) and gains a 25% Max HP shield. Taunts enemies for 2 rounds."}},
-	"atalanta": {"rarity": "SSR", "role": "ASSASSIN", "hp": 1850, "atk": 305, "def": 65,
-		"skill": {"name": "Thunderstep Dash", "aim": "back", "shape": "pierce", "mult": 1.9, "crit_bonus": 0.25,
-		"desc": "Lightning-dashes to the furthest enemy in her row (and behind) for 190% ATK. +25% Crit chance."}},
-	"kali": {"rarity": "UR", "role": "WARRIOR", "hp": 2400, "atk": 270, "def": 95,
-		"skill": {"name": "Hundred Blade Rain", "aim": "front", "shape": "line", "mult": 1.15, "def_down": 0.2,
-		"desc": "A hundred swords rain on the whole row for 115% ATK and lower DEF by 20% for 2 rounds."}},
-	"zennyo": {"rarity": "SSR", "role": "MAGE", "hp": 1900, "atk": 285, "def": 70,
-		"skill": {"name": "Ryuo Dragon Parade", "aim": "front", "shape": "all", "mult": 0.95, "burn": 0.2,
-		"desc": "Her dragon brood scorches ALL enemies for 95% ATK and Burns them for 2 rounds."}},
-	"aqua": {"rarity": "SR", "role": "HEALER", "hp": 1750, "atk": 155, "def": 75,
+	"abadonia": {"rarity": "LR", "role": "WARRIOR", "range": "melee", "hp": 2920, "atk": 298, "def": 120,
+		"skill": {"name": "Lion Sovereign's Charge", "aim": "front", "shape": "pierce", "mult": 1.45, "shield_self": 0.2, "stun": 0.25,
+		"desc": "Rides through the front enemy and behind for 145% ATK (25% Stun) and gains a 20% Max HP shield."}},
+	"atalanta": {"rarity": "SSR", "role": "ASSASSIN", "range": "melee", "hp": 1780, "atk": 272, "def": 64,
+		"skill": {"name": "Thunderstep Dash", "aim": "back", "shape": "pierce", "mult": 1.85, "crit_bonus": 0.25,
+		"desc": "Lightning-dashes to the furthest enemy in her row (and behind) for 185% ATK. +25% Crit chance."}},
+	"kali": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1920, "atk": 308, "def": 72,
+		"skill": {"name": "Hundred Blade Rain", "aim": "front", "shape": "line", "mult": 1.2, "def_down": 0.2, "crit_bonus": 0.2,
+		"desc": "Flashes across the whole row with a hundred blades for 120% ATK (+20% Crit) and lowers DEF by 20%."}},
+	"zennyo": {"rarity": "SSR", "role": "MAGE", "range": "ranged", "hp": 1820, "atk": 255, "def": 68,
+		"skill": {"name": "Ryuo Dragon Parade", "aim": "front", "shape": "all", "mult": 0.85, "burn": 0.2,
+		"desc": "Her dragon brood scorches ALL enemies from afar for 85% ATK and Burns them for 2 rounds."}},
+	"aqua": {"rarity": "SR", "role": "HEALER", "range": "ranged", "hp": 1820, "atk": 165, "def": 78,
 		"skill": {"name": "Chalice of the Tides", "aim": "ally_all", "shape": "all", "heal": 1.0,
 		"revive": 0.3, "cleanse": true, "desc": "Pours the holy chalice, healing every ally for 100% ATK. Once per battle, revives a fallen ally with 30% HP. Cleanses debuffs."}},
-	"rubby": {"rarity": "SSR", "role": "MAGE", "hp": 1500, "atk": 215, "def": 55,
-		"skill": {"name": "Big Bang Ballad", "aim": "front", "shape": "square", "mult": 1.1, "burn": 0.25,
-		"desc": "Throws her bomb friends at a 2x2 area for 110% ATK. Burns for 2 rounds."}},
-	"schylua": {"rarity": "SSR", "role": "WARRIOR", "hp": 2050, "atk": 200, "def": 85,
-		"skill": {"name": "Glacial Reap", "aim": "front", "shape": "line", "mult": 0.95, "stun": 0.25,
-		"heal_block": 1, "desc": "An ice scythe sweep across the whole row for 95% ATK. 25% chance to Freeze. Blocks healing for 2 rounds."}},
-	"vexira": {"rarity": "N", "role": "WARLOCK", "hp": 1600, "atk": 205, "def": 60,
+	"rubby": {"rarity": "SSR", "role": "ASSASSIN", "range": "ranged", "hp": 1580, "atk": 252, "def": 56,
+		"skill": {"name": "Big Bang Ballad", "aim": "back", "shape": "square", "mult": 1.15, "burn": 0.25, "crit_bonus": 0.2,
+		"desc": "Hurls precision bomb-friends onto a 2x2 backline area for 115% ATK (+20% Crit) and Burns for 2 rounds."}},
+	"schylua": {"rarity": "SSR", "role": "WARRIOR", "range": "melee", "hp": 2250, "atk": 232, "def": 92,
+		"skill": {"name": "Glacial Reap", "aim": "front", "shape": "line", "mult": 1.05, "stun": 0.25,
+		"heal_block": 1, "desc": "An ice scythe sweep across the whole row for 105% ATK. 25% chance to Freeze. Blocks healing for 2 rounds."}},
+	"vexira": {"rarity": "N", "role": "MAGE", "range": "ranged", "hp": 1520, "atk": 205, "def": 58,
 		"skill": {"name": "Charm of Ruin", "aim": "front", "shape": "cross", "mult": 0.8, "def_down": 0.3,
 		"silence": 0.4, "desc": "Cross-shaped imp swarm for 80% ATK. Charmed enemies lose 30% DEF for 2 rounds. 40% chance to Silence."}},
-	"siv": {"rarity": "SSR", "role": "TANK", "hp": 2400, "atk": 140, "def": 125,
-		"skill": {"name": "Thunder Tap", "aim": "front", "shape": "pierce", "mult": 1.0, "stun": 0.3,
-		"desc": "A hammer strike through the front enemy and the one behind for 100% ATK. 30% chance to Stun."}},
-	"sven": {"rarity": "LR", "role": "WARRIOR", "hp": 2200, "atk": 165, "def": 95,
-		"skill": {"name": "Rift Cleaver", "aim": "front", "shape": "column", "mult": 0.9,
-		"desc": "A greatsword cleave down the whole column for 90% ATK."}},
+	"siv": {"rarity": "SSR", "role": "ASSASSIN", "range": "melee", "hp": 1820, "atk": 265, "def": 68,
+		"skill": {"name": "Thunder Tap", "aim": "back", "shape": "pierce", "mult": 1.65, "stun": 0.3, "crit_bonus": 0.2,
+		"desc": "Rocket-leaps to hammer the backline enemy and behind for 165% ATK (+20% Crit, 30% Stun)."}},
+	"sven": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2180, "atk": 328, "def": 80,
+		"skill": {"name": "Rift Cleaver", "aim": "back", "shape": "column", "mult": 1.25, "crit_bonus": 0.25, "execute": 0.5,
+		"desc": "Shadow-steps to cleave an enemy column for 125% ATK (+25% Crit, +50% to foes under 35% HP)."}},
 	# ---- 4 November 2026 heroes
-	"angela": {"rarity": "LR", "role": "PALADIN", "hp": 3000, "atk": 230, "def": 145,
-		"skill": {"name": "Seraph's Verdict", "aim": "front", "shape": "column", "mult": 1.2, "team_atk": 0.15, "taunt": 2,
-		"desc": "Smites the front column with holy light for 120% ATK, raises ALL allies' ATK by 15% for 2 rounds and taunts enemies."}},
-	"kara": {"rarity": "UR", "role": "ASSASSIN", "hp": 1800, "atk": 320, "def": 60,
-		"skill": {"name": "Phoenix Harvest", "aim": "back", "shape": "single", "mult": 2.2, "burn": 0.35, "crit_bonus": 0.2,
-		"desc": "Twin scythes reap the furthest enemy for 220% ATK and set her ablaze (35% ATK burn). +20% Crit chance."}},
-	"mei": {"rarity": "UR", "role": "WARRIOR", "hp": 2500, "atk": 285, "def": 90,
-		"skill": {"name": "Crimson Moon Slash", "aim": "front", "shape": "square", "mult": 1.35, "def_down": 0.25,
-		"desc": "A blood-red katana arc hits a 2x2 area for 135% ATK and lowers their DEF by 25% for 2 rounds."}},
-	"ninger": {"rarity": "UR", "role": "HEALER", "hp": 2000, "atk": 160, "def": 85,
-		"skill": {"name": "Rain of Golden Fortune", "aim": "ally_all", "shape": "all", "heal": 0.75, "cleanse": true,
-		"desc": "Showers every ally in lucky coins: heals 75% ATK and cleanses their debuffs."}},
-	"luby": {"rarity": "LR", "role": "ASSASSIN", "hp": 1900, "atk": 300, "def": 70,
-		"skill": {"name": "Mecha-Cat Pounce", "aim": "back", "shape": "cross", "mult": 1.4, "stun": 0.25, "crit_bonus": 0.15,
-		"desc": "Her mecha cat pounces on the furthest enemy in a cross for 140% ATK (25% Stun). +15% Crit chance."}},
-	"spimei": {"rarity": "UR", "role": "RANGER", "hp": 1650, "atk": 240, "def": 60,
-		"skill": {"name": "Scarlet Drone Swarm", "aim": "back", "shape": "all", "mult": 0.55, "burn": 0.15,
-		"desc": "Her spider-drones strafe EVERY enemy for 55% ATK and leave them burning (15% ATK)."}},
+	"angela": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2220, "atk": 332, "def": 82,
+		"skill": {"name": "Seraph's Verdict", "aim": "back", "shape": "column", "mult": 1.3, "team_atk": 0.15, "crit_bonus": 0.2,
+		"desc": "Dives from heaven to smite an enemy column for 130% ATK (+20% Crit) and raises all allies' ATK by 15%."}},
+	"kara": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1850, "atk": 318, "def": 66,
+		"skill": {"name": "Phoenix Harvest", "aim": "back", "shape": "single", "mult": 2.2, "burn": 0.35, "crit_bonus": 0.25,
+		"desc": "Twin scythes reap the furthest enemy for 220% ATK and set her ablaze (35% ATK burn). +25% Crit chance."}},
+	"mei": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1950, "atk": 310, "def": 72,
+		"skill": {"name": "Crimson Moon Slash", "aim": "front", "shape": "square", "mult": 1.35, "def_down": 0.25, "crit_bonus": 0.2,
+		"desc": "A blood-red katana flash hits a 2x2 area for 135% ATK (+20% Crit) and lowers DEF by 25% for 2 rounds."}},
+	"ninger": {"rarity": "UR", "role": "BUFFER", "range": "ranged", "hp": 2150, "atk": 215, "def": 92,
+		"skill": {"name": "Rain of Golden Fortune", "aim": "ally_all", "shape": "all", "heal": 0.45, "team_atk": 0.25, "shield_team": 0.15, "cleanse": true,
+		"desc": "Showers every ally in lucky coins: +25% ATK for 2 rounds, 15% Max HP shield, 45% ATK heal and Cleanse."}},
+	"luby": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2120, "atk": 330, "def": 78,
+		"skill": {"name": "Mecha-Cat Pounce", "aim": "back", "shape": "cross", "mult": 1.4, "stun": 0.25, "crit_bonus": 0.2,
+		"desc": "Her mecha cat pounces on the furthest enemy in a cross for 140% ATK (25% Stun). +20% Crit chance."}},
+	"spimei": {"rarity": "UR", "role": "WARRIOR", "range": "ranged", "hp": 2250, "atk": 265, "def": 88,
+		"skill": {"name": "Scarlet Drone Swarm", "aim": "back", "shape": "all", "mult": 0.72, "burn": 0.2,
+		"desc": "Her spider-drones strafe EVERY enemy from afar for 72% ATK and leave them burning (20% ATK)."}},
 	# ---- 8 November 2026 heroes
-	"gala": {"rarity": "UR", "role": "MAGE", "hp": 1700, "atk": 235, "def": 60,
-		"skill": {"name": "Nebula Parasol", "aim": "front", "shape": "all", "mult": 0.6, "burn": 0.2,
-		"desc": "Her lava-octopus parasol erupts over EVERY enemy for 60% ATK and sets them burning (20% ATK)."}},
-	"morana": {"rarity": "LR", "role": "HEALER", "hp": 2200, "atk": 190, "def": 85,
-		"skill": {"name": "Black Mass Benediction", "aim": "ally_all", "shape": "all", "heal": 0.85, "cleanse": true,
-		"desc": "A forbidden hymn heals every ally for 85% ATK and cleanses their debuffs."}},
-	"seraph": {"rarity": "LR", "role": "MAGE", "hp": 1800, "atk": 305, "def": 65,
-		"skill": {"name": "Thousand-Eye Judgement", "aim": "back", "shape": "cross", "mult": 1.3, "stun": 0.2,
-		"desc": "The eyes on her wings open and smite the furthest enemy in a cross for 130% ATK (20% Stun)."}},
-	"tamo": {"rarity": "UR", "role": "WARRIOR", "hp": 2700, "atk": 270, "def": 105,
-		"skill": {"name": "Nine-Tail Greatsword", "aim": "front", "shape": "line", "mult": 1.25, "burn": 0.15, "def_down": 0.2,
-		"desc": "A foxfire greatsword sweep hits the front line for 125% ATK, burns (15% ATK) and lowers DEF by 20%."}},
+	"gala": {"rarity": "UR", "role": "MAGE", "range": "ranged", "hp": 1900, "atk": 292, "def": 70,
+		"skill": {"name": "Nebula Parasol", "aim": "front", "shape": "all", "mult": 0.82, "burn": 0.25,
+		"desc": "Her lava-octopus parasol erupts over EVERY enemy for 82% ATK and sets them burning (25% ATK)."}},
+	"morana": {"rarity": "LR", "role": "HEALER", "range": "ranged", "hp": 2450, "atk": 225, "def": 98,
+		"skill": {"name": "Black Mass Benediction", "aim": "ally_all", "shape": "all", "heal": 1.05, "shield_team": 0.12, "cleanse": true,
+		"desc": "A forbidden hymn heals every ally for 105% ATK, grants a 12% Max HP shield and cleanses debuffs."}},
+	"seraph": {"rarity": "LR", "role": "BUFFER", "range": "melee", "hp": 2480, "atk": 265, "def": 102,
+		"skill": {"name": "Thousand-Eye Judgement", "aim": "front", "shape": "cross", "mult": 1.15, "team_atk": 0.25, "def_down": 0.25, "stun": 0.2,
+		"desc": "Descends in melee to smite a cross for 115% ATK (20% Stun, -25% DEF) while blessing all allies with +25% ATK."}},
+	"tamo": {"rarity": "LR", "role": "WARRIOR", "range": "melee", "hp": 2880, "atk": 302, "def": 115,
+		"skill": {"name": "Nine-Tail Greatsword", "aim": "front", "shape": "line", "mult": 1.35, "burn": 0.2, "def_down": 0.2,
+		"desc": "A foxfire greatsword sweep hits the enemy row for 135% ATK, Burns (20% ATK) and lowers DEF by 20%."}},
 	# ---- 19 November 2026 heroes
-	"aura": {"rarity": "UR", "role": "RANGER", "hp": 1700, "atk": 275, "def": 60,
-		"skill": {"name": "Starbow Ring Volley", "aim": "back", "shape": "column", "mult": 1.05, "crit_bonus": 0.2, "stun": 0.15,
-		"desc": "Arcane rings guide her arrows down the furthest column for 105% ATK (15% Freeze). +20% Crit chance."}},
-	"fuji": {"rarity": "SSR", "role": "HEALER", "hp": 1850, "atk": 165, "def": 80,
-		"skill": {"name": "Scarlet Injection", "aim": "ally_all", "shape": "all", "heal": 0.8, "cleanse": true,
-		"desc": "A giant syringe of medicine heals every ally for 80% ATK and cleanses their debuffs."}},
-	"kyra": {"rarity": "LR", "role": "WARLOCK", "hp": 2000, "atk": 290, "def": 75,
-		"skill": {"name": "Jadeflame Gravity", "aim": "front", "shape": "all", "mult": 0.7, "def_down": 0.25, "silence": 0.3,
-		"desc": "Oni jadefire crushes ALL enemies for 70% ATK, lowering DEF by 25% for 2 rounds. 30% chance to Silence."}},
-	"sharas": {"rarity": "UR", "role": "WARRIOR", "hp": 2400, "atk": 280, "def": 90,
-		"skill": {"name": "Twin Chainsaw Inferno", "aim": "front", "shape": "line", "mult": 1.2, "burn": 0.2, "heal_block": 1,
-		"desc": "Two blazing chainsaws rip through the front line for 120% ATK, Burn (20% ATK) and block healing for 2 rounds."}},
-	"toka": {"rarity": "SSR", "role": "WARRIOR", "hp": 2100, "atk": 240, "def": 80,
+	"aura": {"rarity": "UR", "role": "ASSASSIN", "range": "ranged", "hp": 1780, "atk": 298, "def": 64,
+		"skill": {"name": "Starbow Ring Volley", "aim": "back", "shape": "column", "mult": 1.15, "crit_bonus": 0.25, "stun": 0.15,
+		"desc": "Arcane rings guide her arrows down the furthest column for 115% ATK (15% Freeze). +25% Crit chance."}},
+	"fuji": {"rarity": "SSR", "role": "HEALER", "range": "melee", "hp": 2050, "atk": 185, "def": 86,
+		"skill": {"name": "Scarlet Injection", "aim": "ally_all", "shape": "all", "heal": 0.9, "cleanse": true,
+		"desc": "Rushes in with her giant syringe of medicine, healing every ally for 90% ATK and cleansing debuffs."}},
+	"kyra": {"rarity": "LR", "role": "MAGE", "range": "ranged", "hp": 2180, "atk": 318, "def": 80,
+		"skill": {"name": "Jadeflame Gravity", "aim": "front", "shape": "all", "mult": 0.88, "def_down": 0.25, "silence": 0.3,
+		"desc": "Oni jadefire crushes ALL enemies from afar for 88% ATK, lowering DEF by 25% for 2 rounds (30% Silence)."}},
+	"sharas": {"rarity": "UR", "role": "WARRIOR", "range": "melee", "hp": 2480, "atk": 282, "def": 96,
+		"skill": {"name": "Twin Chainsaw Inferno", "aim": "front", "shape": "line", "mult": 1.22, "burn": 0.2, "heal_block": 1,
+		"desc": "Two blazing chainsaws rip through the row for 122% ATK, Burn (20% ATK) and block healing for 2 rounds."}},
+	"toka": {"rarity": "SSR", "role": "WARRIOR", "range": "melee", "hp": 2250, "atk": 240, "def": 88,
 		"skill": {"name": "Blazing Uppercut", "aim": "front", "shape": "pierce", "mult": 1.5, "stun": 0.25, "burn": 0.15,
-		"desc": "A flaming one-two through the front enemy and the one behind for 150% ATK. 25% chance to Stun, Burns for 2 rounds."}},
-	"tora": {"rarity": "SSR", "role": "ASSASSIN", "hp": 1950, "atk": 325, "def": 70,
-		"skill": {"name": "Jade Dragon Split", "aim": "back", "shape": "cross", "mult": 1.45, "crit_bonus": 0.25,
-		"desc": "A high-kick sword dance hits the furthest enemy in a cross for 145% ATK. +25% Crit chance."}},
-	"tsundae": {"rarity": "SR", "role": "MAGE", "hp": 1550, "atk": 210, "def": 55,
-		"skill": {"name": "Azure Flame Burst", "aim": "front", "shape": "square", "mult": 1.0, "burn": 0.25,
-		"desc": "Blue-and-gold fire bursts over a 2x2 area for 100% ATK and Burns for 2 rounds. ...Not that she did it for you."}},
-	"vila": {"rarity": "SR", "role": "ASSASSIN", "hp": 1750, "atk": 290, "def": 60,
-		"skill": {"name": "Crimson Wing Encore", "aim": "back", "shape": "single", "mult": 2.0, "drain": 0.3,
-		"desc": "Her blazing wings sweep down on the furthest enemy for 200% ATK and drain 30% of the damage as HP."}},
-	"yumi": {"rarity": "UR", "role": "TANK", "hp": 3000, "atk": 170, "def": 140,
-		"skill": {"name": "Bunny Hammer Quake", "aim": "front", "shape": "column", "mult": 1.0, "stun": 0.3, "shield_self": 0.2, "taunt": 2,
-		"desc": "A giant hammer smash down the front column for 100% ATK (30% Stun), gains a 20% Max HP shield and taunts enemies."}},
+		"desc": "A flaming one-two through the front enemy and behind for 150% ATK (25% Stun, Burns for 2 rounds)."}},
+	"tora": {"rarity": "SSR", "role": "WARRIOR", "range": "melee", "hp": 2280, "atk": 248, "def": 88,
+		"skill": {"name": "Jade Dragon Split", "aim": "front", "shape": "cross", "mult": 1.2, "crit_bonus": 0.2,
+		"desc": "A high-kick sword dance hits a cross of enemies in melee for 120% ATK. +20% Crit chance."}},
+	"tsundae": {"rarity": "SR", "role": "MAGE", "range": "ranged", "hp": 1580, "atk": 212, "def": 56,
+		"skill": {"name": "Azure Flame Burst", "aim": "front", "shape": "square", "mult": 1.05, "burn": 0.25,
+		"desc": "Blue-and-gold fire bursts over a 2x2 area for 105% ATK and Burns for 2 rounds. ...Not that she did it for you."}},
+	"vila": {"rarity": "SR", "role": "MAGE", "range": "melee", "hp": 1720, "atk": 225, "def": 64,
+		"skill": {"name": "Crimson Wing Encore", "aim": "front", "shape": "cross", "mult": 1.15, "drain": 0.3,
+		"desc": "Sweeps in with blazing wings over a cross of enemies for 115% ATK and drains 30% of damage as HP."}},
+	"yumi": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 2050, "atk": 302, "def": 76,
+		"skill": {"name": "Bunny Hammer Ambush", "aim": "back", "shape": "column", "mult": 1.2, "stun": 0.3, "crit_bonus": 0.2,
+		"desc": "Leaps onto the backline column with a giant hammer smash for 120% ATK (+20% Crit, 30% Stun)."}},
+	# ---- 7 December 2026 heroes (21 New Heroes)
+	"zara": {"rarity": "OR", "role": "ASSASSIN", "range": "melee", "hp": 2850, "atk": 430, "def": 110,
+		"skill": {"name": "Void Singularity", "aim": "back", "shape": "all", "mult": 1.25, "def_down": 0.3, "crit_bonus": 0.3, "execute": 0.6,
+		"desc": "Steps through the Void to slash ALL enemies for 125% ATK (+30% Crit, +60% under 35% HP) and shatters DEF by 30%."}},
+	"bellona": {"rarity": "MR", "role": "TANK", "range": "melee", "hp": 3850, "atk": 215, "def": 185,
+		"skill": {"name": "Iron Citadel Bulwark", "aim": "front", "shape": "line", "mult": 1.05, "shield_self": 0.3, "shield_team": 0.15, "taunt": 2,
+		"desc": "Smashes the front row for 105% ATK, shields herself for 30% Max HP and all allies for 15% Max HP, and Taunts for 2 rounds."}},
+	"helia": {"rarity": "MR", "role": "WARRIOR", "range": "melee", "hp": 3150, "atk": 335, "def": 125,
+		"skill": {"name": "Solar Dawn Judgement", "aim": "front", "shape": "cross", "mult": 1.35, "burn": 0.35, "team_atk": 0.15,
+		"desc": "Blazes into a cross of enemies for 135% ATK, Burns for 35% ATK (2 rounds), and grants all allies +15% ATK."}},
+	"sirenna": {"rarity": "MR", "role": "WARRIOR", "range": "ranged", "hp": 2950, "atk": 325, "def": 115,
+		"skill": {"name": "Abyssal Siren Aria", "aim": "front", "shape": "all", "mult": 0.95, "silence": 0.3, "atk_down": 0.2,
+		"desc": "Projects tidal soundwaves across ALL enemies for 95% ATK, lowering their ATK by 20% for 2 rounds (30% Silence)."}},
+	"asmodea": {"rarity": "LR", "role": "WARRIOR", "range": "melee", "hp": 2820, "atk": 302, "def": 112,
+		"skill": {"name": "Crimson Sin Cataclysm", "aim": "front", "shape": "square", "mult": 1.35, "burn": 0.3, "drain": 0.3,
+		"desc": "Cleaves a 2x2 area in crimson sinfire for 135% ATK, Burns for 30% ATK, and drains 30% of damage dealt as HP."}},
+	"azazela": {"rarity": "LR", "role": "WARRIOR", "range": "melee", "hp": 2760, "atk": 306, "def": 108,
+		"skill": {"name": "Fallenstar Reaper", "aim": "front", "shape": "line", "mult": 1.3, "heal_block": 1, "execute": 0.5,
+		"desc": "Reaps across the enemy row for 130% ATK (+50% to foes under 35% HP) and blocks healing for 2 rounds."}},
+	"cassia": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2150, "atk": 335, "def": 80,
+		"skill": {"name": "Phantom Rose Finale", "aim": "back", "shape": "pierce", "mult": 1.95, "crit_bonus": 0.25, "def_down": 0.25,
+		"desc": "Lunges through the backline target and behind for 195% ATK (+25% Crit) and lowers DEF by 25%."}},
+	"lumina": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2240, "atk": 340, "def": 82,
+		"skill": {"name": "Lumina Starlight Cleave", "aim": "front", "shape": "column", "mult": 1.35, "crit_bonus": 0.25, "stun": 0.2,
+		"desc": "Cleaves a starlight arc down an entire column for 135% ATK (+25% Crit, 20% Stun)."}},
+	"mashiro": {"rarity": "LR", "role": "MAGE", "range": "melee", "hp": 2300, "atk": 316, "def": 88,
+		"skill": {"name": "Frostblossom Spellblade", "aim": "front", "shape": "cross", "mult": 1.25, "stun": 0.35, "atk_down": 0.2,
+		"desc": "Dashes in with an icy spellblade cross for 125% ATK (35% Freeze) and chills enemy ATK by 20%."}},
+	"ru": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2060, "atk": 345, "def": 76,
+		"skill": {"name": "Shadowfang Instant Kill", "aim": "lowest", "shape": "single", "mult": 2.3, "crit_bonus": 0.3, "execute": 0.6,
+		"desc": "Strikes the weakest enemy from their shadow for 230% ATK (+30% Crit, +60% under 35% HP)."}},
+	"stella": {"rarity": "LR", "role": "TANK", "range": "melee", "hp": 3520, "atk": 195, "def": 170,
+		"skill": {"name": "Celestial Aegis Formation", "aim": "front", "shape": "column", "mult": 1.0, "shield_self": 0.25, "shield_team": 0.15, "taunt": 2,
+		"desc": "Strikes the front column for 100% ATK, raises a 25% Max HP personal shield and 15% team shield, and Taunts for 2 rounds."}},
+	"yume": {"rarity": "LR", "role": "ASSASSIN", "range": "melee", "hp": 2150, "atk": 332, "def": 78,
+		"skill": {"name": "Dreamweaver Mirage", "aim": "back", "shape": "x", "mult": 1.4, "silence": 0.35, "stun": 0.25,
+		"desc": "Slices an X-shaped dream mirage onto the backline for 140% ATK (35% Silence, 25% Sleep/Stun)."}},
+	"kazumi": {"rarity": "UR", "role": "WARRIOR", "range": "ranged", "hp": 2350, "atk": 272, "def": 92,
+		"skill": {"name": "Stormwind Gunblade Volley", "aim": "front", "shape": "line", "mult": 1.15, "crit_bonus": 0.2, "def_down": 0.2,
+		"desc": "Fires stormwind gunblade shells across the row for 115% ATK (+20% Crit) and shreds 20% DEF."}},
+	"lunar": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1900, "atk": 315, "def": 70,
+		"skill": {"name": "Crescent Eclipse Hunt", "aim": "back", "shape": "pierce", "mult": 1.85, "crit_bonus": 0.25, "silence": 0.3,
+		"desc": "Moonshadow dash through the furthest enemy for 185% ATK (+25% Crit, 30% Silence)."}},
+	"noel": {"rarity": "UR", "role": "MAGE", "range": "melee", "hp": 2050, "atk": 286, "def": 80,
+		"skill": {"name": "Winter Rune Blizzard", "aim": "front", "shape": "square", "mult": 1.2, "stun": 0.3, "def_down": 0.2,
+		"desc": "Skates in to detonate winter runes over a 2x2 area for 120% ATK (30% Freeze, -20% DEF)."}},
+	"osuri": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1880, "atk": 318, "def": 68,
+		"skill": {"name": "Jade Lotus Shadow Slash", "aim": "lowest", "shape": "single", "mult": 2.15, "crit_bonus": 0.25, "heal_block": 1,
+		"desc": "Silently strikes the weakest enemy for 215% ATK (+25% Crit) and blocks healing for 2 rounds."}},
+	"scarlet": {"rarity": "UR", "role": "ASSASSIN", "range": "ranged", "hp": 1780, "atk": 320, "def": 64,
+		"skill": {"name": "Imperial Crimson Shot", "aim": "back", "shape": "pierce", "mult": 1.9, "crit_bonus": 0.35, "execute": 0.5,
+		"desc": "High-calibre crimson round pierces the backline for 190% ATK (+35% Crit, +50% under 35% HP)."}},
+	"sora": {"rarity": "UR", "role": "ASSASSIN", "range": "melee", "hp": 1920, "atk": 312, "def": 70,
+		"skill": {"name": "Duskwing Thunder Dive", "aim": "back", "shape": "cross", "mult": 1.35, "stun": 0.25, "crit_bonus": 0.2,
+		"desc": "Dives in violet lightning onto the backline in a cross for 135% ATK (25% Stun, +20% Crit)."}},
+	"maxima": {"rarity": "SSR", "role": "TANK", "range": "melee", "hp": 3080, "atk": 155, "def": 148,
+		"skill": {"name": "Titanium Fortress Slam", "aim": "front", "shape": "single", "mult": 1.15, "shield_self": 0.28, "taunt": 2, "stun": 0.25,
+		"desc": "Slams the front enemy for 115% ATK (25% Stun), gains a 28% Max HP shield, and Taunts for 2 rounds."}},
+	"miyu": {"rarity": "SSR", "role": "BUFFER", "range": "ranged", "hp": 1920, "atk": 178, "def": 82,
+		"skill": {"name": "Starsong Harmony", "aim": "ally_all", "shape": "all", "heal": 0.4, "team_atk": 0.22, "shield_team": 0.12, "cleanse": true,
+		"desc": "Cheers every ally with starlight harmony: +22% ATK for 2 rounds, 12% Max HP shield, 40% ATK heal, and Cleanse."}},
+	"mona": {"rarity": "SSR", "role": "MAGE", "range": "ranged", "hp": 1760, "atk": 248, "def": 66,
+		"skill": {"name": "Astral Mirror Reflection", "aim": "front", "shape": "x", "mult": 1.05, "def_down": 0.25, "silence": 0.25,
+		"desc": "Cascades astral mirror tides in an X pattern for 105% ATK, lowering DEF by 25% (25% Silence)."}},
 }
 
 const ENEMIES := {
-	"slime": {"hp": 1800, "atk": 90, "def": 90, "role": "TANK",
-		"skill": {"name": "Gel Crush", "aim": "front", "shape": "single", "mult": 1.0}},
-	"ex_nymph": {"hp": 1100, "atk": 120, "def": 40, "role": "RANGER",
-		"skill": {"name": "Thorn Volley", "aim": "front", "shape": "line", "mult": 0.7}},
-	"slarkoi": {"hp": 2200, "atk": 100, "def": 120, "role": "TANK",
-		"skill": {"name": "Mummy Wrap", "aim": "front", "shape": "pierce", "mult": 0.9, "stun": 0.2}},
-	"gumi_wolf": {"hp": 1500, "atk": 150, "def": 70, "role": "WARRIOR",
-		"skill": {"name": "Foxfire Pounce", "aim": "front", "shape": "cross", "mult": 0.8, "burn": 0.2}},
-	"eroghost": {"hp": 1100, "atk": 170, "def": 40, "role": "ASSASSIN",
-		"skill": {"name": "Phantom Rend", "aim": "back", "shape": "single", "mult": 1.5}},
-	"evy_blood_sage": {"hp": 1200, "atk": 160, "def": 45, "role": "MAGE",
-		"skill": {"name": "Blood Rite", "aim": "front", "shape": "column", "mult": 0.8, "drain": 0.3}},
-	"ygg_naar": {"hp": 2500, "atk": 180, "def": 80, "role": "MAGE",
-		"skill": {"name": "Primordial Gaze", "aim": "front", "shape": "all", "mult": 0.6, "stun": 0.15}},
-	# ---- 4 November 2026 enemies
-	"hairly": {"hp": 1500, "atk": 175, "def": 50, "role": "MAGE",
-		"skill": {"name": "Shadow Tress Bind", "aim": "front", "shape": "cross", "mult": 0.9, "silence": 0.3}},
-	"svormentis": {"hp": 2600, "atk": 125, "def": 130, "role": "TANK",
-		"skill": {"name": "Devouring Maw", "aim": "front", "shape": "single", "mult": 1.25, "drain": 0.4}},
-	"scomantis": {"hp": 1400, "atk": 185, "def": 55, "role": "ASSASSIN",
-		"skill": {"name": "Emerald Sting", "aim": "back", "shape": "single", "mult": 1.5, "burn": 0.25}},
-	"skelinch": {"hp": 1900, "atk": 170, "def": 80, "role": "WARRIOR",
-		"skill": {"name": "Hellfire Gauntlets", "aim": "front", "shape": "pierce", "mult": 1.1, "burn": 0.2}},
-	"serpentia": {"hp": 1700, "atk": 175, "def": 70, "role": "MAGE",
-		"skill": {"name": "Flame-Scale Coil", "aim": "front", "shape": "square", "mult": 0.85, "burn": 0.15}},
-	"voodoo": {"hp": 1300, "atk": 190, "def": 45, "role": "ASSASSIN",
-		"skill": {"name": "Stitched Dance", "aim": "back", "shape": "single", "mult": 1.4, "def_down": 0.25}},
-	"lizamorph": {"hp": 2800, "atk": 120, "def": 135, "role": "TANK",
-		"skill": {"name": "Shadow Crawl", "aim": "front", "shape": "cross", "mult": 0.8, "silence": 0.25}},
-	"ymir": {"hp": 2200, "atk": 165, "def": 100, "role": "WARRIOR",
-		"skill": {"name": "Bone Throne Crush", "aim": "front", "shape": "column", "mult": 1.0, "stun": 0.2}},
-	# ---- 8 November 2026 enemy
-	"octra": {"hp": 2400, "atk": 180, "def": 85, "role": "MAGE",
-		"skill": {"name": "Abyss Beast Maw", "aim": "front", "shape": "cross", "mult": 0.95, "silence": 0.25}},
-	# ---- 15 November 2026 enemies (17). Each build follows what the art shows.
-	# Amatera: chained demon whose cursed hands leak purple fire -> a curse that burns and stops healing
-	"amatera": {"hp": 1500, "atk": 185, "def": 50, "role": "MAGE",
-		"skill": {"name": "Shackled Hellgrasp", "aim": "front", "shape": "cross", "mult": 0.85, "burn": 0.2, "heal_block": 1}},
-	# Anthis: frail pale moth -> glass-cannon diver on the back line, loves crits
-	"anthis": {"hp": 1150, "atk": 190, "def": 40, "role": "ASSASSIN",
-		"skill": {"name": "Moonpowder Dive", "aim": "back", "shape": "single", "mult": 1.45, "crit_bonus": 0.25}},
-	# Cleara: pharaoh lounging on a golden sarcophagus -> a whole-column sand curse that weakens armour
-	"cleara": {"hp": 1700, "atk": 170, "def": 70, "role": "MAGE",
-		"skill": {"name": "Curse of the Gilded Tomb", "aim": "front", "shape": "column", "mult": 0.9, "def_down": 0.25}},
-	# Code Zero: armoured pilot riding a colossal skull worm -> heavy wall that pulls hits and shields itself
-	"code_zero": {"hp": 3000, "atk": 120, "def": 140, "role": "TANK",
-		"skill": {"name": "Skull Worm Protocol", "aim": "front", "shape": "pierce", "mult": 0.9, "shield_self": 0.2, "taunt": 1}},
-	# Cow Girl: cheerful bruiser with a spiked log -> big single smash that stuns
-	"cow_girl": {"hp": 2300, "atk": 165, "def": 95, "role": "WARRIOR",
-		"skill": {"name": "Meadow Log Smash", "aim": "front", "shape": "single", "mult": 1.35, "stun": 0.3}},
-	# Graeae: mummy with a fanged maw in her belly -> slow tank that eats HP back
-	"graeae": {"hp": 2700, "atk": 130, "def": 125, "role": "TANK",
-		"skill": {"name": "Hungering Wrappings", "aim": "front", "shape": "single", "mult": 1.2, "drain": 0.45}},
-	# Kurenai: mantis blades -> finisher that hunts wounded back-liners
-	"kurenai": {"hp": 1350, "atk": 195, "def": 55, "role": "ASSASSIN",
-		"skill": {"name": "Mantis Guillotine", "aim": "back", "shape": "single", "mult": 1.4, "execute": 0.6}},
-	# Lamia: violet reaver with a great scythe -> wide sweeping cuts that shred defence
-	"lamia": {"hp": 2000, "atk": 180, "def": 80, "role": "WARRIOR",
-		"skill": {"name": "Violet Reaping Arc", "aim": "front", "shape": "line", "mult": 0.85, "def_down": 0.2}},
-	# Lolth: spider broodmother wreathed in ghosts -> hits everyone lightly and silences (boss material)
-	"lolth": {"hp": 2600, "atk": 175, "def": 90, "role": "MAGE",
-		"skill": {"name": "Web of a Thousand Whispers", "aim": "front", "shape": "all", "mult": 0.55, "silence": 0.2}},
-	# Nagini: serpent-haired gorgon -> petrifying gaze down a column
-	"nagini": {"hp": 1600, "atk": 175, "def": 60, "role": "MAGE",
-		"skill": {"name": "Still-Lake Gaze", "aim": "front", "shape": "column", "mult": 0.8, "stun": 0.3}},
-	# Nox: grinning black gel -> soaks damage and steals life in a splash
-	"nox": {"hp": 2500, "atk": 135, "def": 110, "role": "TANK",
-		"skill": {"name": "Midnight Engulf", "aim": "front", "shape": "cross", "mult": 0.75, "drain": 0.35}},
-	# Octavia-Vex: giant octopus coils -> grabs a 2x2 area and silences casters
-	"octavia": {"hp": 2800, "atk": 125, "def": 130, "role": "TANK",
-		"skill": {"name": "Abyssal Coil", "aim": "front", "shape": "square", "mult": 0.75, "silence": 0.25}},
-	# Rin: azure stinger tail -> venom shot through a row that blocks healing
-	"rin": {"hp": 1300, "atk": 180, "def": 50, "role": "RANGER",
-		"skill": {"name": "Azure Venom Barb", "aim": "front", "shape": "line", "mult": 0.8, "heal_block": 1}},
-	# Roza Sha: two golden rifles on a pile of guns -> piercing shots with a high crit rate
-	"roza": {"hp": 1250, "atk": 190, "def": 45, "role": "RANGER",
-		"skill": {"name": "Gilded Barrage", "aim": "front", "shape": "pierce", "mult": 1.05, "crit_bonus": 0.3}},
-	# Selene: succubus -> kisses the back line and drinks the life she takes
-	"selene": {"hp": 1450, "atk": 180, "def": 50, "role": "MAGE",
-		"skill": {"name": "Nightwing Kiss", "aim": "back", "shape": "single", "mult": 1.3, "drain": 0.5}},
-	# Veyr-Nok: a bouquet of staring eyeball balloons -> the X-shaped stare exposes weak points
-	"veyr_nok": {"hp": 1400, "atk": 175, "def": 50, "role": "MAGE",
-		"skill": {"name": "Thousand-Eye Bouquet", "aim": "front", "shape": "x", "mult": 0.8, "def_down": 0.3}},
-	# Xa'niyus: horned herald on lashing tentacles -> a cross of whips that can stun
-	"xaniyus": {"hp": 2100, "atk": 170, "def": 85, "role": "WARRIOR",
-		"skill": {"name": "Lashing Tide", "aim": "front", "shape": "cross", "mult": 0.85, "stun": 0.2}},
+	# ---- EASY TIER (grey)
+	"slime": {"tier": "EASY", "role": "WARRIOR", "range": "melee", "hp": 1350, "atk": 95, "def": 68,
+		"skill": {"name": "Gel Crush", "aim": "front", "shape": "single", "mult": 1.05}},
+	"nagini": {"tier": "EASY", "role": "BUFFER", "range": "ranged", "hp": 1260, "atk": 105, "def": 56,
+		"skill": {"name": "Still-Lake Gaze", "aim": "front", "shape": "column", "mult": 0.75, "def_down": 0.2, "team_atk": 0.15}},
+	"liewom": {"tier": "EASY", "role": "BUFFER", "range": "melee", "hp": 1280, "atk": 102, "def": 58,
+		"skill": {"name": "Sporebloom Haze", "aim": "front", "shape": "cross", "mult": 0.75, "atk_down": 0.2, "team_atk": 0.15}},
+	"pixie": {"tier": "EASY", "role": "HEALER", "range": "ranged", "hp": 1220, "atk": 108, "def": 55,
+		"skill": {"name": "Dewdrop Fairy Heal", "aim": "ally_all", "shape": "all", "heal": 0.65, "cleanse": true}},
+	"sl_013": {"tier": "EASY", "role": "TANK", "range": "melee", "hp": 1680, "atk": 88, "def": 96,
+		"skill": {"name": "Sentinel Pulse Guard", "aim": "front", "shape": "single", "mult": 1.0, "shield_self": 0.2, "taunt": 1}},
+
+	# ---- NORMAL TIER (blue)
+	"ex_nymph": {"tier": "NORMAL", "role": "ASSASSIN", "range": "melee", "hp": 1320, "atk": 148, "def": 48,
+		"skill": {"name": "Thorn Ambush", "aim": "back", "shape": "line", "mult": 0.85, "crit_bonus": 0.2}},
+	"eroghost": {"tier": "NORMAL", "role": "MAGE", "range": "ranged", "hp": 1360, "atk": 162, "def": 50,
+		"skill": {"name": "Phantom Rend", "aim": "back", "shape": "single", "mult": 1.45}},
+	"gumi_wolf": {"tier": "NORMAL", "role": "WARRIOR", "range": "melee", "hp": 1620, "atk": 152, "def": 72,
+		"skill": {"name": "Foxfire Pounce", "aim": "front", "shape": "cross", "mult": 0.85, "burn": 0.2}},
+	"kurenai": {"tier": "NORMAL", "role": "ASSASSIN", "range": "melee", "hp": 1420, "atk": 168, "def": 55,
+		"skill": {"name": "Mantis Guillotine", "aim": "back", "shape": "single", "mult": 1.45, "execute": 0.6}},
+	"rin": {"tier": "NORMAL", "role": "ASSASSIN", "range": "ranged", "hp": 1380, "atk": 166, "def": 52,
+		"skill": {"name": "Azure Venom Barb", "aim": "back", "shape": "line", "mult": 0.85, "heal_block": 1}},
+	"roza": {"tier": "NORMAL", "role": "ASSASSIN", "range": "ranged", "hp": 1360, "atk": 172, "def": 50,
+		"skill": {"name": "Gilded Barrage", "aim": "back", "shape": "pierce", "mult": 1.1, "crit_bonus": 0.3}},
+	"snuki": {"tier": "NORMAL", "role": "MAGE", "range": "melee", "hp": 1460, "atk": 160, "def": 58,
+		"skill": {"name": "Snowtail Mirage", "aim": "front", "shape": "cross", "mult": 0.9, "stun": 0.2}},
+
+	# ---- MIDDLE TIER (purple)
+	"slarkoi": {"tier": "MIDDLE", "role": "ASSASSIN", "range": "melee", "hp": 1860, "atk": 184, "def": 76,
+		"skill": {"name": "Mummy Wrap", "aim": "back", "shape": "pierce", "mult": 1.15, "stun": 0.2}},
+	"serpentia": {"tier": "MIDDLE", "role": "WARRIOR", "range": "ranged", "hp": 2050, "atk": 180, "def": 86,
+		"skill": {"name": "Flame-Scale Coil", "aim": "front", "shape": "square", "mult": 0.9, "burn": 0.2}},
+	"anthis": {"tier": "MIDDLE", "role": "WARRIOR", "range": "melee", "hp": 1960, "atk": 186, "def": 80,
+		"skill": {"name": "Moonpowder Dive", "aim": "front", "shape": "cross", "mult": 0.95, "crit_bonus": 0.2}},
+	"dra": {"tier": "MIDDLE", "role": "WARRIOR", "range": "melee", "hp": 2120, "atk": 188, "def": 88,
+		"skill": {"name": "Drake Claw Rush", "aim": "front", "shape": "pierce", "mult": 1.2, "burn": 0.15}},
+
+	# ---- HARD TIER (orange)
+	"evy_blood_sage": {"tier": "HARD", "role": "MAGE", "range": "ranged", "hp": 2120, "atk": 208, "def": 78,
+		"skill": {"name": "Blood Rite", "aim": "front", "shape": "column", "mult": 0.95, "drain": 0.35}},
+	"svormentis": {"tier": "HARD", "role": "WARRIOR", "range": "melee", "hp": 2560, "atk": 202, "def": 106,
+		"skill": {"name": "Devouring Maw", "aim": "front", "shape": "single", "mult": 1.35, "drain": 0.4}},
+	"voodoo": {"tier": "HARD", "role": "ASSASSIN", "range": "melee", "hp": 1960, "atk": 218, "def": 72,
+		"skill": {"name": "Stitched Dance", "aim": "back", "shape": "single", "mult": 1.55, "def_down": 0.25}},
+	"cow_girl": {"tier": "HARD", "role": "WARRIOR", "range": "melee", "hp": 2520, "atk": 206, "def": 102,
+		"skill": {"name": "Meadow Log Smash", "aim": "front", "shape": "single", "mult": 1.4, "stun": 0.3}},
+
+	# ---- ULTRA HARD TIER (red)
+	"ygg_naar": {"tier": "ULTRA_HARD", "role": "MAGE", "range": "ranged", "hp": 2860, "atk": 236, "def": 106,
+		"skill": {"name": "Primordial Gaze", "aim": "front", "shape": "all", "mult": 0.72, "stun": 0.2}},
+	"hairly": {"tier": "ULTRA_HARD", "role": "MAGE", "range": "ranged", "hp": 2520, "atk": 240, "def": 94,
+		"skill": {"name": "Shadow Tress Bind", "aim": "front", "shape": "cross", "mult": 0.98, "silence": 0.3}},
+	"ymir": {"tier": "ULTRA_HARD", "role": "MAGE", "range": "melee", "hp": 2760, "atk": 234, "def": 108,
+		"skill": {"name": "Bone Throne Crush", "aim": "front", "shape": "column", "mult": 1.05, "stun": 0.25}},
+	"lizamorph": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 2960, "atk": 228, "def": 118,
+		"skill": {"name": "Shadow Crawl", "aim": "front", "shape": "cross", "mult": 0.95, "silence": 0.25}},
+	"skelinch": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 2860, "atk": 236, "def": 112,
+		"skill": {"name": "Hellfire Gauntlets", "aim": "front", "shape": "pierce", "mult": 1.25, "burn": 0.25}},
+	"cleara": {"tier": "ULTRA_HARD", "role": "BUFFER", "range": "melee", "hp": 2650, "atk": 216, "def": 105,
+		"skill": {"name": "Curse of the Gilded Tomb", "aim": "front", "shape": "column", "mult": 0.9, "def_down": 0.25, "team_atk": 0.2}},
+	"graeae": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 3020, "atk": 226, "def": 120,
+		"skill": {"name": "Hungering Wrappings", "aim": "front", "shape": "single", "mult": 1.35, "drain": 0.45}},
+	"lolth": {"tier": "ULTRA_HARD", "role": "TANK", "range": "melee", "hp": 3520, "atk": 196, "def": 150,
+		"skill": {"name": "Web of a Thousand Whispers", "aim": "front", "shape": "all", "mult": 0.65, "silence": 0.2, "shield_self": 0.22, "taunt": 2}},
+	"nox": {"tier": "ULTRA_HARD", "role": "ASSASSIN", "range": "melee", "hp": 2550, "atk": 248, "def": 95,
+		"skill": {"name": "Midnight Engulf", "aim": "back", "shape": "cross", "mult": 1.05, "drain": 0.35}},
+	"octavia": {"tier": "ULTRA_HARD", "role": "TANK", "range": "ranged", "hp": 3560, "atk": 194, "def": 152,
+		"skill": {"name": "Abyssal Coil", "aim": "front", "shape": "square", "mult": 0.85, "silence": 0.25, "shield_self": 0.22, "taunt": 2}},
+	"xaniyus": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 2900, "atk": 234, "def": 115,
+		"skill": {"name": "Lashing Tide", "aim": "front", "shape": "cross", "mult": 0.98, "stun": 0.22}},
+	"bona": {"tier": "ULTRA_HARD", "role": "BUFFER", "range": "melee", "hp": 2620, "atk": 218, "def": 102,
+		"skill": {"name": "Marionette Curse Encore", "aim": "front", "shape": "x", "mult": 0.9, "atk_down": 0.2, "team_atk": 0.2, "silence": 0.25}},
+	"gilda": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 2950, "atk": 238, "def": 115,
+		"skill": {"name": "Gilded Heresy Lance", "aim": "front", "shape": "pierce", "mult": 1.32, "def_down": 0.2}},
+	"sol": {"tier": "ULTRA_HARD", "role": "TANK", "range": "melee", "hp": 3650, "atk": 198, "def": 158,
+		"skill": {"name": "Sunforged Aegis Burst", "aim": "front", "shape": "line", "mult": 0.9, "shield_self": 0.25, "shield_team": 0.12, "taunt": 2}},
+	"vaelith_nova": {"tier": "ULTRA_HARD", "role": "WARRIOR", "range": "melee", "hp": 3000, "atk": 242, "def": 114,
+		"skill": {"name": "Supernova Breaker", "aim": "front", "shape": "square", "mult": 1.15, "burn": 0.25}},
+	"wyrm": {"tier": "ULTRA_HARD", "role": "BUFFER", "range": "ranged", "hp": 2750, "atk": 220, "def": 108,
+		"skill": {"name": "Abyssal Rune Breath", "aim": "front", "shape": "line", "mult": 0.92, "def_down": 0.25, "team_atk": 0.22, "stun": 0.2}},
+	"yvar": {"tier": "ULTRA_HARD", "role": "MAGE", "range": "melee", "hp": 2660, "atk": 242, "def": 98,
+		"skill": {"name": "Frostpyre Runestorm", "aim": "front", "shape": "cross", "mult": 1.08, "burn": 0.2, "stun": 0.2}},
+
+	# ---- DEVIL TIER (burgundy)
+	"scomantis": {"tier": "DEVIL", "role": "WARRIOR", "range": "melee", "hp": 3350, "atk": 268, "def": 128,
+		"skill": {"name": "Emerald Sting", "aim": "front", "shape": "pierce", "mult": 1.38, "burn": 0.3}},
+	"octra": {"tier": "DEVIL", "role": "ASSASSIN", "range": "ranged", "hp": 3050, "atk": 286, "def": 108,
+		"skill": {"name": "Abyss Beast Maw", "aim": "back", "shape": "cross", "mult": 1.15, "silence": 0.3, "crit_bonus": 0.2}},
+	"amatera": {"tier": "DEVIL", "role": "MAGE", "range": "melee", "hp": 3120, "atk": 278, "def": 112,
+		"skill": {"name": "Shackled Hellgrasp", "aim": "front", "shape": "cross", "mult": 1.1, "burn": 0.25, "heal_block": 1}},
+	"code_zero": {"tier": "DEVIL", "role": "MAGE", "range": "melee", "hp": 3320, "atk": 274, "def": 125,
+		"skill": {"name": "Skull Worm Protocol", "aim": "front", "shape": "pierce", "mult": 1.25, "shield_self": 0.2, "def_down": 0.25}},
+	"selene": {"tier": "DEVIL", "role": "MAGE", "range": "ranged", "hp": 3060, "atk": 282, "def": 108,
+		"skill": {"name": "Nightwing Kiss", "aim": "back", "shape": "single", "mult": 1.6, "drain": 0.5}},
+	"veyr_nok": {"tier": "DEVIL", "role": "MAGE", "range": "ranged", "hp": 3020, "atk": 278, "def": 106,
+		"skill": {"name": "Thousand-Eye Bouquet", "aim": "front", "shape": "x", "mult": 1.05, "def_down": 0.3}},
+	"aeko": {"tier": "DEVIL", "role": "WARRIOR", "range": "melee", "hp": 3450, "atk": 276, "def": 132,
+		"skill": {"name": "Crimson Horn Crash", "aim": "front", "shape": "line", "mult": 1.2, "burn": 0.25, "stun": 0.2}},
+	"orbis_bunny": {"tier": "DEVIL", "role": "ASSASSIN", "range": "ranged", "hp": 3000, "atk": 292, "def": 105,
+		"skill": {"name": "Orbital Bunny Laser", "aim": "back", "shape": "column", "mult": 1.2, "crit_bonus": 0.25}},
+	"tenchu": {"tier": "DEVIL", "role": "ASSASSIN", "range": "melee", "hp": 3050, "atk": 295, "def": 108,
+		"skill": {"name": "Bloodmoon Gale Slash", "aim": "lowest", "shape": "pierce", "mult": 1.55, "crit_bonus": 0.25, "execute": 0.5}},
+	"undying": {"tier": "DEVIL", "role": "MAGE", "range": "ranged", "hp": 3160, "atk": 285, "def": 112,
+		"skill": {"name": "Ash Necromancy", "aim": "front", "shape": "all", "mult": 0.85, "heal_block": 1, "atk_down": 0.2}},
+	"vespera": {"tier": "DEVIL", "role": "ASSASSIN", "range": "melee", "hp": 3020, "atk": 290, "def": 106,
+		"skill": {"name": "Nightsting Venom", "aim": "back", "shape": "single", "mult": 1.85, "burn": 0.3, "silence": 0.3}},
+
+	# ---- DEMON LORD TIER (magenta red)
+	"gru": {"tier": "DEMON_LORD", "role": "ASSASSIN", "range": "melee", "hp": 4200, "atk": 340, "def": 145,
+		"skill": {"name": "Dreadbone Reap", "aim": "back", "shape": "cross", "mult": 1.35, "crit_bonus": 0.25, "def_down": 0.3, "execute": 0.5}},
+	"lamia": {"tier": "DEMON_LORD", "role": "ASSASSIN", "range": "melee", "hp": 4100, "atk": 335, "def": 142,
+		"skill": {"name": "Violet Reaping Arc", "aim": "front", "shape": "all", "mult": 0.95, "def_down": 0.25, "drain": 0.3}},
 }
 
 const VOICE := {
@@ -555,6 +698,27 @@ const HERO_LINES := {
 	"tsundae": "I-it's not like I came here to see you! I was just passing by!",
 	"vila": "Smile for the camera, Commander~ We're live!",
 	"yumi": "Yumi and the bunnies are on guard duty. Hop hop.",
+	"zara": "I stepped down from the Void Throne, Commander. Shatter my boredom.",
+	"bellona": "Bellona of the Iron Citadel reporting. Your back is guarded with my life.",
+	"helia": "The dawn sun has risen, Commander! Let's shine brightly and win today!",
+	"sirenna": "Ara, Commander~ Did my tidal song lure you in? Fufu, welcome.",
+	"asmodea": "Come to taste forbidden fruit, Commander? No need to hold back.",
+	"azazela": "Need a fallen-star reaper? ...I-it's not like I was free, but I'll tag along.",
+	"cassia": "Cassia, Phantom Rose Duelist, at your side. Mind the thorns, Commander.",
+	"lumina": "My starlight blade is crystal clear! Let's cleave straight ahead today!",
+	"mashiro": "...I like the quiet snow. Standing beside you feels just as peaceful.",
+	"ru": "Shh, Commander~ I've been guarding you from your shadow this whole time!",
+	"stella": "Stella Aegis, Celestial Bastion Knight, before you. No calamity passes my shield.",
+	"yume": "Fwaa~ Morning, Commander. I was just on a date with you inside my dream.",
+	"kazumi": "Yo, Commander! Wind's blowing our way and my gunblade chamber's fully loaded!",
+	"lunar": "The crescent moon is high, Commander. Let tonight's hunt begin in silence.",
+	"noel": "My winter runes are sparkling, Commander! Perfect weather for snow magic!",
+	"osuri": "A jade lotus stays unstained, and my blade knows no hesitation... Your orders, my lord.",
+	"scarlet": "Target locked, Commander. Not a millimetre escapes the Imperial Crimson Sniper.",
+	"sora": "Dusk wind and violet lightning are humming... the night sky is ours!",
+	"maxima": "Titanium Fortress Maxima deployed! Stand behind me and command without worry!",
+	"miyu": "In tune with the twinkling stars~ Wanna hear Miyu's cheer song, Commander?",
+	"mona": "Your reflection appeared in my astral water-mirror, Commander. Right on fate's schedule.",
 }
 
 const CHAPTERS := [
@@ -1152,7 +1316,7 @@ const CHAPTERS := [
 			["valeria", "The vault, Schylua. Is the Crown still inside?"],
 			["schylua", "...No. Someone came before the snow. Small. Purple. Laughing. She carried a box."],
 			["micca", "(far away) Aaachoo! ...Huh. Someone must be talking about me~"]]},
-	{"name": "Aurora Observatory", "bg": "galaxy", "pool": ["svormentis", "slime", "lizamorph", "ymir"], "boss": "micca", "variant": "frost", "mirror": true, "boss_hp": 2.2, "boss_atk": 0.85,
+	{"name": "Aurora Observatory", "bg": "galaxy", "pool": ["svormentis", "slime", "lizamorph", "ymir", "vaelith_nova", "orbis_bunny"], "boss": "micca", "variant": "frost", "mirror": true, "boss_hp": 2.2, "boss_atk": 0.85,
 		"mod": {"elem": "LIGHTNING", "atk": 0.3, "name": "Aurora Storm: LIGHTNING units +30% ATK"},
 		"intro": [["nar", "The trail of tiny footprints ended at an observatory where the northern lights were tied in knots."],
 			["atalanta", "I ran ahead! Footprints, box tracks, candy wrappers. Commander, our thief is NOT a professional."],
@@ -1191,7 +1355,7 @@ const CHAPTERS := [
 			["cthollia", "Welcome back, little cup. ...Now unfreeze my tentacle, please."],
 			["aqua", "Commander, the Crown slipped off my head before the ice broke. It went home. To Frostvale. To the throne."],
 			["valeria", "...Then it's waiting for me. It always was."]]},
-	{"name": "Throne of Frostvale", "bg": "ice", "pool": ["ymir", "scomantis", "skelinch", "serpentia", "cleara"], "boss": "valeria", "variant": "frost", "mirror": true, "boss_hp": 1.2, "boss_atk": 0.8,
+	{"name": "Throne of Frostvale", "bg": "ice", "pool": ["ymir", "scomantis", "skelinch", "serpentia", "cleara", "snuki", "wyrm", "yvar"], "boss": "valeria", "variant": "frost", "mirror": true, "boss_hp": 1.2, "boss_atk": 0.8,
 		"mod": {"elem": "FIRE", "atk": 0.35, "name": "Hearth Oath: FIRE units +35% ATK"},
 		"intro": [["nar", "The palace of Frostvale was carved out of a single glacier. In the throne room, the Winter Crown floated alone, waiting."],
 			["valeria", "Every hundred years it chooses. A hundred years ago, it chose my grandmother. She never smiled again."],
@@ -1213,7 +1377,7 @@ const CHAPTERS := [
 			["valeria", "...One snow day. Every winter. By royal decree. And the Commander builds the first snowman."],
 			["nar", "— END OF ARC 11: THE FROSTBOUND CROWN —   That night, a paper lantern nobody remembered lighting began to glow."]]},
 	# ---- Arc 12: The Dreaming Lantern (Lumeira, Glytta, Kara, Gemora; Rumi, Furu and Mora keep everyone awake)
-	{"name": "The Sleeping Cathedral", "bg": "lobby", "pool": ["slime", "ex_nymph", "eroghost", "hairly", "nox"], "boss": "glytta", "variant": "dream", "mirror": true, "boss_hp": 3.0, "boss_atk": 1.35,
+	{"name": "The Sleeping Cathedral", "bg": "lobby", "pool": ["slime", "ex_nymph", "eroghost", "hairly", "nox", "bona", "pixie"], "boss": "glytta", "variant": "dream", "mirror": true, "boss_hp": 3.0, "boss_atk": 1.35,
 		"mod": {"elem": "LIGHT", "atk": 0.3, "name": "Morning Bell: LIGHT units +30% ATK"},
 		"intro": [["nar", "The morning bell did not ring. In every room of the cathedral, the heroes slept on, smiling, with a butterfly resting on each forehead."],
 			["rumi", "Commander! Finally, someone awake! I've been shaking people for an hour. Nobody pays me for this!"],
@@ -1237,7 +1401,7 @@ const CHAPTERS := [
 			["furu", "Three days, dear. Sit. Let me bandage them."],
 			["glytta", "...It was so nice, though. Everyone clapped. ...You'd clap for me even if I messed up, right?"],
 			["mora", "One awake. The butterflies are flying east, to the old graveyard. ...Kara sleeps there."]]},
-	{"name": "The Field Without Endings", "bg": "forest", "pool": ["gumi_wolf", "scomantis", "voodoo", "evy_blood_sage", "anthis", "cow_girl"], "boss": "kara", "variant": "dream", "mirror": true, "boss_hp": 2.4, "boss_atk": 1.6,
+	{"name": "The Field Without Endings", "bg": "forest", "pool": ["gumi_wolf", "scomantis", "voodoo", "evy_blood_sage", "anthis", "cow_girl", "liewom", "vespera"], "boss": "kara", "variant": "dream", "mirror": true, "boss_hp": 2.4, "boss_atk": 1.6,
 		"mod": {"elem": "WATER", "atk": 0.3, "name": "Morning Dew: WATER units +30% ATK"},
 		"intro": [["nar", "In Kara's dream the graveyard was gone. In its place lay a meadow where every flower was in bloom at once, and nothing had ever wilted."],
 			["glytta", "It's pretty. ...Too pretty. Even the fallen leaves are jumping back onto the trees."],
@@ -1258,7 +1422,7 @@ const CHAPTERS := [
 			["kara", "Commander. Next time I look that tired... don't wait three days. Bring tea. Sit with me."],
 			["rumi", "Two awake! That's two invoices. Where next, clock lady?"],
 			["mora", "Up. The butterflies are climbing past the clouds. Gemora is dreaming of the stars."]]},
-	{"name": "The Star That Stayed", "bg": "space", "pool": ["svormentis", "lizamorph", "ymir", "octra", "code_zero"], "boss": "gemora", "variant": "dream", "mirror": true, "boss_hp": 3.4, "boss_atk": 1.25,
+	{"name": "The Star That Stayed", "bg": "space", "pool": ["svormentis", "lizamorph", "ymir", "octra", "code_zero", "sl_013", "sol"], "boss": "gemora", "variant": "dream", "mirror": true, "boss_hp": 3.4, "boss_atk": 1.25,
 		"mod": {"elem": "EARTH", "atk": 0.3, "name": "Solid Ground: EARTH units +30% ATK"},
 		"intro": [["nar", "Gemora's dream had no ground. Only a small warm star, and around it a ring of houses made of light."],
 			["kara", "I know the look of a place that is already gone. This star died a long time ago."],
@@ -1331,7 +1495,7 @@ const CHAPTERS := [
 			["morana", "Who sold you the mask, child?"],
 			["ninger", "A tall lady in a veil, smelling of salt. She paid in black pearls. She has three more masks. For 'the proud ones', she said."],
 			["nar", "Somewhere above the bazaar, steel rang against steel, again and again, like a clock that could not stop."]]},
-	{"name": "The Endless Duel", "bg": "dragonfire", "pool": ["skelinch", "ymir", "gumi_wolf", "serpentia", "lamia"], "boss": "mei", "variant": "jade", "mirror": true, "boss_hp": 2.2, "boss_atk": 1.65,
+	{"name": "The Endless Duel", "bg": "dragonfire", "pool": ["skelinch", "ymir", "gumi_wolf", "serpentia", "lamia", "dra", "aeko", "tenchu"], "boss": "mei", "variant": "jade", "mirror": true, "boss_hp": 2.2, "boss_atk": 1.65,
 		"mod": {"elem": "WATER", "atk": 0.3, "name": "Cool Heads: WATER units +30% ATK"},
 		"intro": [["nar", "The duelling hall above the bazaar was full of broken swords. In the middle stood one girl in a rabbit mask, still in her stance."],
 			["atalanta", "That's Mei! She's beaten forty challengers since yesterday. I counted the swords. She hasn't sat down once."],
@@ -1351,7 +1515,7 @@ const CHAPTERS := [
 			["ninger", "Carrots. On the house. I am never saying those words again, so enjoy them."],
 			["mei", "The veiled lady watched me fight. She said the next mask was for 'the one who judges everyone but herself'."],
 			["seraph", "...Angela. Sister, no."]]},
-	{"name": "The Hall of Verdicts", "bg": "asgard", "pool": ["lizamorph", "octra", "eroghost", "evy_blood_sage", "amatera"], "boss": "angela", "variant": "jade", "mirror": true, "boss_hp": 3.4, "boss_atk": 1.3,
+	{"name": "The Hall of Verdicts", "bg": "asgard", "pool": ["lizamorph", "octra", "eroghost", "evy_blood_sage", "amatera", "gilda", "undying", "gru"], "boss": "angela", "variant": "jade", "mirror": true, "boss_hp": 3.4, "boss_atk": 1.3,
 		"mod": {"elem": "DARK", "atk": 0.3, "name": "Honest Shadows: DARK units +30% ATK"},
 		"intro": [["nar", "The ballroom's upper gallery had become a courtroom. Masked guests stood in rows, each waiting to be told what they were guilty of."],
 			["seraph", "Angela is the kindest of the Valkyries. But she has always believed kindness must be earned. The mask has only removed the kindness."],
@@ -1734,7 +1898,8 @@ const ACHIEVEMENTS := [
 	{"id": "hard30", "name": "Clear 30 Hard stages", "stat": "hard_cleared", "target": 30, "give": {"gems": 1500, "star_stone": 20}},
 	{"id": "own8", "name": "Recruit 8 heroes", "stat": "heroes_owned", "target": 8, "give": {"gems": 300}},
 	{"id": "own27", "name": "Recruit 27 heroes", "stat": "heroes_owned", "target": 27, "give": {"gems": 3000}},
-	{"id": "own37", "name": "Recruit all 37 heroes", "stat": "heroes_owned", "target": 37, "give": {"gems": 5000, "skin_ticket": 1}},
+	{"id": "own37", "name": "Recruit 37 heroes", "stat": "heroes_owned", "target": 37, "give": {"gems": 5000, "skin_ticket": 1}},
+	{"id": "own67", "name": "Recruit all 67 heroes", "stat": "heroes_owned", "target": 67, "give": {"gems": 10000, "skin_ticket": 2, "oath_ring": 1}},
 	{"id": "pull50", "name": "Summon 50 times", "stat": "total_pulls", "target": 50, "give": {"summon_ticket": 5}},
 	{"id": "tower10", "name": "Reach Tower floor 10", "stat": "tower_floor", "target": 10, "give": {"gems": 400}},
 	{"id": "star6", "name": "Raise a hero to 6★", "stat": "max_star", "target": 6, "give": {"gems": 500, "celestial_gem": 2}},
@@ -1882,7 +2047,7 @@ const TITLES := [
 
 const BANNERS := [
 	{"id": "nov8_morana", "name": "Black Priestess Rate-Up", "featured": "morana", "desc": "Morana rate UP! 50% of Legend (LR) pulls are Morana.", "bg": "necro"},
-	{"id": "nov8_tamo", "name": "Nine-Tail Queen Rate-Up", "featured": "tamo", "desc": "Tamo rate UP! 50% of Ultra Rare (UR) pulls are Tamo.", "bg": "dragonfire"},
+	{"id": "nov8_tamo", "name": "Nine-Tail Queen Rate-Up", "featured": "tamo", "desc": "Tamo rate UP! 50% of Legend (LR) pulls are Tamo.", "bg": "dragonfire"},
 	{"id": "standard", "name": "Standard Summon", "featured": "", "desc": "Every hero, every rarity. Pick up to 3 favourites with the Wishlist.", "bg": "asgard"},
 	# Normal Summon: N to SSR heroes only, paid with Gold (no pity, no spark)
 	{"id": "normal", "name": "Normal Summon", "featured": "", "desc": "N, R, SR and SSR heroes for Gold.", "bg": "forest",
@@ -2292,18 +2457,63 @@ const SPECIAL_PRICE := 1280
 const SPECIAL_SKINS := {
 	"hyeonxa": "Scarlet Mistletoe",
 	"angela": "Flamingo Feather Summer", "mei": "Surf Bunny Splash", "eropatra": "Pumpkin Pharaoh Night", "rubby": "Rubber Duck Holiday",
+	"aqua": "Orange Sunburst", "tamo": "Foxfire Atelier",
+}
+## Second special skins for heroes that already own a first Wardrobe costume (state key "special2").
+const SPECIAL_SKINS_2 := {
+	"angela": "Seraphic Silk Lingerie",
 }
 ## Heroes whose special skin was taken out of the game. Saves that bought one get a Skin Ticket back.
 const WITHDRAWN_SKINS := ["lucidria", "kali", "abadonia"]
 
-## Outfit index of a hero's special skin (-1 if none).
+## Outfit index of a hero's primary special skin (-1 if none).
 static func special_index(id: String) -> int:
-	var states: Dictionary = _entry(base_id(id)).get("char_states", {})
-	if not states.has("special"):
+	return _special_key_index(id, "special")
+
+## Outfit index of a hero's second special skin (-1 if none).
+static func special2_index(id: String) -> int:
+	return _special_key_index(id, "special2")
+
+static func _special_key_index(id: String, skey: String) -> int:
+	var bid := base_id(id)
+	if skey == "special" and not SPECIAL_SKINS.has(bid):
+		return -1
+	if skey == "special2" and not SPECIAL_SKINS_2.has(bid):
+		return -1
+	var states: Dictionary = _entry(bid).get("char_states", {})
+	if not states.has(skey):
 		return -1
 	var keys: Array = states.keys().filter(func(k): return k != "lobby" and has_res(str(states[k].get("base", ""))))
 	keys.sort_custom(func(a, b): return _state_sort_key(a) < _state_sort_key(b))
-	return keys.find("special")
+	return keys.find(skey)
+
+static func is_special_skin(id: String, idx: int) -> bool:
+	if idx < 0:
+		return false
+	return idx == special_index(id) or idx == special2_index(id)
+
+static func special_skin_name(id: String, idx: int = -1) -> String:
+	var bid := base_id(id)
+	if idx >= 0 and idx == special2_index(bid):
+		return str(SPECIAL_SKINS_2.get(bid, "Special Skin"))
+	return str(SPECIAL_SKINS.get(bid, "Special Skin"))
+
+## All special skins available in the Wardrobe: [{key, hero, idx, name, event}].
+static func wardrobe_entries() -> Array:
+	var out: Array = []
+	for h in SPECIAL_SKINS.keys():
+		var si := special_index(str(h))
+		if si >= 0:
+			out.append({"key": str(h), "hero": str(h), "idx": si, "name": str(SPECIAL_SKINS[h]), "event": EVENT_SKINS.has(h)})
+		var si2 := special2_index(str(h))
+		if si2 >= 0 and SPECIAL_SKINS_2.has(h):
+			out.append({"key": "%s:2" % str(h), "hero": str(h), "idx": si2, "name": str(SPECIAL_SKINS_2[h]), "event": false})
+	for h2 in SPECIAL_SKINS_2.keys():
+		if not SPECIAL_SKINS.has(h2):
+			var si2 := special2_index(str(h2))
+			if si2 >= 0:
+				out.append({"key": "%s:2" % str(h2), "hero": str(h2), "idx": si2, "name": str(SPECIAL_SKINS_2[h2]), "event": false})
+	return out
 
 const MINIGAME_REWARD_PLAYS := 3
 const MINIGAME_SECONDS := 30
@@ -2466,12 +2676,28 @@ const LOBBY_SCENES := [
 static func outfit_bonus(skin: int) -> float:
 	return minf(0.10, 0.02 * float(skin))
 static var _mem_json: Dictionary = {}
+static var _tap_json: Dictionary = {}
 
 static func _load_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return parsed if parsed is Dictionary else {}
+
+## Interactive click dialogues for a hero (res://data/hero_tap_dialogs.json): {"head": [...], "body": [...], "legs": [...], "prompt": [line, opts, replies]}.
+static func hero_tap_dialog(id: String) -> Dictionary:
+	if _tap_json.is_empty():
+		_tap_json = _load_json("res://data/hero_tap_dialogs.json")
+	return _tap_json.get(base_id(id), {})
+
+## Zone-aware interactive click line: cycles between her voiced line (`fallback`) and her bespoke zone lines.
+static func hero_tap_line(id: String, zone: String, step: int, fallback: String) -> String:
+	var td := hero_tap_dialog(id)
+	var arr: Array = td.get(zone, [])
+	if arr.is_empty():
+		return fallback
+	var pool: Array = [fallback] + arr if fallback != "" else arr
+	return str(pool[posmod(step, pool.size())])
 
 ## Hero voice line: {"jp": .., "en": .., "path": ..}. Categories: greet, tap, bond, skill, win, summon.
 static func voice(id: String, cat: String) -> Dictionary:
@@ -2690,6 +2916,24 @@ const PET_LINES := {
 	"serpentia": ["Sssso you are the one who calmed the flame-scales. Interesting.", "My coils are warm. Rest on them if you like. I won't squeeze. Much.", "Lamias shed their skin every spring. I shed my pride for you.", "Hsss... your hand is cool on my scales. Perfect.", "A treasure for my hoard. You may coil beside it."],
 	"voodoo": ["Stitched together and stitched to you. Funny, isn't it?", "I dance when the strings pull. Lately, they pull toward you.", "Don't poke the pins. ...Okay, you can poke one.", "Soft hands... my stitches are loosening. That's a good thing.", "A gift! I'll sew it into my heart pocket."],
 	"lizamorph": ["...crawls closer... ...stays.", "The shadows under your bed? Me. I'm guarding you.", "I don't talk much. I listen. You talk. I like your voice.", "...(happy shadow noises)...", "...for me? ...(shadow curls around it protectively)."],
+	# ---- 7 December 2026 enemies (17)
+	"gru": ["Welcome to the Dreadbone Throne... you beat me, so take responsibility.", "Kyaaah! Stop that, my bone armour is ticklish!", "Quiet! Even a Demon Lord gets lonely at night—sit beside me.", "Ahhh... mm, feels so good... stroking a Demon Lord's horns, how fearless.", "What's this offering... not bad, I'll keep it right beside my throne."],
+	"aeko": ["I'm Aeko, the Crimson Horn Fiend! You've got some fiery spirit!", "Kyaaah! Stop, the base of my horns is my weak spot!", "Shut up! What's wrong with a fiend curling up by a human campfire!?", "Ahhh... mm, feels good... my tail's wagging on its own!", "Wait, what is this!? For me? ...Hehe, I'll treasure it forever!"],
+	"orbis_bunny": ["Hop! Orbital Cannon Bunny has switched your tag from target to VIP!", "Kyaaah! Stop~, my bunny-ear sensors are overheating!", "Muting all noisy channels! Receiving only your voice now~", "Ahhh... behind the ears feels amazing~ Power output rising!", "Whoa, what's this?! I'll store it safely inside my orbital pod!"],
+	"tenchu": ["Tenchu of the Bloodmoon... reading my gale strikes shows fine command.", "Kyaaah! Stop, don't ruffle my black feathers backward!", "Too loud... listen to the wind. Tonight is calm enough.", "Ahhh... tch, feeling this good... a tengu's pride is slipping...", "What is this gift... you have my thanks. I shall keep it close."],
+	"undying": ["I am Undying, Lich Queen of Ash... dare you hold my soul-lantern?", "Stop that... ahhh, my skin is cold yet your hand burns so warm...", "What a noisy mortal... yet that liveliness feels nostalgic.", "Ahhh... mm, feels wonderful... my chest feels warm after a millennium.", "Oh, what is this? A present rather than a funeral offering? Lovely."],
+	"vespera": ["Fufu, Vespera, Nightsting Matriarch. One sting and you'll be hooked.", "Please stop... ahn, right near my stinger is sensitive...!", "Noisy darling~ Hold still and I'll only use the sweet venom~", "Ahhh... mm, feels so good... even my venom is melting sweet.", "My, what's this? Lovely nectar—you're officially my favourite."],
+	"bona": ["Cursed Marionette Idol Bona here~ Front-row seat just for you!", "Kyaaah! Stop~, my marionette strings will tangle!", "Noisy hecklers get cursed~ ...You're my number-one fan though!", "Ahhh... head pats feel amazing~ My doll heart is pounding!", "Wait, what's this?! Backstage gift!? Pinning it right on my outfit~"],
+	"gilda": ["Gilda, Gilded Valkyrie Heretic. Forsaken by heaven, my spear remains unbroken!", "Kyaaah! Stop, my gilded wings are ticklish!", "Hush... I abandoned prayer, yet I'll believe in your words.", "Ahhh... mm, feels so warm... even heaven knew no touch this gentle.", "What is this, a gift for me? ...Hmph, I'll guard it well."],
+	"sol": ["Sunforged Colossus Sol rebooted... registering you as my new master.", "Kyaaah! Please stop, touching my solar core plating runs hot!", "Silenced the noisy alarms. Near you, my core output calms down.", "Ahhh... mm, that feels nice... cooling and warming all at once.", "What is this pretty gem... I'll display it beside my solar core."],
+	"vaelith_nova": ["Vaelith Nova, Supernova Starbreaker! Want to be blown past the stars?", "Kyaaah! Stop that, you'll make my star-core detonate!", "Quiet! I don't ONLY blow things up—I like stargazing quietly too!", "Ahhh... mm, feels good... my mind's going white like a supernova...", "Wait, what's this?! So cute... I'll be super careful not to scorch it!"],
+	"wyrm": ["I am Wyrm of the Abyssal Frost... you are the first to thaw my runes.", "Please stop... ahhh, a dragon's horns are her most sensitive spot...!", "The noisy blizzard calmed... beside you is far warmer than I imagined.", "Ahhh... mm, feels lovely... my frost scales feel ready to melt.", "Oh, what is this? My dragon hoard just gained a new favourite treasure."],
+	"yvar": ["Yvar, Frostpyre Runemage. Ice or flame—which trial do you prefer?", "Kyaaah! Stop that, you'll make me drop my grimoire!", "Too loud, I'm chanting... though with you watching, I lose focus.", "Ahhh... mm, feels good... my frost mana is burning hot...", "What's this... a lovely bookmark. Every page will remind me of you."],
+	"dra": ["Rawr! Scaled Drake Brawler Dra here! Nobody beats me in a brawl!", "Kyaaah! Stop, you'll find out the scales on my sides are soft!", "Quit teasing~! My stomach growled from training! Gimme meat!", "Ahhh... chin scratches feel so good~ Making me purr like a hatchling!", "Whoa, what's this?! Snacks!? Love ya, Commander!"],
+	"snuki": ["Kon-kon~ Snowtail Illusionist Snuki here! Did my snow mirage fool ya?", "Kyaaah! Stop~, don't grab my fluffy snow-tail!", "On noisy blizzard nights, you can wrap my fluffy tail round like a scarf~", "Ahhh... ears and tail feel amazing~ My illusions are popping right off!", "Ehehe, what's this? Even better than fried tofu—thank you!"],
+	"liewom": ["Powawa~ Sporebloom Trickster Liewom here, wanna sniff my sweet spores?", "Kyaaah! Stop~, poking me puffs sleepy spores everywhere!", "Noisy bugs get put to sleep, while Commander gets energizing floral scent~", "Ahhh... patting my head-flower feels lovely~ Blooming wide open!", "Waa, what's this~! Refreshing as morning dew—thank you!"],
+	"pixie": ["Kirarin~ Dewdrop Fairy Pixie here! Scrape your knee and I'll mend it quick!", "Kyaaah! Stop~, pinching fairy wings makes me wobble mid-air!", "Don't call me noisy~, your shoulder is my favourite perch in camp!", "Ahhh... fingertip pats feel wonderful~ Sprinkling happy fairy dust!", "Ooh, what's this!? Cute as a sugar cube—thank you so much!"],
+	"sl_013": ["Prototype Sentinel Doll SL-013 online. ...Master authority transferred to you.", "Kyaaah! Please stop, tickling joint servos violates protocol!", "No noisy static detected... your heartbeat has a soothing rhythm.", "Ahhh... head sensor logging 'pleasant'... please continue patting.", "What is this ribbon... does it suit my plating? Happiness module active."],
 }
 
 const PET_STORY_REQ := [3, 6, 10]
@@ -2923,7 +3167,7 @@ static func fav_room(id: String) -> String:
 
 # ------------------------------------------------------------------ Starlight Rift (weekly roguelite climb)
 const RIFT_MAPS := ["space", "alien", "abaddon", "blackhole", "dino", "bigtree", "necro", "galaxy", "dragonfire", "asgard", "outland", "ice", "apocalypse", "hell", "aqua", "forest"]
-const RIFT_POOL := ["slime", "ex_nymph", "gumi_wolf", "slarkoi", "eroghost", "evy_blood_sage", "ygg_naar", "hairly", "svormentis", "ymir", "scomantis", "skelinch", "serpentia", "voodoo", "lizamorph", "octra", "amatera", "anthis", "cleara", "code_zero", "cow_girl", "graeae", "kurenai", "lamia", "lolth", "nagini", "nox", "octavia", "rin", "roza", "selene", "veyr_nok", "xaniyus"]
+const RIFT_POOL := ["slime", "ex_nymph", "gumi_wolf", "slarkoi", "eroghost", "evy_blood_sage", "ygg_naar", "hairly", "svormentis", "ymir", "scomantis", "skelinch", "serpentia", "voodoo", "lizamorph", "octra", "amatera", "anthis", "cleara", "code_zero", "cow_girl", "graeae", "kurenai", "lamia", "lolth", "nagini", "nox", "octavia", "rin", "roza", "selene", "veyr_nok", "xaniyus", "gru", "aeko", "orbis_bunny", "tenchu", "undying", "vespera", "bona", "gilda", "sol", "vaelith_nova", "wyrm", "yvar", "dra", "snuki", "liewom", "pixie", "sl_013"]
 const RIFT_VARIANTS := ["mirror", "hollow", "astral", "echo", "ashen", "frost", "dream", "jade"]
 ## Blessings: picked 1-of-3 after every win; they stack for the rest of the run.
 const BLESSINGS := {
@@ -3036,6 +3280,17 @@ static func hunt_stage(id: String, diff: int) -> Dictionary:
 # ------------------------------------------------------------------ Story Links
 ## Heroes bound by the story fight better together. Active when every member is deployed.
 const LINKS := [
+	# ---- 7 December 2026 heroes
+	{"id": "void_dawn", "name": "Void & Dawn", "heroes": ["zara", "helia"], "bonus": {"atk": 0.10, "hp": 0.06}, "line": "Where cosmic midnight meets the first ray of morning."},
+	{"id": "twin_aegis", "name": "Bastions of Heaven & Iron", "heroes": ["bellona", "stella", "maxima"], "bonus": {"def": 0.12, "hp": 0.08}, "line": "Three greatshields side by side — nothing breaches this wall."},
+	{"id": "abyss_diva", "name": "Tidal Encore", "heroes": ["sirenna", "miyu"], "bonus": {"atk": 0.08, "hp": 0.06}, "line": "An abyssal aria and a starlight idol chorus."},
+	{"id": "fallen_sin", "name": "Crimson & Fallen Wings", "heroes": ["asmodea", "azazela"], "bonus": {"atk": 0.08}, "line": "One tempts, one reaps. Neither obeys heaven."},
+	{"id": "rose_star", "name": "Rose & Starlight", "heroes": ["cassia", "lumina"], "bonus": {"atk": 0.08}, "line": "A rapier's grace and a greatsword's flash."},
+	{"id": "frost_runes", "name": "Snowblossom Sisters", "heroes": ["mashiro", "noel"], "bonus": {"atk": 0.08, "def": 0.06}, "line": "Quiet frost petals and sparkling winter runes."},
+	{"id": "shadow_lotus", "name": "Silent Blades", "heroes": ["ru", "osuri"], "bonus": {"atk": 0.08}, "line": "Two shadows behind the Commander — one giggles, one bows."},
+	{"id": "dream_mirror", "name": "Mirage & Reflection", "heroes": ["yume", "mona"], "bonus": {"atk": 0.08, "hp": 0.06}, "line": "Dreams on the water, stars in the glass."},
+	{"id": "night_hunters", "name": "Eclipse & Duskwing", "heroes": ["lunar", "sora"], "bonus": {"atk": 0.08}, "line": "Crescent steel below, violet lightning above."},
+	{"id": "gun_sniper", "name": "Crosswind Marksmen", "heroes": ["kazumi", "scarlet"], "bonus": {"atk": 0.08}, "line": "One charges on the gale, one covers from a mile away."},
 	# ---- 19 November 2026 heroes
 	{"id": "jade", "name": "Jade Twin Flames", "heroes": ["kyra", "tora"], "bonus": {"atk": 0.08}, "line": "One crouches, one kicks. Both glow green."},
 	{"id": "sparring", "name": "Sparring Partners", "heroes": ["toka", "sharas"], "bonus": {"atk": 0.06, "hp": 0.06}, "line": "Gloves and chainsaws. The gym will never recover."},
@@ -4146,17 +4401,20 @@ const ROOM_ACTION_CAP := 12   # rewarded interactions per day (they still play a
 
 ## Costume (special skin) forms: [{"base", "interactions", "kind": "stage"|"evo", "n"}] (tools/costume_forms.py).
 ## Which one shows is the hero's chosen costume form (Game.costume_form), unlocked by her rank.
-static func special_forms(id: String) -> Array:
-	return _entry(base_id(id)).get("special_forms", [])
+static func special_forms(id: String, index: int = -1) -> Array:
+	var bid := base_id(id)
+	if index >= 0 and index == special2_index(bid):
+		return _entry(bid).get("special2_forms", [])
+	return _entry(bid).get("special_forms", [])
 
-## The costume form to show when outfit `index` is the special skin, else {}.
+## The costume form to show when outfit `index` is a special skin, else {}.
 static func costume_form_def(id: String, index: int) -> Dictionary:
-	if index < 0 or index != special_index(id):
+	if not is_special_skin(id, index):
 		return {}
-	var f := special_forms(id)
+	var f := special_forms(id, index)
 	if f.is_empty():
 		return {}
-	return f[clampi(_costume_form(id), 0, f.size() - 1)]
+	return f[clampi(_costume_form(id, index), 0, f.size() - 1)]
 
 ## Game.private_override(id, index) without naming the autoload: the private outfit path while it is worn.
 static func _private_override(id: String, index: int) -> String:
@@ -4164,11 +4422,11 @@ static func _private_override(id: String, index: int) -> String:
 	var g: Node = ml.root.get_node_or_null("Game") if ml else null
 	return str(g.call("private_override", id, index)) if g and g.has_method("private_override") else ""
 
-## Game.costume_form(id) without naming the autoload (db.gd also compiles where "Game" is not a global).
-static func _costume_form(id: String) -> int:
+## Game.costume_form(id, index) without naming the autoload (db.gd also compiles where "Game" is not a global).
+static func _costume_form(id: String, index: int = -1) -> int:
 	var ml := Engine.get_main_loop() as SceneTree
 	var g: Node = ml.root.get_node_or_null("Game") if ml else null
-	return int(g.call("costume_form", id)) if g and g.has_method("costume_form") else 0
+	return int(g.call("costume_form", id, index)) if g and g.has_method("costume_form") else 0
 
 static func costume_form_label(fm: Dictionary) -> String:
 	return ("Evolution %d" if str(fm["kind"]) == "evo" else "Stage %d") % int(fm["n"])
@@ -4415,17 +4673,19 @@ static func warm_battle_art(id: String, ally: bool, boss: bool, skin: int = 0) -
 
 ## Chibi battle sprite. Evolved sprite unlocks at 5★.
 static func sprite(id: String, star: int = 1, skin: int = -1) -> Texture2D:
-	if skin >= 0 and skin == special_index(id):
-		var sp := str(_entry(id).get("special_sprite", ""))
-		var spe := str(_entry(id).get("special_sprite_evo", ""))
-		var cfs := special_forms(id)
+	if is_special_skin(id, skin):
+		var s2 := skin == special2_index(id)
+		var sp := str(_entry(id).get("special2_sprite" if s2 else "special_sprite", ""))
+		var spe := str(_entry(id).get("special2_sprite_evo" if s2 else "special_sprite_evo", ""))
+		var cfs := special_forms(id, skin)
 		if not cfs.is_empty():
 			# costume with forms: evolution forms use the evolved sprite, stage n the n-th sprite when there is one
-			var cf: Dictionary = cfs[clampi(_costume_form(id), 0, cfs.size() - 1)]
+			var cf: Dictionary = cfs[clampi(_costume_form(id, skin), 0, cfs.size() - 1)]
 			if str(cf["kind"]) == "evo" and spe != "" and has_res(spe):
 				sp = spe
 			elif int(cf["n"]) >= 2:
-				var spn := sp.replace("_special.png", "_special_%d.png" % int(cf["n"]))
+				var tag := "_special2" if s2 else "_special"
+				var spn := sp.replace(tag + ".png", "%s_%d.png" % [tag, int(cf["n"])])
 				if has_res(spn) and spn != spe:
 					sp = spn
 		elif star >= 5 and spe != "" and has_res(spe):
@@ -4578,10 +4838,25 @@ static func chapters_with(id: String) -> Array:
 	return out
 
 static func skill_desc(sk: Dictionary) -> String:
+	var txt := ""
+	if str(sk.get("aim", "front")) == "ally_all":
+		var parts: Array = []
+		if sk.has("heal"):
+			parts.append("Heals every ally for %d%% ATK" % int(round(float(sk["heal"]) * 100.0)))
+		if sk.has("team_atk"):
+			parts.append("raises allies' ATK by %d%%" % int(round(float(sk["team_atk"]) * 100.0)))
+		if sk.has("shield_team"):
+			parts.append("shields allies for %d%% Max HP" % int(round(float(sk["shield_team"]) * 100.0)))
+		if sk.has("cleanse"):
+			parts.append("cleanses debuffs")
+		if parts.is_empty():
+			return "Supports all allies."
+		return ", ".join(parts).left(1).to_upper() + ", ".join(parts).substr(1) + "."
 	var area: String = {"single": "one enemy", "line": "a whole row", "column": "a whole column", "pierce": "the target and the one behind it",
 		"cross": "the target and its four neighbours", "square": "a 2x2 area", "x": "the target and its four corners", "all": "every enemy"}.get(str(sk.get("shape", "single")), "one enemy")
-	var who: String = "the back line" if str(sk.get("aim", "front")) == "back" else "the front"
-	var txt := "Hits %s (aimed at %s) for %d%% ATK." % [area, who, int(round(float(sk.get("mult", 1.0)) * 100.0))]
+	var aim_s := str(sk.get("aim", "front"))
+	var who: String = "the weakest foe" if aim_s == "lowest" else ("the back line" if aim_s == "back" else "the front")
+	txt = "Hits %s (aimed at %s) for %d%% ATK." % [area, who, int(round(float(sk.get("mult", 1.0)) * 100.0))]
 	var fx: Array = []
 	if sk.has("burn"):
 		fx.append("Burns for %d%% ATK each round" % int(float(sk["burn"]) * 100.0))
@@ -4591,6 +4866,8 @@ static func skill_desc(sk: Dictionary) -> String:
 		fx.append("%d%% chance to Silence" % int(float(sk["silence"]) * 100.0))
 	if sk.has("def_down"):
 		fx.append("lowers DEF by %d%%" % int(float(sk["def_down"]) * 100.0))
+	if sk.has("atk_down"):
+		fx.append("lowers ATK by %d%%" % int(float(sk["atk_down"]) * 100.0))
 	if sk.has("heal_block"):
 		fx.append("blocks healing")
 	if sk.has("drain"):
@@ -4601,6 +4878,10 @@ static func skill_desc(sk: Dictionary) -> String:
 		fx.append("+%d%% crit chance" % int(float(sk["crit_bonus"]) * 100.0))
 	if sk.has("shield_self"):
 		fx.append("shields herself for %d%% Max HP" % int(float(sk["shield_self"]) * 100.0))
+	if sk.has("shield_team"):
+		fx.append("shields allies for %d%% Max HP" % int(float(sk["shield_team"]) * 100.0))
+	if sk.has("team_atk"):
+		fx.append("raises allies' ATK by %d%%" % int(float(sk["team_atk"]) * 100.0))
 	if sk.has("taunt"):
 		fx.append("Taunts for %d round%s" % [int(sk["taunt"]), "" if int(sk["taunt"]) == 1 else "s"])
 	if not fx.is_empty():
@@ -4814,11 +5095,14 @@ const TOWER_MILESTONES := [
 static func tower_floor(floor_no: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 104729 * floor_no
-	var ids: Array = ENEMIES.keys()
+	var max_tier_rank := mini(ENEMY_TIER_ORDER.size() - 1, 2 + floor_no / 4)
+	var ids: Array = ENEMIES.keys().filter(func(e): return enemy_tier_rank(enemy_tier(str(e))) <= max_tier_rank)
+	if ids.is_empty():
+		ids = ENEMIES.keys()
 	if floor_no >= 6:
 		ids += ["fidelia", "rumi", "glytta", "scylla", "hyeonxa"]
 	if floor_no >= 15:
-		ids += ["shina", "xylia", "valeria"]
+		ids += ["shina", "xylia", "valeria", "bellona", "helia"]
 	var level := 4 + floor_no * 3
 	var units: Array = []
 	var used: Array = []
@@ -4888,6 +5172,27 @@ const MSG_PERSONAL := {
 	"vila": [["My stream hit a million views!", "Everyone in chat asked who the handsome Commander in the background was."], ["What did you tell them?", "Delete that clip!"], ["'Mine.' ...Chat went wild~", "Too late, it's already trending~"], 0],
 	"yumi": [["The bunnies made you a flower crown.", "...I helped. A little. Mostly I held the hammer so nobody stole it."], ["I'll wear it proudly.", "Thank the bunnies for me."], ["Hop! The bunnies are happy. Yumi is... also happy.", "They say you're welcome. Yumi says it too."], 0],
 	"luby": [["Nya~ My mecha cat got an upgrade!", "It can give head pats now. ...Please test it. On me. For science."], ["For science, then.", "Why not ask the cat?"], ["Nyaa~ ...The experiment is a success. Repeat daily.", "It's not the same! Only your hands are calibrated right!"], 0],
+	"zara": [["I compressed a dying star into a paperweight for your desk.", "Don't drop it. It weighs slightly less than a moon."], ["That's the coolest gift ever.", "Is my desk safe?!"], ["Fufu. Anything I place in your hands obeys you.", "Reinforced with Void gravity. Perfectly safe, my Commander."], 0],
+	"bellona": [["Gate inspection complete, Commander!", "Also... I saved you a bowl of hot stew from the watch-house."], ["Let's eat it together.", "You always look out for everyone."], ["Yes, sir! Food tastes twice as good off duty with you.", "...Especially you. Though that's off the official report."], 0],
+	"helia": [["Wake up, sleepy Commander! The sunrise today is golden-pink!", "I'm hovering right outside your balcony window!"], ["Opening the window now!", "Five more minutes..."], ["Woohoo! Morning breeze incoming—catch!", "Nope! Personal sun says morning starts right now!"], 0],
+	"sirenna": [["I hummed a new melody by the fountain.", "All the koi fish gathered in a heart shape. Want to see?"], ["On my way.", "Did you charm the fish?"], ["Fufu, walk slowly—I'll keep singing till you arrive♪", "Only a tiny bit~ Saving the real charm for you♪"], 0],
+	"asmodea": [["I blended a new night-blooming perfume.", "Come tell me if it's too dangerously sweet, darling♡"], ["I'll be the judge.", "Sounds like a trap~"], ["Good boy♡ Sit close so you don't miss the top note.", "A trap you're already walking toward with a smile~"], 0],
+	"azazela": [["Hey! You left your coat on the training bench!", "I brought it back. N-not because I wanted an excuse to visit!"], ["Thanks, Azazela.", "Did you wear it on the way?"], ["H-hmph! Just don't catch a cold, dummy!", "W-what?! No! ...Okay maybe my wings got chilly for two seconds!"], 0],
+	"cassia": [["A crimson rose bloomed beside the fencing court.", "Naturally, I claimed it for my favourite partner."], ["I'll wear it with pride.", "Duel you for it?"], ["Splendid. It matches your courage wonderfully.", "En garde, Commander! Winner pins it on the loser~"], 0],
+	"lumina": [["Meteor shower tonight at 23:00!", "I already staked out two spots on the observatory roof!"], ["Bringing snacks and blankets!", "Count me in!"], ["Best Commander EVER! Starlight picnic!", "Yay! Let's count a hundred shooting stars together!"], 0],
+	"mashiro": [["...It started snowing.", "My hands aren't cold, yet... I still want to hold yours."], ["Come to my office, tea's hot.", "My hands are free right now."], ["...On my way. Save the seat beside you.", "...Mm. Coming right over."], 1],
+	"ru": [["Guess where I'm texting you from~", "Hint: look up at the rafters! Just kidding—behind your curtain!"], ["Come out and have dango!", "Sneakiest bodyguard alive."], ["DANGO?! Materializing in three, two, one—!", "Hehe, nobody sneaks within a mile of my Commander!"], 0],
+	"stella": [["Evening patrol concluded without incident.", "The stars align favorably over your banner tonight, Commander."], ["Rest well, Stella.", "Watch the stars with me a bit?"], ["Thank you. Knowing you rest peacefully is my reward.", "...Gladly. Setting my shield aside for the hour."], 1],
+	"yume": [["Fwaa~ I fell asleep on the library sofa...", "And dreamed you brought me warm lavender milk♪"], ["Bringing a mug right now.", "Prophetic dreamer, huh?"], ["Mmm~ Best dream coming true in real life♪", "Fufu, when it's about you, my dreams never miss~"], 0],
+	"kazumi": [["Tuned up my gunblade barrel!", "Zero recoil drift! Wanna come watch me blast ten targets in two seconds?"], ["Lead the way, partner!", "Don't blow up the range!"], ["Haha, front-row goggles for my #1 partner!", "Hey, I'm surgical! Mostly! Come watch anyway!"], 0],
+	"lunar": [["The camp grows quiet after midnight.", "I left a silver crescent charm by your lantern for safe dreams."], ["I'll keep it close.", "Still out on night watch?"], ["May the moonlight guard you until dawn.", "Always. Though knowing you're awake makes the watch warmer."], 0],
+	"noel": [["Look at this photo! My mini-snowman learned to wave both arms!", "I named him Little Commander!"], ["Does he look like me?", "Show me in person!"], ["Super handsome twig eyebrows—spot on!", "Yay! Running over right now before he gets shy!"], 1],
+	"osuri": [["My lord, a stray breeze blew cherry petals across the courtyard.", "I gathered the unblemished ones in tea for you."], ["You're too kind, Osuri.", "Sit and drink a cup with me."], ["Serving you brings quiet joy to this blade.", "...By your leave, my lord. I would treasure that."], 1],
+	"scarlet": [["Spotted you rubbing your shoulders through my scope from Tower B.", "Posture check, Commander. Also, coffee's downstairs."], ["Caught red-handed.", "Join me for that coffee?"], ["Nothing escapes my crosshairs. Go stretch.", "...Target accepted. Leaving the rifle upstairs."], 1],
+	"sora": [["Raced a thunderbolt across the valley!", "Pretty sure it was a tie! Next time I win for sure!"], ["You're already lightning fast.", "Careful up there!"], ["Hehe, wait till you see my supersonic dive!", "Aw, worried about me? Don't sweat it, I always fly back to you!"], 0],
+	"maxima": [["Hey, quit overworking!", "Even heavy titanium frames need maintenance downtime, got it?!"], ["Yes ma'am, taking a break.", "Maintain break-time with me?"], ["Good! Drink water too!", "W-with you?! ...Fine, I've got ten minutes between wrench checks!"], 1],
+	"miyu": [["Hummed a new cheer riff and everyone in the hallway started clapping♪", "Want the VIP first listen?"], ["Always your #1 fan!", "Sing it live for me!"], ["Ehehe♡ VIP pass granted for life!", "Clearing my throat—one, two, starlight go~♪"], 0],
+	"mona": [["The astral basin rippled three times at dusk.", "That means someone dear is about to knock on my door. Was I right?"], ["Putting my coat on now!", "Uncanny as always, Mona."], ["Fufu, the kettle will whistle the second you arrive.", "Not fate—I simply know your footsteps by heart."], 0],
 }
 const MSG_BOND2 := 6           # second personal chat unlocks at this Bond level
 const MSG_PERSONAL2 := {
@@ -4937,6 +5242,27 @@ const MSG_PERSONAL2 := {
 	"vila": [["I turned the camera off tonight.", "Some moments aren't for the stream. Just for us."], ["I like this version of you.", "What happened to 'we're live'?"], ["...The real me? Then you're the only one who gets to see her.", "You happened, Commander. You're better than any audience."], 0],
 	"yumi": [["Yumi guards everyone. That's her job.", "But who guards Yumi? ...The bunnies said you would."], ["I will. Always.", "The bunnies are right."], ["Then Yumi can put the hammer down. Just for a little.", "Bunnies are always right. Yumi trusts them. And you."], 0],
 	"luby": [["Nya... my mecha cat has a new feature.", "It plays a song when you're nearby. I didn't program that. It just... started."], ["Maybe it knows something.", "That's a bug."], ["It knows I'm happy around you. Nya~ Machines don't lie.", "It's NOT a bug! It's a feature! ...A very embarrassing feature."], 0],
+	"zara": [["Eternity on the Void Throne taught me that every star eventually dims.", "Yet watching you struggle, laugh, and triumph... makes me want to guard this fleeting era forever."], ["Stay with me beyond this era too.", "Even an Empress gets attached?"], ["...Bold mortal. Very well — my cosmos is bound to yours now.", "Only to one soul in all creation. Wear that honour proudly."], 0],
+	"bellona": [["I took off my gauntlets tonight and noticed my hands weren't trembling after battle.", "Usually the weight of everyone's lives haunts me... until you stood beside my shield."], ["We share that weight together.", "You never have to carry it alone."], ["...Thank you, Commander. My shield—and my heart—are yours.", "Hearing you say that makes me feel invincible."], 0],
+	"helia": [["People always call me their sunshine, so I try never to look tired.", "Around you, though... I don't have to pretend. Even sunset feels warm."], ["You can always rest with me.", "I love both your dawn and sunset."], ["...Hehe, careful, Commander, or I'll melt right into your arms.", "W-whoa, direct hit to the solar core! You really are amazing!"], 1],
+	"sirenna": [["Sirens are taught that every song is a lure and every listener is prey.", "Then you listened without fear, and suddenly I was the one caught in the melody."], ["Sing for me anytime, Sirenna.", "Then let's write a duet."], ["Only for you, my dear Commander... every single night♪", "Fufu, a duet where neither of us ever lets go♪"], 0],
+	"asmodea": [["I've whispered temptations to kings and watched them crumble in seconds.", "So why is my own heart racing just because you remembered how I take my tea?"], ["Because it's genuine, not a game.", "Maybe I'm tempting you back~"], ["...Dangerous answer, darling. Keep spoiling me and I'll never leave♡", "Oh, it's working far too well~ Come closer and take responsibility♡"], 0],
+	"azazela": [["When I fell from the silver spire, I swore I'd never trust anyone's orders again.", "...Don't get cocky, okay?! You're the ONE exception in the whole world!"], ["I won't ever betray that trust.", "Glad to be your one exception."], ["...I know you won't. That's why I'm still here, dummy.", "S-stop smiling so warmly! My black feathers are puffing up!"], 0],
+	"cassia": [["In high society, every duel and every compliment hides a blade.", "With you, there is no mask, no feint—just a warmth that disarms me completely."], ["My guard is always down with you too.", "May I have this dance, duelist?"], ["Then let us guard each other's hearts, Commander.", "Gladly. No rapiers tonight—only your hand in mine."], 0],
+	"lumina": [["Sometimes I worry my starlight blade isn't bright enough compared to legends.", "Then you call my name on the field, and I feel like I could cleave the night in two!"], ["You're already my brightest star.", "We'll become legends together."], ["Ehehe... don't blame me if I glow all night after hearing that!", "Deal! Promise on the North Star, Commander!"], 0],
+	"mashiro": [["...Snow melts when spring comes. I used to fear warm things for that reason.", "Now I realize... being warmed by you doesn't make me disappear. It makes me whole."], ["I'll keep you warm every season.", "Stay right beside me, Mashiro."], ["...Mm. Spring, summer, winter... I want them all with you.", "Always. My hand already knows the shape of yours."], 0],
+	"ru": [["Ninjas aren't supposed to exist on paper, let alone in someone's heart.", "If the war ends... can I stop being a shadow and walk right beside you in the sun?"], ["Walk beside me starting today.", "You're never 'just a shadow' to me."], ["...Sniff. Hey, ninjas don't cry! That's just... happy mist!", "Hehe... then remember my real name forever, Commander♡"], 0],
+	"stella": [["Every constellation on my shield records an oath of ancient knights.", "Tonight I etched a tiny new star on the inside rim—a private vow to protect you."], ["May I see it?", "I swear to protect you back."], ["...Here, right over my grip, where it touches my heart.", "A mutual oath under the stars. Nothing could make me happier."], 1],
+	"yume": [["I can weave any paradise inside a dream, Commander...", "Yet lately I rush to wake up every morning, because reality with you is sweeter."], ["Good morning, every morning.", "Let's make waking life even better."], ["Fufu~ Promise you'll greet me like that for years to come♪", "Mmm~ Then hold my hand while we take a real walk today♪"], 0],
+	"kazumi": [["I drift wherever the gale blows—never stayed in one garrison longer than a month.", "Funny thing is, my compass needle keeps pointing straight back to your door."], ["Looks like you found home, partner.", "Good, I'd miss my best gunblade."], ["...Home, huh? Yeah. Sounds pretty great with you in it.", "Heh, try getting rid of me now! I'm parked here for good!"], 0],
+	"lunar": [["Moonlight has no warmth of its own; it only reflects the sun.", "Meeting you made me understand how brightly a quiet heart can shine."], ["Your calm light guides all of us.", "Then I'll always shine toward you."], ["...You honour me deeply, Commander. My crescent blades are yours.", "...My cheeks feel warm even under the night wind."], 1],
+	"noel": [["Grandma told me winter runes only sparkle at full power near true affection!", "Look—my sleeve runes turn bright rose-gold every time you message me!"], ["That's adorable, Noel.", "Let's test them in person!"], ["Ehehe, caught red-handed by my own magic!", "Waaah, if you stand close I'll light up like a festival tree!"], 0],
+	"osuri": [["A retainer's blade must remain calm as still water.", "Yet when your eyes meet mine, ripples cross my heart that no meditation can quiet."], ["You don't need to hide them from me.", "Speak to me as Osuri, not a retainer."], ["...My lord is dangerously gentle. I surrender gladly.", "...Just Osuri. Then... stay with me a while longer tonight."], 1],
+	"scarlet": [["Snipers calculate windage, heartbeat, and distance down to the fraction.", "Zero equations prepared me for how hard my pulse spikes when you stand this close."], ["Maybe put the scope down.", "Your heartbeat sounds fine to me."], ["...Copy that. Switching to zero-range mode with you.", "Smooth talker. Lucky for you, you're my favourite target."], 0],
+	"sora": [["Up above the thunderclouds, it's super quiet and kinda lonely.", "Knowing you're looking up waiting for my landing makes every dive feel like coming home!"], ["My eyes are always on the sky for you.", "Welcome home anytime, Sora."], ["Woohoo! Best landing beacon a sky-striker could ask for!", "Hehe, catching me when I land is part of the deal now!"], 0],
+	"maxima": [["Everyone sees the giant titanium shield and forgets I'm still a girl underneath.", "You noticed the scratch on my finger before the dent on my armor... idiot."], ["Of course I worry about you first.", "Armor can be forged; there's only one you."], ["...Ugh, don't say stuff like that so seriously! Thank you...", "W-well obviously! And there's only one Commander for me too!"], 1],
+	"miyu": [["Idols sing to make thousands of strangers smile at once.", "Secretly, though? My newest chorus was written with an audience of one in mind."], ["I'll treasure every note, Miyu.", "Sing it just for me after hours?"], ["Ehehe♡ Knowing you're listening makes my voice soar!", "Promise! Private encore on the roof tonight♪"], 0],
+	"mona": [["My astral mirror shows possible futures branching like starlight.", "In every single future where I am truly happy... you are standing right beside me."], ["Let's make that future our real one.", "I don't need a mirror to know that."], ["...Fufu. Fate sealed, my dear Commander.", "Oh? Confident! Then take my hand and prove the stars right."], 0],
 }
 ## Chats triggered by what the Commander does. Variant picked by day.
 const MSG_EVENTS := {

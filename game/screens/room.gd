@@ -153,8 +153,9 @@ func build() -> void:
 	for gid in DB.GIFTS + DB.DISH_GIFTS:
 		gf.add_child(_gift_tile(hid, gid))
 	var cb := UI.button("✦ COSTUME & OUTFITS", func(): _costume_popup(hid), "GoldButton", Vector2(0, 44))
-	if not DB.special_forms(hid).is_empty() and Game.skin_unlocked(hid, DB.special_index(hid)):
-		cb.tooltip_text = "Costume form: %s" % DB.costume_form_label(DB.special_forms(hid)[Game.costume_form(hid)])
+	var cur_sk := int(Game.hero(hid).get("skin", 0))
+	if DB.is_special_skin(hid, cur_sk) and not DB.special_forms(hid, cur_sk).is_empty() and Game.skin_unlocked(hid, cur_sk):
+		cb.tooltip_text = "Costume form: %s" % DB.costume_form_label(DB.special_forms(hid, cur_sk)[Game.costume_form(hid, cur_sk)])
 	v.add_child(cb)
 	var row := UI.hbox(8)
 	v.add_child(row)
@@ -352,7 +353,6 @@ func _costume_popup(hid: String) -> void:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(body)
 	var cur := int(Game.hero(hid).get("skin", 0))
-	var si := DB.special_index(hid)
 	# --- outfits
 	body.add_child(UI.label("OUTFITS", 15, UI.GOLD, 3))
 	var g := HFlowContainer.new()
@@ -362,7 +362,7 @@ func _costume_popup(hid: String) -> void:
 	for i in DB.art_list(hid).size():
 		var idx: int = i
 		var open := Game.skin_unlocked(hid, idx)
-		var cap := ("WEARING" if idx == cur else ("✦ Costume" if idx == si else "Outfit %d" % (idx + 1))) if open else Game.skin_lock_label(hid, idx)
+		var cap := ("WEARING" if idx == cur else ("✦ " + DB.special_skin_name(hid, idx) if DB.is_special_skin(hid, idx) else "Outfit %d" % (idx + 1))) if open else Game.skin_lock_label(hid, idx)
 		g.add_child(_costume_tile(DB.art_path(hid, idx), cap, open, idx == cur, func():
 			Game.set_skin(hid, idx)
 			Game.sfx("star_up")

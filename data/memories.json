@@ -273,7 +273,7 @@
     ],
     [
      "cthollia",
-     "...\u266a ...Did it sound scary?"
+     "...♪ ...Did it sound scary?"
     ],
     [
      "commander",
@@ -2680,7 +2680,7 @@
     ],
     [
      "tsundae",
-     "...I know. I mean\u2014I didn't know! Coincidence! Eat them!"
+     "...I know. I mean—I didn't know! Coincidence! Eat them!"
     ]
    ]
   },
@@ -2821,6 +2821,1119 @@
     [
      "yumi",
      "...Rule number one has an exception now. Only you. Gently."
+    ]
+   ]
+  }
+ ],
+ "zara": [
+  {
+   "title": "Crown of Nothingness",
+   "lines": [
+    [
+     "zara",
+     "Before I came here, I sat alone where stars go to die. Silence for eons."
+    ],
+    [
+     "commander",
+     "Isn't it loud in our camp?"
+    ],
+    [
+     "zara",
+     "Loud, messy, fleeting... and utterly fascinating. Especially you."
+    ]
+   ]
+  },
+  {
+   "title": "Gravity of One",
+   "lines": [
+    [
+     "zara",
+     "Look at this dark orb. Anything that touches it vanishes into the Void."
+    ],
+    [
+     "commander",
+     "Yet you're holding my hand safely."
+    ],
+    [
+     "zara",
+     "Because I bent the laws of my own cosmos so nothing may ever erase you."
+    ]
+   ]
+  },
+  {
+   "title": "Eternal Orbit",
+   "lines": [
+    [
+     "zara",
+     "Empires rise and crumble in a blink to me, Commander."
+    ],
+    [
+     "commander",
+     "Will you grow tired of us too?"
+    ],
+    [
+     "zara",
+     "Never. For the first time in eternity, I found a star worth orbiting forever."
+    ]
+   ]
+  }
+ ],
+ "bellona": [
+  {
+   "title": "Weight of the Shield",
+   "lines": [
+    [
+     "bellona",
+     "Rookies tried lifting my greatshield today. Three of them together couldn't budge it."
+    ],
+    [
+     "commander",
+     "How do you carry it all day?"
+    ],
+    [
+     "bellona",
+     "A shield feels light when what stands behind it is precious to you."
+    ]
+   ]
+  },
+  {
+   "title": "Dents and Medals",
+   "lines": [
+    [
+     "bellona",
+     "Every gouge on this iron face marks a comrade who made it home alive."
+    ],
+    [
+     "commander",
+     "Don't forget to protect yourself too."
+    ],
+    [
+     "bellona",
+     "...Nobody tells the fortress to stay safe. Thank you, Commander."
+    ]
+   ]
+  },
+  {
+   "title": "Behind the Bulwark",
+   "lines": [
+    [
+     "bellona",
+     "I took off the gauntlets tonight. My hands are calloused from years on the wall."
+    ],
+    [
+     "commander",
+     "They're the most reliable hands I know."
+    ],
+    [
+     "bellona",
+     "...If you hold them like that, I won't want to put the gauntlets back on."
+    ]
+   ]
+  }
+ ],
+ "helia": [
+  {
+   "title": "First Ray",
+   "lines": [
+    [
+     "helia",
+     "You're awake before sunrise! Nobody ever beats my morning patrol."
+    ],
+    [
+     "commander",
+     "Wanted to watch the dawn with you."
+    ],
+    [
+     "helia",
+     "Hehe, then look east—and don't blame me if I'm glowing brighter than the horizon!"
+    ]
+   ]
+  },
+  {
+   "title": "Cooling Feathers",
+   "lines": [
+    [
+     "helia",
+     "Sometimes I worry my solar aura burns too hot for people nearby."
+    ],
+    [
+     "commander",
+     "It feels warm, never burning."
+    ],
+    [
+     "helia",
+     "...You always know how to make my heart soar higher than my wings."
+    ]
+   ]
+  },
+  {
+   "title": "Unsetting Sun",
+   "lines": [
+    [
+     "helia",
+     "Even the sun has to set when night comes. I used to hate the dark."
+    ],
+    [
+     "commander",
+     "Even at night, you're still shining to me."
+    ],
+    [
+     "helia",
+     "Then even at midnight, I'll stay your personal dawn, Commander."
+    ]
+   ]
+  }
+ ],
+ "sirenna": [
+  {
+   "title": "Song Without Lure",
+   "lines": [
+    [
+     "sirenna",
+     "In the abyss, sirens sing only to pull ships beneath the waves."
+    ],
+    [
+     "commander",
+     "What about the song you were humming just now?"
+    ],
+    [
+     "sirenna",
+     "...You heard that? There was no magic in it. Just my own feelings."
+    ]
+   ]
+  },
+  {
+   "title": "Shell by the Ear",
+   "lines": [
+    [
+     "sirenna",
+     "Hold this deep-sea shell to your ear. Tell me what you hear."
+    ],
+    [
+     "commander",
+     "Waves... and a soft melody."
+    ],
+    [
+     "sirenna",
+     "I recorded a lullaby inside it, so you can hear me whenever you can't sleep♪"
+    ]
+   ]
+  },
+  {
+   "title": "Anchored Heart",
+   "lines": [
+    [
+     "sirenna",
+     "The tide always calls sirens back out to the bottomless sea."
+    ],
+    [
+     "commander",
+     "Will you leave one day?"
+    ],
+    [
+     "sirenna",
+     "Fufu, foolish Commander. You've already anchored my heart right here."
+    ]
+   ]
+  }
+ ],
+ "asmodea": [
+  {
+   "title": "The Tease Backfires",
+   "lines": [
+    [
+     "asmodea",
+     "I came to tease you until your ears turned red, darling."
+    ],
+    [
+     "commander",
+     "Here, I made your favourite berry tea first."
+    ],
+    [
+     "asmodea",
+     "...Unfair. How am I supposed to play the temptress when you spoil me so sweetly?"
+    ]
+   ]
+  },
+  {
+   "title": "Warmth vs Flame",
+   "lines": [
+    [
+     "asmodea",
+     "Sin flames burn hot, yet they never actually warm the one wielding them."
+    ],
+    [
+     "commander",
+     "Then take my coat."
+    ],
+    [
+     "asmodea",
+     "Mm... smells like you. I might never give this coat back♡"
+    ]
+   ]
+  },
+  {
+   "title": "True Contract",
+   "lines": [
+    [
+     "asmodea",
+     "Demons write contracts in fine print so they always hold the upper hand."
+    ],
+    [
+     "commander",
+     "What does our contract say?"
+    ],
+    [
+     "asmodea",
+     "Just one line, no tricks: my heart is yours, for as long as you'll have me."
+    ]
+   ]
+  }
+ ],
+ "azazela": [
+  {
+   "title": "Black Feathers",
+   "lines": [
+    [
+     "azazela",
+     "Stop picking up my shed feathers! Black feathers bring bad luck, you know!"
+    ],
+    [
+     "commander",
+     "This one got me home safe today."
+    ],
+    [
+     "azazela",
+     "...S-seriously? Fine! Keep it in your pocket then, dummy!"
+    ]
+   ]
+  },
+  {
+   "title": "Rooftop Perch",
+   "lines": [
+    [
+     "azazela",
+     "I sit on the roof because crowds annoy me. Not because I'm lonely!"
+    ],
+    [
+     "commander",
+     "Mind if I sit quietly too?"
+    ],
+    [
+     "azazela",
+     "...Scoot closer. It's windy up here and you'll catch a cold."
+    ]
+   ]
+  },
+  {
+   "title": "Better Than Heaven",
+   "lines": [
+    [
+     "azazela",
+     "Sometimes angels ask if I regret losing my white wings."
+    ],
+    [
+     "commander",
+     "Do you?"
+    ],
+    [
+     "azazela",
+     "Not for a second. White wings never flew me to someone who cares like you."
+    ]
+   ]
+  }
+ ],
+ "cassia": [
+  {
+   "title": "Thorns and Silk",
+   "lines": [
+    [
+     "cassia",
+     "People admire the roses on my rapier, yet forget every rose grows thorns."
+    ],
+    [
+     "commander",
+     "Thorns protect what's delicate."
+    ],
+    [
+     "cassia",
+     "Oh my... you saw right past my poise in a single glance, Commander."
+    ]
+   ]
+  },
+  {
+   "title": "Midnight Footwork",
+   "lines": [
+    [
+     "cassia",
+     "Practising lunges under moonlight clears my mind before a campaign."
+    ],
+    [
+     "commander",
+     "Teach me the steps?"
+    ],
+    [
+     "cassia",
+     "Gladly. Place your hand here—fencing and waltzing share the exact same heartbeat."
+    ]
+   ]
+  },
+  {
+   "title": "Unwilting Vow",
+   "lines": [
+    [
+     "cassia",
+     "Cut roses fade in days, so I never gifted one to anyone."
+    ],
+    [
+     "commander",
+     "And this crystal rose?"
+    ],
+    [
+     "cassia",
+     "Forged from my own wind mana. So my pledge to you will never wilt."
+    ]
+   ]
+  }
+ ],
+ "lumina": [
+  {
+   "title": "Polishing Starlight",
+   "lines": [
+    [
+     "lumina",
+     "Look! If I polish the flat of my greatsword enough, you can see the constellations in it!"
+    ],
+    [
+     "commander",
+     "I see two people grinning back."
+    ],
+    [
+     "lumina",
+     "Hehe, my two favourite stars in the whole sky!"
+    ]
+   ]
+  },
+  {
+   "title": "Heavy Swing",
+   "lines": [
+    [
+     "lumina",
+     "People ask why an assassin swings a sword taller than herself."
+    ],
+    [
+     "commander",
+     "Because one clean hit ends the fight?"
+    ],
+    [
+     "lumina",
+     "Bingo! Less time fighting means more time hanging out with you!"
+    ]
+   ]
+  },
+  {
+   "title": "Guiding Light",
+   "lines": [
+    [
+     "lumina",
+     "On cloudy nights my blade used to dim a little when I doubted myself."
+    ],
+    [
+     "commander",
+     "It's blindingly bright tonight."
+    ],
+    [
+     "lumina",
+     "Because you believe in me, Commander. I never doubt my path anymore."
+    ]
+   ]
+  }
+ ],
+ "mashiro": [
+  {
+   "title": "First Snow",
+   "lines": [
+    [
+     "mashiro",
+     "...Look. First snow of the season landed on your sleeve."
+    ],
+    [
+     "commander",
+     "You're smiling, Mashiro."
+    ],
+    [
+     "mashiro",
+     "...Am I? My face usually stays frozen. Only you thaw it."
+    ]
+   ]
+  },
+  {
+   "title": "Warm Tea, Cold Blade",
+   "lines": [
+    [
+     "mashiro",
+     "If I hold a hot teacup too quickly, frost forms on the porcelain."
+    ],
+    [
+     "commander",
+     "Hold my hands first to warm up."
+    ],
+    [
+     "mashiro",
+     "...Mm. Slowly warming. Don't let go yet."
+    ]
+   ]
+  },
+  {
+   "title": "Spring Promise",
+   "lines": [
+    [
+     "mashiro",
+     "I used to fear spring because snow disappears when warmth arrives."
+    ],
+    [
+     "commander",
+     "You won't disappear on my watch."
+    ],
+    [
+     "mashiro",
+     "...Then I want to see spring, summer, and every season after—beside you."
+    ]
+   ]
+  }
+ ],
+ "ru": [
+  {
+   "title": "Ceiling Stakeout",
+   "lines": [
+    [
+     "ru",
+     "Ta-da! Dropping from the rafters! Your posture at your desk got sloppy, Commander!"
+    ],
+    [
+     "commander",
+     "How long were you up there?!"
+    ],
+    [
+     "ru",
+     "Forty-two minutes! You look cute when you're concentrating~"
+    ]
+   ]
+  },
+  {
+   "title": "Dango Bribe",
+   "lines": [
+    [
+     "ru",
+     "A true kunoichi cannot be bribed by any treasure in the realm!"
+    ],
+    [
+     "commander",
+     "I bought three skewers of mitarashi dango."
+    ],
+    [
+     "ru",
+     "...Okay, one exception! Commander fights dirty!"
+    ]
+   ]
+  },
+  {
+   "title": "Out of the Shadow",
+   "lines": [
+    [
+     "ru",
+     "Shinobi are taught to stay nameless shadows who never walk in the sun."
+    ],
+    [
+     "commander",
+     "Walk beside me in the sunlight, Ru."
+    ],
+    [
+     "ru",
+     "...Yeah! Being seen next to you beats hiding in any shadow!"
+    ]
+   ]
+  }
+ ],
+ "stella": [
+  {
+   "title": "Starlight Polish",
+   "lines": [
+    [
+     "stella",
+     "Each star crest on my shield represents an oath of knighthood."
+    ],
+    [
+     "commander",
+     "Which one means the most to you?"
+    ],
+    [
+     "stella",
+     "The centre star. It stands for protecting the one who holds my trust—you."
+    ]
+   ]
+  },
+  {
+   "title": "Off-Duty Tea",
+   "lines": [
+    [
+     "stella",
+     "Without my shield at arm's reach, my hands feel strangely restless."
+    ],
+    [
+     "commander",
+     "Hold your teacup with both hands and breathe."
+    ],
+    [
+     "stella",
+     "...It's peaceful. You teach a knight how to be human again."
+    ]
+   ]
+  },
+  {
+   "title": "Unbroken Sky",
+   "lines": [
+    [
+     "stella",
+     "Even if the heavens themselves cracked, I would hold the sky above your head."
+    ],
+    [
+     "commander",
+     "Let's hold it up together."
+    ],
+    [
+     "stella",
+     "Together... yes. With you, no burden could ever bring me to my knees."
+    ]
+   ]
+  }
+ ],
+ "yume": [
+  {
+   "title": "Half-Asleep Patrol",
+   "lines": [
+    [
+     "yume",
+     "Zzz... three steps left, duck the branch... morning, Commander~"
+    ],
+    [
+     "commander",
+     "Were you patrolling with your eyes closed?!"
+    ],
+    [
+     "yume",
+     "Fufu, dream-sight sees clearer than waking eyes—especially when looking for you♪"
+    ]
+   ]
+  },
+  {
+   "title": "Tasting Nightmares",
+   "lines": [
+    [
+     "yume",
+     "You frowned in your sleep last night, so I sliced that bad dream in half."
+    ],
+    [
+     "commander",
+     "No wonder I woke up feeling great."
+    ],
+    [
+     "yume",
+     "Bitter nightmares taste sweet once I turn them into your peace of mind~"
+    ]
+   ]
+  },
+  {
+   "title": "Waking Dream",
+   "lines": [
+    [
+     "yume",
+     "I used to prefer sleeping because dreams were kinder than the real world."
+    ],
+    [
+     "commander",
+     "And now?"
+    ],
+    [
+     "yume",
+     "Now I hurry to wake up—because the real you is waiting for me here."
+    ]
+   ]
+  }
+ ],
+ "kazumi": [
+  {
+   "title": "Recoil Tuning",
+   "lines": [
+    [
+     "kazumi",
+     "Firing a shell mid-slash boosts blade speed by forty percent! Genius, right?"
+    ],
+    [
+     "commander",
+     "Doesn't that wreck your wrist?"
+    ],
+    [
+     "kazumi",
+     "Whoa, caught me... alright, help me wrap this wrist tape tight, partner."
+    ]
+   ]
+  },
+  {
+   "title": "Tailwind",
+   "lines": [
+    [
+     "kazumi",
+     "I drifted through twelve towns before joining your banner. Never stayed long."
+    ],
+    [
+     "commander",
+     "Getting restless here too?"
+    ],
+    [
+     "kazumi",
+     "Nah, weirdest thing—for once the wind tells me I'm already where I belong."
+    ]
+   ]
+  },
+  {
+   "title": "Two Barrels, One Promise",
+   "lines": [
+    [
+     "kazumi",
+     "Inscribed a tiny mark under my gunblade's grip today."
+    ],
+    [
+     "commander",
+     "What's it stand for?"
+    ],
+    [
+     "kazumi",
+     "Our squad sign. Means no matter how wild the storm gets, I ride back to you."
+    ]
+   ]
+  }
+ ],
+ "lunar": [
+  {
+   "title": "Night Vision",
+   "lines": [
+    [
+     "lunar",
+     "Stay still—there's a step in the dark ahead. Take my hand."
+    ],
+    [
+     "commander",
+     "You can see in pitch darkness?"
+    ],
+    [
+     "lunar",
+     "Even the faintest sliver of crescent light is enough when I'm guiding you."
+    ]
+   ]
+  },
+  {
+   "title": "Silver Crescent",
+   "lines": [
+    [
+     "lunar",
+     "My twin blades hum softly whenever danger lurks within a mile."
+    ],
+    [
+     "commander",
+     "They're completely silent right now."
+    ],
+    [
+     "lunar",
+     "Because with you beside me, even my weapons know peace."
+    ]
+   ]
+  },
+  {
+   "title": "Beyond the Eclipse",
+   "lines": [
+    [
+     "lunar",
+     "An eclipse hides the light, yet the moon never truly leaves the sky."
+    ],
+    [
+     "commander",
+     "Just like you watching over us."
+    ],
+    [
+     "lunar",
+     "Always. Even in your darkest hour, reach out and I will be there."
+    ]
+   ]
+  }
+ ],
+ "noel": [
+  {
+   "title": "Pocket Snowman",
+   "lines": [
+    [
+     "noel",
+     "Look! I enchanted a tiny snowman that won't melt on your desk!"
+    ],
+    [
+     "commander",
+     "It's saluting me with a twig arm!"
+    ],
+    [
+     "noel",
+     "Hehe, I programmed him to cheer you on whenever I'm out on expedition!"
+    ]
+   ]
+  },
+  {
+   "title": "Chilly Fingers",
+   "lines": [
+    [
+     "noel",
+     "Carving ice runes all afternoon froze my fingertips numb... brrr!"
+    ],
+    [
+     "commander",
+     "Come here, let's warm them up."
+    ],
+    [
+     "noel",
+     "Waa~ Commander's hands are better than a fireplace!"
+    ]
+   ]
+  },
+  {
+   "title": "Warmest Winter",
+   "lines": [
+    [
+     "noel",
+     "People usually stay indoors and hate winter because of the cold."
+    ],
+    [
+     "commander",
+     "You made winter my favourite season."
+    ],
+    [
+     "noel",
+     "Ehehe! Then I'll make every winter sparkle just for you forever!"
+    ]
+   ]
+  }
+ ],
+ "osuri": [
+  {
+   "title": "Tea Without Sound",
+   "lines": [
+    [
+     "osuri",
+     "Your tea has been refreshed, my lord."
+    ],
+    [
+     "commander",
+     "Whoa! I didn't hear the door open at all!"
+    ],
+    [
+     "osuri",
+     "Forgive me... shall I wear a tiny bell when off duty so I stop startling you?"
+    ]
+   ]
+  },
+  {
+   "title": "Lotus Pond",
+   "lines": [
+    [
+     "osuri",
+     "In my homeland, jade lotuses bloom only on the clearest nights."
+    ],
+    [
+     "commander",
+     "Like the hairpin you wear?"
+    ],
+    [
+     "osuri",
+     "It was my clan's keepsake. Now it reminds me who gave my life new purpose."
+    ]
+   ]
+  },
+  {
+   "title": "Unmasked Heart",
+   "lines": [
+    [
+     "osuri",
+     "An assassin is taught that attachment dulls the edge of her blade."
+    ],
+    [
+     "commander",
+     "Has yours dulled?"
+    ],
+    [
+     "osuri",
+     "No, my lord—protecting you made it sharper and truer than ever before."
+    ]
+   ]
+  }
+ ],
+ "scarlet": [
+  {
+   "title": "Thousand-Yard Tea",
+   "lines": [
+    [
+     "scarlet",
+     "Two sugars, stirred counter-clockwise—noticed from the watchtower."
+    ],
+    [
+     "commander",
+     "Please don't snipe-spot my tea habits!"
+    ],
+    [
+     "scarlet",
+     "Fufu, old habits die hard when my favourite target is down in the courtyard."
+    ]
+   ]
+  },
+  {
+   "title": "Steady Breath",
+   "lines": [
+    [
+     "scarlet",
+     "A sniper fires between heartbeats. Total stillness."
+    ],
+    [
+     "commander",
+     "Even when I stand this close?"
+    ],
+    [
+     "scarlet",
+     "...Okay, unfair test. Nobody fires straight when their heart skips like this."
+    ]
+   ]
+  },
+  {
+   "title": "Dedicated Round",
+   "lines": [
+    [
+     "scarlet",
+     "See this golden cartridge on my collar? Never to be chambered in anger."
+    ],
+    [
+     "commander",
+     "What's it saved for?"
+    ],
+    [
+     "scarlet",
+     "A flare for the day the war ends—so you can find me first in the crowd."
+    ]
+   ]
+  }
+ ],
+ "sora": [
+  {
+   "title": "Static Hair",
+   "lines": [
+    [
+     "sora",
+     "Ack, sorry! Landed too fast and the static made your hair stand up!"
+    ],
+    [
+     "commander",
+     "Yours is sticking up too, Sora."
+    ],
+    [
+     "sora",
+     "Pfft—ahahaha! Guess we match now, Commander!"
+    ]
+   ]
+  },
+  {
+   "title": "Above the Storm",
+   "lines": [
+    [
+     "sora",
+     "Whenever thunderclouds scare the townsfolk, I fly above the storm layer."
+    ],
+    [
+     "commander",
+     "What's up there?"
+    ],
+    [
+     "sora",
+     "Clear stars and quiet blue moonlight. Next flight, I'm taking you up to see it!"
+    ]
+   ]
+  },
+  {
+   "title": "Safe Landing",
+   "lines": [
+    [
+     "sora",
+     "Flying fast is easy. Finding somewhere you actually want to land is hard."
+    ],
+    [
+     "commander",
+     "Found your landing spot?"
+    ],
+    [
+     "sora",
+     "Right beside you, Commander. Best runway in the world."
+    ]
+   ]
+  }
+ ],
+ "maxima": [
+  {
+   "title": "Workshop Sparks",
+   "lines": [
+    [
+     "maxima",
+     "Pass me that torque wrench! Boosting my shield generator output by fifteen percent!"
+    ],
+    [
+     "commander",
+     "You've got grease on your nose, Maxima."
+    ],
+    [
+     "maxima",
+     "W-what?! Don't wipe it off with your thumb like that, idiot—warn me first!"
+    ]
+   ]
+  },
+  {
+   "title": "Heavy Step, Soft Heart",
+   "lines": [
+    [
+     "maxima",
+     "A kitten fell asleep inside my spare gauntlet in the hangar today."
+    ],
+    [
+     "commander",
+     "So that's why you fought bare-handed earlier?!"
+    ],
+    [
+     "maxima",
+     "S-shut up! Couldn't wake the little guy, alright?! Don't tell anyone!"
+    ]
+   ]
+  },
+  {
+   "title": "Unbreakable Core",
+   "lines": [
+    [
+     "maxima",
+     "Armour plates can be replaced, Commander. The person inside can't."
+    ],
+    [
+     "commander",
+     "That's why I worry about you."
+    ],
+    [
+     "maxima",
+     "...Yeah. Knowing you're waiting back at camp makes me invincible."
+    ]
+   ]
+  }
+ ],
+ "miyu": [
+  {
+   "title": "Backstage Jitters",
+   "lines": [
+    [
+     "miyu",
+     "Deep breaths, Miyu... wah, Commander! My knees shake before every big stage!"
+    ],
+    [
+     "commander",
+     "You always look fearless up there."
+    ],
+    [
+     "miyu",
+     "Only after I spot you waving from the wings! You're my lucky charm♪"
+    ]
+   ]
+  },
+  {
+   "title": "New Lyrics",
+   "lines": [
+    [
+     "miyu",
+     "Hummed a brand-new chorus today, want a sneak peek?"
+    ],
+    [
+     "commander",
+     "Sounds warmer than your usual pop songs."
+    ],
+    [
+     "miyu",
+     "Ehehe, wrote it while thinking of our late-night talks♡"
+    ]
+   ]
+  },
+  {
+   "title": "Encore for One",
+   "lines": [
+    [
+     "miyu",
+     "The stadium lights are off and everyone went home... stay right there."
+    ],
+    [
+     "commander",
+     "Another rehearsal?"
+    ],
+    [
+     "miyu",
+     "Nope! A private acoustic encore for my number-one fan in the universe♡"
+    ]
+   ]
+  }
+ ],
+ "mona": [
+  {
+   "title": "Ripples of Fate",
+   "lines": [
+    [
+     "mona",
+     "My scrying bowl refused to show tomorrow's weather. It only showed two teacups."
+    ],
+    [
+     "commander",
+     "Looks like we're having tea tomorrow."
+    ],
+    [
+     "mona",
+     "Fufu, why wait until tomorrow when the kettle is already whistling?"
+    ]
+   ]
+  },
+  {
+   "title": "Clouded Mirror",
+   "lines": [
+    [
+     "mona",
+     "A fortune-teller can read everyone's heart except her own when it's flustered."
+    ],
+    [
+     "commander",
+     "What made you flustered?"
+    ],
+    [
+     "mona",
+     "You thanking me with that gentle look, obviously. My mirror steamed right up!"
+    ]
+   ]
+  },
+  {
+   "title": "Chosen Star",
+   "lines": [
+    [
+     "mona",
+     "Fate offers paths, Commander, yet people still choose where they step."
+    ],
+    [
+     "commander",
+     "And your choice, Mona?"
+    ],
+    [
+     "mona",
+     "Even without reading a single star, I would choose to walk beside you every time."
     ]
    ]
   }

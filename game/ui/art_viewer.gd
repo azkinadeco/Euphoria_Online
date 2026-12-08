@@ -264,8 +264,10 @@ func _show() -> void:
 	_expr_b.visible = not alts.is_empty()
 	var arts := DB.art_list(id)
 	var nm := "Outfit %d / %d" % [_index() + 1, arts.size()] if is_hero else "Form %d / %d" % [_index() + 1, arts.size()]
-	if is_hero and DB.special_index(id) == _index():
-		nm = "★ SPECIAL  •  " + str(DB.SPECIAL_SKINS.get(id, "Special Skin"))
+	if is_hero and DB.is_special_skin(id, _index()):
+		nm = "★ SPECIAL  •  " + DB.special_skin_name(id, _index())
+	elif not is_hero:
+		nm = "%s   •   %s" % [DB.enemy_tier_name(id).to_upper(), nm]
 	_sub_l.text = DB.title_of(id) + "   •   " + nm + ("   •   Expression %d/%d" % [_expr + 1, alts.size() + 1] if not alts.is_empty() else "")
 	for c in _dots.get_children():
 		c.queue_free()
@@ -432,8 +434,9 @@ func _line(ry: float) -> String:
 		if not Game.owns(id):
 			return Game.voice(id, "summon")
 		Game.tap_hero(id)
+		var zone := "head" if ry < 0.32 else ("body" if ry < 0.7 else "legs")
 		var cat := "bond" if ry < 0.32 and int(Game.hero(id).get("bond", 0)) >= 3 else ("greet" if ry < 0.32 else ("tap" if ry < 0.7 else "hurt"))
-		return Game.voice(id, cat)
+		return Game.hero_click_line(id, zone, cat)
 	if Game.is_tamed(id):
 		var p_idx := (3 if randf() < 0.75 else 0) if ry < 0.32 else (randi() % 3)
 		return Game.pet_voice(id, p_idx)
