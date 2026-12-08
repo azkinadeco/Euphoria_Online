@@ -104,7 +104,7 @@ CHARACTER_VOICE_MAP = {
     "mora":     {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.95, "pitch": 2},
     "abadonia": {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.94, "pitch": 2},  # Dingin (Rei)
     "aqua":     {"voiceId": "anime-hina-ceria",      "vv": 69, "speed": 1.04, "pitch": 3},
-    "atalanta": {"voiceId": "anime-hina-ceria",      "vv": 73, "speed": 1.12, "pitch": 2},
+    "atalanta": {"voiceId": "anime-hina-ceria",      "vv": 70, "speed": 1.12, "pitch": 2},
     "kali":     {"voiceId": "anime-reina-dewasa",    "vv": 77, "speed": 0.96, "pitch": 2},
     "zennyo":   {"voiceId": "anime-yui-lembut",      "vv": 15, "speed": 0.98, "pitch": 2},
     "rubby":    {"voiceId": "anime-lilith-menggoda", "vv": 5,  "speed": 0.98, "pitch": 2},
@@ -132,26 +132,26 @@ CHARACTER_VOICE_MAP = {
     "vila":     {"voiceId": "anime-hina-ceria",      "vv": 68, "speed": 1.06, "pitch": 2},
     "yumi":     {"voiceId": "anime-momo-imut",       "vv": 45, "speed": 1.02, "pitch": 5},
     # --- 21 NEW HEROES (7 Dec 2026 — 100% Female Anime JP) ---
-    "zara":     {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.94, "pitch": 2},  # Void Empress (dewasa berwibawa)
+    "zara":     {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.95, "pitch": 3},  # Void Empress (Rei Dingin)
     "bellona":  {"voiceId": "anime-reina-dewasa",    "vv": 2,  "speed": 0.98, "pitch": 2},  # Iron Citadel Knight (tegas dewasa)
-    "helia":    {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.06, "pitch": 3},  # Solar Valkyrie (ceria hangat)
+    "helia":    {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.06, "pitch": 3},  # Solar Valkyrie (ceria)
     "sirenna":  {"voiceId": "anime-lilith-menggoda", "vv": 66, "speed": 0.95, "pitch": 2},  # Tidal Diva (menggoda)
     "asmodea":  {"voiceId": "anime-lilith-menggoda", "vv": 15, "speed": 0.94, "pitch": 2},  # Crimson Sin (menggoda)
-    "azazela":  {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.04, "pitch": 3},  # Fallenstar Reaper (tsundere)
-    "cassia":   {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.97, "pitch": 2},  # Rose Duelist (elegan dewasa)
-    "lumina":   {"voiceId": "anime-hina-ceria",      "vv": 68, "speed": 1.08, "pitch": 3},  # Starlight Greatsword (ceria)
-    "mashiro":  {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.94, "pitch": 3},  # Frostblossom (dingin lembut)
-    "ru":       {"voiceId": "anime-momo-imut",       "vv": 58, "speed": 1.08, "pitch": 4},  # Shadowfang Kunoichi (imut lincah)
+    "azazela":  {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.04, "pitch": 2},  # Fallenstar Reaper (marah)
+    "cassia":   {"voiceId": "anime-rei-sedih",       "vv": 25, "speed": 0.95, "pitch": 3},  # Rose Duelist (dingin)
+    "lumina":   {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.96, "pitch": 3},  # Starlight Greatsword (lembut)
+    "mashiro":  {"voiceId": "anime-yui-lembut",      "vv": 46, "speed": 0.95, "pitch": 3},  # Frostblossom (lembut)
+    "ru":       {"voiceId": "anime-hina-ceria",      "vv": 70, "speed": 1.06, "pitch": 3},  # Shadowfang Kunoichi (ceria)
     "stella":   {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.97, "pitch": 2},  # Celestial Bastion (lembut suci)
     "yume":     {"voiceId": "anime-yui-lembut",      "vv": 46, "speed": 0.94, "pitch": 3},  # Dreamweaver (lembut mengantuk)
-    "kazumi":   {"voiceId": "anime-akane-kasar",     "vv": 7,  "speed": 1.06, "pitch": 2},  # Stormwind Gunblade (tomboy energik)
-    "lunar":    {"voiceId": "anime-rei-sedih",       "vv": 61, "speed": 0.95, "pitch": 2},  # Crescent Hunter (dingin tenang)
-    "noel":     {"voiceId": "anime-momo-imut",       "vv": 43, "speed": 1.06, "pitch": 5},  # Winter Rune (imut ceria)
+    "kazumi":   {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.05, "pitch": 2},  # Stormwind Gunblade (marah)
+    "lunar":    {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.95, "pitch": 2},  # Crescent Hunter (dewasa)
+    "noel":     {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.96, "pitch": 3},  # Winter Rune (lembut)
     "osuri":    {"voiceId": "anime-yui-lembut",      "vv": 16, "speed": 0.96, "pitch": 2},  # Jade Lotus Assassin (sopan lembut)
     "scarlet":  {"voiceId": "anime-reina-dewasa",    "vv": 77, "speed": 0.96, "pitch": 2},  # Crimson Sniper (dewasa keren)
-    "sora":     {"voiceId": "anime-hina-ceria",      "vv": 73, "speed": 1.08, "pitch": 3},  # Duskwing Nightblade (ceria cepat)
-    "maxima":   {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.03, "pitch": 2},  # Titanium Fortress (tegas tsundere)
-    "miyu":     {"voiceId": "anime-momo-imut",       "vv": 1,  "speed": 1.08, "pitch": 5},  # Starsong Idol (imut idol)
+    "sora":     {"voiceId": "anime-akane-kasar",     "vv": 6,  "speed": 1.04, "pitch": 3},  # Duskwing Nightblade (tsundere)
+    "maxima":   {"voiceId": "anime-reina-dewasa",    "vv": 16, "speed": 0.95, "pitch": 2},  # Titanium Fortress (dewasa)
+    "miyu":     {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.08, "pitch": 3},  # Starsong Idol (ceria)
     "mona":     {"voiceId": "anime-yui-lembut",      "vv": 0,  "speed": 0.95, "pitch": 3},  # Astral Mirror Witch (lembut misterius)
 
     # --- 4 NPCs (100% Female Anime JP) ---
@@ -180,7 +180,7 @@ CHARACTER_VOICE_MAP = {
     "octavia":        {"voiceId": "anime-lilith-menggoda", "vv": 16, "speed": 0.96, "pitch": 2},
     "octra":          {"voiceId": "anime-reina-dewasa",    "vv": 80, "speed": 0.96, "pitch": 2},
     "rin":            {"voiceId": "anime-akane-kasar",     "vv": 18, "speed": 1.02, "pitch": 2},
-    "roza":           {"voiceId": "anime-rika-marah",      "vv": 73, "speed": 1.04, "pitch": 2},
+    "roza":           {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.04, "pitch": 2},
     "scomantis":      {"voiceId": "anime-akane-kasar",     "vv": 7,  "speed": 1.05, "pitch": 3},
     "selene":         {"voiceId": "anime-lilith-menggoda", "vv": 66, "speed": 0.95, "pitch": 2},
     "serpentia":      {"voiceId": "anime-lilith-menggoda", "vv": 15, "speed": 0.95, "pitch": 2},
@@ -203,7 +203,7 @@ CHARACTER_VOICE_MAP = {
     "bona":           {"voiceId": "anime-momo-imut",       "vv": 45, "speed": 1.06, "pitch": 4},
     "gilda":          {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.02, "pitch": 2},
     "sol":            {"voiceId": "anime-rei-sedih",       "vv": 47, "speed": 0.95, "pitch": 2},
-    "vaelith_nova":   {"voiceId": "anime-rika-marah",      "vv": 73, "speed": 1.04, "pitch": 2},
+    "vaelith_nova":   {"voiceId": "anime-rika-marah",      "vv": 78, "speed": 1.04, "pitch": 2},
     "wyrm":           {"voiceId": "anime-yui-lembut",      "vv": 10, "speed": 0.95, "pitch": 3},
     "yvar":           {"voiceId": "anime-rei-sedih",       "vv": 61, "speed": 0.96, "pitch": 2},
     "dra":            {"voiceId": "anime-hina-ceria",      "vv": 8,  "speed": 1.08, "pitch": 3},
