@@ -37,6 +37,7 @@ func build() -> void:
 	_battle(rv)
 	_display(rv)
 	_account(rv)
+	_admin(rv)
 	UI.stagger(rv, 0.04)
 
 # ---------------------------------------------------------------- building blocks
@@ -308,6 +309,39 @@ func _account(parent: Control) -> void:
 		ce.text = ""
 		main.show_rewards("CODE REDEEMED", r["give"]), "GoldButton", Vector2(120, 42)))
 	v.add_child(rh)
+
+func _admin(parent: Control) -> void:
+	var active := bool(Game.s.get("admin_mode", false))
+	var v := _card(parent, "ADMIN MODE", "icon_settings", Color("#ff6b9d"))
+	v.add_child(UI.wrap_label(
+		"Admin Mode is ACTIVE — all Heroes, Skins & Enemies are unlocked." if active else "Enter the Admin Mode code to unlock all Heroes, Skins & Enemies.",
+		12, UI.GREEN if active else UI.MUTED))
+	var ab := UI.button("ADMIN MODE  •  ACTIVE" if active else "ADMIN MODE", _show_admin_mode, "GoldButton", Vector2(0, 46))
+	ab.tooltip_text = "Unlock all Heroes, Skins & Enemies using the Admin Mode code"
+	v.add_child(ab)
+
+func _show_admin_mode() -> void:
+	var v: VBoxContainer = main.popup("ADMIN MODE", 560)
+	v.add_child(UI.wrap_label("Enter the Admin Mode code to unlock all Heroes, Skins & Enemies.", 14, UI.MUTED))
+	var ce := LineEdit.new()
+	ce.placeholder_text = "Enter admin code"
+	ce.max_length = 24
+	ce.custom_minimum_size = Vector2(0, 44)
+	v.add_child(ce)
+	var submit := func():
+		var r := Game.activate_admin(ce.text)
+		if r.has("error"):
+			main.toast(str(r["error"]), UI.RED)
+			return
+		main.close_popup(v)
+		main.replace("settings")
+		main.show_rewards("ADMIN MODE ACTIVATED", r["give"])
+	ce.text_submitted.connect(func(_t): submit.call())
+	var row := UI.hbox(10)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	row.add_child(UI.button("ACTIVATE", submit, "GoldButton", Vector2(170, 46)))
+	row.add_child(UI.button("CANCEL", func(): main.close_popup(v), "", Vector2(150, 46)))
 
 ## Automatic backups kept on this device: one per day played, plus safety copies made before a restore or reset.
 func _show_backups() -> void:

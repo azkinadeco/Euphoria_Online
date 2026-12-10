@@ -532,16 +532,34 @@ static func frame_cap_for(want: int, hz: float) -> int:
 		d += 1
 	return int(round(hz / float(d)))
 
+## Activate Admin Mode using the secret admin code.
+func activate_admin(code: String) -> Dictionary:
+	var c := code.strip_edges().to_upper().replace(" ", "").replace("-", "")
+	if c == "":
+		return {"error": "Enter the admin code first."}
+	if c != "DEUZMACHINA":
+		return {"error": "Invalid admin code."}
+	return redeem("DEUZMACHINA")
+
 ## Redeem a code. Returns {"error": text} or {"give": rewards}.
 func redeem(code: String) -> Dictionary:
 	var c := code.strip_edges().to_upper().replace(" ", "").replace("-", "")
 	if c == "":
 		return {"error": "Enter a code first."}
 	if c == "DEUZMACHINA":
-		# Admin Mode code: unlock every hero, special costume, and enemy (including all forms)
+		# Admin Mode code: unlock every hero, all skins (normal + special costumes), and every enemy (all forms)
+		s["admin_mode"] = true
 		for hid in DB.HEROES.keys():
-			if not owns(str(hid)):
-				s["heroes"][str(hid)] = _new_hero(str(hid))
+			var hs := str(hid)
+			if not owns(hs):
+				s["heroes"][hs] = _new_hero(hs)
+			var art_n := DB.art_list(hs).size()
+			if art_n > 1:
+				var have_h: Array = s["skins_bought"].get(hs, [])
+				for si in range(1, art_n):
+					if not have_h.has(si):
+						have_h.append(si)
+				s["skins_bought"][hs] = have_h
 		for we in DB.wardrobe_entries():
 			var wh := str(we["hero"])
 			var wi := int(we["idx"])
@@ -555,7 +573,7 @@ func redeem(code: String) -> Dictionary:
 		s["bestiary"] = b
 		var admin_give := {"gems": 50000, "gold": 5000000, "hero_exp": 1000000, "star_stone": 2000, "skin_ticket": 10, "oath_ring": 10}
 		give(admin_give)
-		notify("ADMIN MODE: All 67 Heroes, Special Skins & 50 Enemies Unlocked!", Color("#7dffb0"))
+		notify("ADMIN MODE: All %d Heroes, All Skins & %d Enemies Unlocked!" % [DB.HEROES.size(), DB.ENEMIES.size()], Color("#7dffb0"))
 		mark_dirty()
 		save_game()
 		return {"give": admin_give, "admin": true}
@@ -1343,6 +1361,8 @@ func costume_form_unlocked(id: String, k: int, idx: int = -1) -> bool:
 	var si := _resolve_special_idx(id, idx)
 	if not owns(id) or si < 0 or not skin_unlocked(id, si):
 		return false
+	if bool(s.get("admin_mode", false)):
+		return true
 	var r := costume_form_req(id, k, si)
 	var h := hero(id)
 	return int(h.get("star", 1)) >= int(r["star"]) and int(h.get("evo", 0)) >= int(r["evo"])
