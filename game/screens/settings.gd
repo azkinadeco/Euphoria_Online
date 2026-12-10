@@ -321,12 +321,14 @@ func _admin(parent: Control) -> void:
 	v.add_child(ab)
 
 func _show_admin_mode() -> void:
-	var v: VBoxContainer = main.popup("ADMIN MODE", 560)
-	v.add_child(UI.wrap_label("Enter the Admin Mode code to unlock all Heroes, Skins & Enemies.", 14, UI.MUTED))
+	var v: VBoxContainer = main.popup("ADMIN MODE", 680)
+	v.add_child(UI.wrap_label("Enter the Admin Mode code to unlock all Heroes, Skins & Enemies. You can type or tap the keys below.", 13, UI.MUTED))
 	var ce := LineEdit.new()
 	ce.placeholder_text = "Enter admin code"
 	ce.max_length = 24
-	ce.custom_minimum_size = Vector2(0, 44)
+	ce.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ce.add_theme_font_size_override("font_size", 20)
+	ce.custom_minimum_size = Vector2(0, 48)
 	v.add_child(ce)
 	var submit := func():
 		var r := Game.activate_admin(ce.text)
@@ -337,10 +339,37 @@ func _show_admin_mode() -> void:
 		main.replace("settings")
 		main.show_rewards("ADMIN MODE ACTIVATED", r["give"])
 	ce.text_submitted.connect(func(_t): submit.call())
+	# Built-in touch keypad so iPhone / mobile players can always enter the code reliably
+	var kb := UI.vbox(6)
+	v.add_child(kb)
+	for keys in [
+		["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+		["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+		["Z", "X", "C", "V", "B", "N", "M", "DEL", "CLR"],
+	]:
+		var kr := UI.hbox(5)
+		kr.alignment = BoxContainer.ALIGNMENT_CENTER
+		for k in keys:
+			var ch: String = str(k)
+			var kbtn := UI.button(ch, func():
+				if ch == "DEL":
+					if ce.text.length() > 0:
+						ce.text = ce.text.substr(0, ce.text.length() - 1)
+				elif ch == "CLR":
+					ce.text = ""
+				elif ce.text.length() < ce.max_length:
+					ce.text += ch
+				ce.caret_column = ce.text.length(), "", Vector2(0, 44))
+			kbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			kbtn.add_theme_font_size_override("font_size", 15 if ch.length() == 1 else 13)
+			if ch == "DEL" or ch == "CLR":
+				kbtn.add_theme_color_override("font_color", Color("#ff9e9e"))
+			kr.add_child(kbtn)
+		kb.add_child(kr)
 	var row := UI.hbox(10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(row)
-	row.add_child(UI.button("ACTIVATE", submit, "GoldButton", Vector2(170, 46)))
+	row.add_child(UI.button("ACTIVATE", submit, "GoldButton", Vector2(180, 46)))
 	row.add_child(UI.button("CANCEL", func(): main.close_popup(v), "", Vector2(150, 46)))
 
 ## Automatic backups kept on this device: one per day played, plus safety copies made before a restore or reset.
