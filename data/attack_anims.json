@@ -1,0 +1,2000 @@
+{
+ "res://art/characters/enemies/eroghost/sprite/eroghost_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.0985,
+   0.005,
+   0.8868,
+   0.9926
+  ],
+  "sbox": [
+   0.0118,
+   0.011,
+   0.9892,
+   0.99
+  ]
+ },
+ "res://art/characters/enemies/eroghost/sprite/eroghost_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/eroghost/attack/eroghost_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0063,
+   0.0047,
+   0.7862,
+   0.9953
+  ],
+  "sbox": [
+   0.0124,
+   0.0101,
+   0.9876,
+   0.9888
+  ]
+ },
+ "res://art/characters/enemies/evy_blood_sage/sprite/evy_blood_sage_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.1342,
+   0.0055,
+   0.9015,
+   0.989
+  ],
+  "sbox": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "res://art/characters/enemies/evy_blood_sage/sprite/evy_blood_sage_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/evy_blood_sage/attack/evy_blood_sage_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0987,
+   0.0718,
+   0.7416,
+   0.9928
+  ],
+  "sbox": [
+   0.0145,
+   0.0116,
+   0.9855,
+   0.9895
+  ]
+ },
+ "res://art/characters/enemies/gru/sprite/gru_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.2917,
+   0.0028,
+   0.8694,
+   0.9958
+  ],
+  "sbox": [
+   0.0046,
+   0.0039,
+   0.9954,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/gru/sprite/gru_sprite_evo2.png": {
+  "frames": [
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk0.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk1.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk2.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk3.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk4.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_evo2_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.2942,
+   0.0027,
+   0.9211,
+   0.9959
+  ],
+  "sbox": [
+   0.0048,
+   0.0039,
+   0.9952,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/gru/sprite/gru_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/gru/attack/gru_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.2675,
+   0.0027,
+   0.8169,
+   0.9973
+  ],
+  "sbox": [
+   0.0049,
+   0.0039,
+   0.9951,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/gumi_wolf/sprite/gumi_wolf_sprite_evo3.png": {
+  "frames": [
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk0.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk1.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk2.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk3.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk4.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_evo3_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.0042,
+   0.005,
+   0.7899,
+   0.995
+  ],
+  "sbox": [
+   0.0062,
+   0.0054,
+   0.9938,
+   0.998
+  ]
+ },
+ "res://art/characters/enemies/gumi_wolf/sprite/gumi_wolf_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/gumi_wolf/attack/gumi_wolf_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0693,
+   0.0047,
+   0.8466,
+   0.9953
+  ],
+  "sbox": [
+   0.0056,
+   0.0049,
+   0.9944,
+   0.9951
+  ]
+ },
+ "res://art/characters/enemies/hairly/sprite/hairly_sprite_3.png": {
+  "frames": [
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk0.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk1.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk2.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk3.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk4.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_3_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.1324,
+   0.0078,
+   0.8298,
+   0.9948
+  ],
+  "sbox": [
+   0.0,
+   0.0039,
+   0.9974,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/hairly/sprite/hairly_sprite_4.png": {
+  "frames": [
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk0.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk1.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk2.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk3.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk4.png",
+   "res://art/characters/enemies/hairly/attack/hairly_sprite_4_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0924,
+   0.0075,
+   0.7941,
+   0.9925
+  ],
+  "sbox": [
+   0.0,
+   0.0039,
+   1.0,
+   0.998
+  ]
+ },
+ "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk0.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk1.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk2.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk3.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk4.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0567,
+   0.0048,
+   0.9118,
+   0.9952
+  ],
+  "sbox": [
+   0.0042,
+   0.0039,
+   0.9958,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/scomantis/sprite/scomantis_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk0.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk1.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk2.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk3.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk4.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_1_atk5.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0672,
+   0.0048,
+   0.8004,
+   0.9928
+  ],
+  "sbox": [
+   0.0047,
+   0.0039,
+   0.9953,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/scomantis/sprite/scomantis_sprite_4.png": {
+  "frames": [
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk0.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk1.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk2.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk3.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk4.png",
+   "res://art/characters/enemies/scomantis/attack/scomantis_sprite_4_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1366,
+   0.03,
+   0.7689,
+   0.9925
+  ],
+  "sbox": [
+   0.0051,
+   0.0039,
+   0.9949,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/serpentia/sprite/serpentia_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk0.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk1.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk2.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk3.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk4.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_1_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.0842,
+   0.005,
+   0.6947,
+   0.9926
+  ],
+  "sbox": [
+   0.0054,
+   0.0039,
+   0.9946,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/serpentia/sprite/serpentia_sprite_2.png": {
+  "frames": [
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk0.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk1.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk2.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk3.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk4.png",
+   "res://art/characters/enemies/serpentia/attack/serpentia_sprite_2_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.145,
+   0.0074,
+   0.7248,
+   0.995
+  ],
+  "sbox": [
+   0.0056,
+   0.0039,
+   0.9944,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/skelinch/sprite/skelinch_sprite_2.png": {
+  "frames": [
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk0.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk1.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk2.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk3.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk4.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1534,
+   0.0047,
+   0.9076,
+   0.9953
+  ],
+  "sbox": [
+   0.0046,
+   0.0039,
+   0.9954,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/skelinch/sprite/skelinch_sprite_3.png": {
+  "frames": [
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk0.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk1.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk2.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk3.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk4.png",
+   "res://art/characters/enemies/skelinch/attack/skelinch_sprite_3_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.2758,
+   0.0056,
+   0.84,
+   0.9944
+  ],
+  "sbox": [
+   0.0051,
+   0.0039,
+   0.9949,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/slarkoi/sprite/slarkoi_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.2353,
+   0.0143,
+   0.7689,
+   0.9952
+  ],
+  "sbox": [
+   0.2002,
+   0.0098,
+   0.8096,
+   1.0
+  ]
+ },
+ "res://art/characters/enemies/slarkoi/sprite/slarkoi_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.2101,
+   0.0045,
+   0.9013,
+   0.9955
+  ],
+  "sbox": [
+   0.1523,
+   0.0518,
+   0.8389,
+   0.9775
+  ]
+ },
+ "res://art/characters/enemies/slime/sprite/slime_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/slime/attack/slime_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.1363,
+   0.0052,
+   0.782,
+   0.9948
+  ],
+  "sbox": [
+   0.0157,
+   0.0113,
+   0.9843,
+   0.9887
+  ]
+ },
+ "res://art/characters/enemies/svormentis/sprite/svormentis_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk0.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk1.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk2.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk3.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk4.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.1471,
+   0.0053,
+   0.8845,
+   0.9947
+  ],
+  "sbox": [
+   0.0041,
+   0.002,
+   0.9959,
+   0.998
+  ]
+ },
+ "res://art/characters/enemies/svormentis/sprite/svormentis_sprite_3.png": {
+  "frames": [
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk0.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk1.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk2.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk3.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk4.png",
+   "res://art/characters/enemies/svormentis/attack/svormentis_sprite_3_atk5.png"
+  ],
+  "ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "box": [
+   0.1426,
+   0.0053,
+   0.8197,
+   0.9947
+  ],
+  "sbox": [
+   0.0045,
+   0.0039,
+   0.9955,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/voodoo/sprite/voodoo_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk0.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk1.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk2.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk3.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk4.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_1_atk5.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.1471,
+   0.0044,
+   0.8004,
+   0.9956
+  ],
+  "sbox": [
+   0.0056,
+   0.0,
+   0.9944,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/voodoo/sprite/voodoo_sprite_3.png": {
+  "frames": [
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk0.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk1.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk2.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk3.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk4.png",
+   "res://art/characters/enemies/voodoo/attack/voodoo_sprite_3_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1215,
+   0.0027,
+   0.9119,
+   0.996
+  ],
+  "sbox": [
+   0.0048,
+   0.0,
+   0.9952,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/ymir/sprite/ymir_sprite_1.png": {
+  "frames": [
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk0.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk1.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk2.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk3.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk4.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_1_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.1387,
+   0.0072,
+   0.7143,
+   0.9952
+  ],
+  "sbox": [
+   0.0059,
+   0.0039,
+   0.9941,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/ymir/sprite/ymir_sprite_3.png": {
+  "frames": [
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk0.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk1.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk2.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk3.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk4.png",
+   "res://art/characters/enemies/ymir/attack/ymir_sprite_3_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.1747,
+   0.0049,
+   0.9221,
+   0.9951
+  ],
+  "sbox": [
+   0.0045,
+   0.0039,
+   0.9955,
+   0.9961
+  ]
+ },
+ "res://art/characters/heroes/cthollia/sprite/cthollia_sprite_evo2.png": {
+  "frames": [
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk0.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk1.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk2.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk3.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk4.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk5.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk6.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_evo2_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0145,
+   0.0891,
+   0.9653,
+   0.9944
+  ],
+  "sbox": [
+   0.0015,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/cthollia/sprite/cthollia_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/cthollia/attack/cthollia_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0293,
+   0.0902,
+   0.9531,
+   0.9945
+  ],
+  "sbox": [
+   0.0454,
+   0.0054,
+   0.9893,
+   0.9951
+  ]
+ },
+ "res://art/characters/heroes/eropatra/sprite/eropatra_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk5.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk6.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_evo1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0071,
+   0.0778,
+   0.9715,
+   0.9968
+  ],
+  "sbox": [
+   0.01,
+   0.0,
+   0.989,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/eropatra/sprite/eropatra_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/eropatra/attack/eropatra_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0337,
+   0.0054,
+   0.8754,
+   0.9946
+  ],
+  "sbox": [
+   0.0,
+   0.0118,
+   1.0,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/eurnipha/sprite/eurnipha_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk5.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk6.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_evo1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0393,
+   0.0035,
+   0.8897,
+   0.9965
+  ],
+  "sbox": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/eurnipha/sprite/eurnipha_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/eurnipha/attack/eurnipha_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0031,
+   0.0054,
+   0.8399,
+   0.9973
+  ],
+  "sbox": [
+   0.0303,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/fidelia/sprite/fidelia_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_evo1_atk4.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.4131,
+   0.0086,
+   0.896,
+   0.9914
+  ],
+  "sbox": [
+   0.0112,
+   0.0108,
+   0.9899,
+   0.9921
+  ]
+ },
+ "res://art/characters/heroes/fidelia/sprite/fidelia_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/fidelia/attack/fidelia_sprite_stage1_atk4.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.2041,
+   0.0539,
+   0.7096,
+   0.9967
+  ],
+  "sbox": [
+   0.0125,
+   0.0102,
+   0.9875,
+   0.9898
+  ]
+ },
+ "res://art/characters/heroes/furu/sprite/furu_sprite_evo2_b.png": {
+  "frames": [
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk0.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk1.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk2.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk3.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk4.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk5.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk6.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_evo2_b_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.117,
+   0.0027,
+   0.641,
+   0.9945
+  ],
+  "sbox": [
+   0.0193,
+   0.0109,
+   0.9807,
+   0.9891
+  ]
+ },
+ "res://art/characters/heroes/furu/sprite/furu_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/furu/attack/furu_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.1732,
+   0.0028,
+   0.7975,
+   0.9958
+  ],
+  "sbox": [
+   0.0152,
+   0.0099,
+   0.9848,
+   0.9901
+  ]
+ },
+ "res://art/characters/heroes/gemora/sprite/gemora_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk5.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk6.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_evo1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0059,
+   0.003,
+   0.9793,
+   0.997
+  ],
+  "sbox": [
+   0.0,
+   0.0,
+   0.9912,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/gemora/sprite/gemora_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0826,
+   0.0059,
+   0.7462,
+   0.9971
+  ],
+  "sbox": [
+   0.0111,
+   0.0103,
+   0.9889,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/gemora/sprite/gemora_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk0.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk1.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk2.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk3.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk4.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk5.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk6.png",
+   "res://art/characters/heroes/gemora/attack/gemora_sprite_stage2_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.0615,
+   0.003,
+   0.7477,
+   0.997
+  ],
+  "sbox": [
+   0.01,
+   0.0098,
+   0.99,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/glytta/sprite/glytta_sprite_evo1_a.png": {
+  "frames": [
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk0.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk1.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk2.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk3.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk4.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk5.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk6.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo1_a_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.1079,
+   0.0612,
+   0.9737,
+   0.9969
+  ],
+  "sbox": [
+   0.0047,
+   0.004,
+   1.0,
+   0.996
+  ]
+ },
+ "res://art/characters/heroes/glytta/sprite/glytta_sprite_evo2.png": {
+  "frames": [
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk0.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk1.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk2.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk3.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk4.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk5.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk6.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_evo2_atk7.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0667,
+   0.0119,
+   0.9417,
+   0.997
+  ],
+  "sbox": [
+   0.0047,
+   0.004,
+   1.0,
+   0.996
+  ]
+ },
+ "res://art/characters/heroes/glytta/sprite/glytta_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/glytta/attack/glytta_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "box": [
+   0.062,
+   0.0681,
+   0.9867,
+   0.9972
+  ],
+  "sbox": [
+   0.0047,
+   0.004,
+   1.0,
+   0.996
+  ]
+ },
+ "res://art/characters/heroes/hyeonxa/sprite/hyeonxa_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_evo1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.002,
+   0.0021,
+   0.9586,
+   0.9979
+  ],
+  "sbox": [
+   0.0103,
+   0.0102,
+   0.9897,
+   0.9888
+  ]
+ },
+ "res://art/characters/heroes/hyeonxa/sprite/hyeonxa_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/hyeonxa/attack/hyeonxa_sprite_stage1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0026,
+   0.0033,
+   0.9557,
+   0.9978
+  ],
+  "sbox": [
+   0.0116,
+   0.0088,
+   0.9884,
+   0.998
+  ]
+ },
+ "res://art/characters/heroes/luby/sprite/luby_sprite_1.png": {
+  "frames": [
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk0.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk1.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk2.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk3.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk4.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.192,
+   0.0029,
+   0.9396,
+   0.9957
+  ],
+  "sbox": [
+   0.0056,
+   0.0039,
+   0.9944,
+   0.9961
+  ]
+ },
+ "res://art/characters/heroes/luby/sprite/luby_sprite_3.png": {
+  "frames": [
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk0.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk1.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk2.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk3.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk4.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_3_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.1701,
+   0.0029,
+   0.8984,
+   0.9971
+  ],
+  "sbox": [
+   0.0047,
+   0.0039,
+   0.9953,
+   0.9961
+  ]
+ },
+ "res://art/characters/heroes/luby/sprite/luby_sprite_4.png": {
+  "frames": [
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk0.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk1.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk2.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk3.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk4.png",
+   "res://art/characters/heroes/luby/attack/luby_sprite_4_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.1576,
+   0.0046,
+   0.9055,
+   0.9932
+  ],
+  "sbox": [
+   0.0048,
+   0.0039,
+   0.9952,
+   0.9961
+  ]
+ },
+ "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0482,
+   0.1875,
+   0.8953,
+   0.9972
+  ],
+  "sbox": [
+   0.0124,
+   0.0086,
+   0.9887,
+   0.9905
+  ]
+ },
+ "res://art/characters/heroes/lumeira/sprite/lumeira_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk5.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk6.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_evo1_atk7.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0844,
+   0.0556,
+   0.8486,
+   0.9942
+  ],
+  "sbox": [
+   0.0104,
+   0.01,
+   0.9896,
+   0.99
+  ]
+ },
+ "res://art/characters/heroes/lumeira/sprite/lumeira_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/lumeira/attack/lumeira_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1138,
+   0.09,
+   0.8378,
+   0.9956
+  ],
+  "sbox": [
+   0.0106,
+   0.0103,
+   0.9894,
+   0.9897
+  ]
+ },
+ "res://art/characters/heroes/micca/sprite/micca_sprite_evo2.png": {
+  "frames": [
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk0.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk1.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk2.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk3.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk4.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk5.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk6.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_evo2_atk7.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0363,
+   0.0665,
+   0.9547,
+   0.9917
+  ],
+  "sbox": [
+   0.0118,
+   0.012,
+   0.9882,
+   0.999
+  ]
+ },
+ "res://art/characters/heroes/micca/sprite/micca_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk5.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk6.png",
+   "res://art/characters/heroes/micca/attack/micca_sprite_stage1_atk7.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0029,
+   0.0732,
+   0.9499,
+   0.9945
+  ],
+  "sbox": [
+   0.01,
+   0.0078,
+   0.989,
+   0.999
+  ]
+ },
+ "res://art/characters/heroes/mora/sprite/mora_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/mora/attack/mora_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_evo1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0333,
+   0.0228,
+   0.7092,
+   0.9969
+  ],
+  "sbox": [
+   0.0,
+   0.002,
+   1.0,
+   0.999
+  ]
+ },
+ "res://art/characters/heroes/mora/sprite/mora_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/mora/attack/mora_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/mora/attack/mora_sprite_stage1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0258,
+   0.0302,
+   0.7038,
+   0.9978
+  ],
+  "sbox": [
+   0.0,
+   0.001,
+   0.9985,
+   1.0
+  ]
+ },
+ "res://art/characters/heroes/rumi/sprite/rumi_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.1256,
+   0.0141,
+   0.9396,
+   0.9972
+  ],
+  "sbox": [
+   0.0113,
+   0.0101,
+   0.9887,
+   0.9889
+  ]
+ },
+ "res://art/characters/heroes/rumi/sprite/rumi_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/rumi/attack/rumi_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0888,
+   0.0097,
+   0.6371,
+   0.9958
+  ],
+  "sbox": [
+   0.0164,
+   0.0119,
+   0.985,
+   0.9901
+  ]
+ },
+ "res://art/characters/heroes/scylla/sprite/scylla_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.2251,
+   0.0084,
+   0.7017,
+   0.9972
+  ],
+  "sbox": [
+   0.0159,
+   0.0111,
+   0.9841,
+   0.9889
+  ]
+ },
+ "res://art/characters/heroes/scylla/sprite/scylla_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/scylla/attack/scylla_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0816,
+   0.0275,
+   0.9074,
+   0.9959
+  ],
+  "sbox": [
+   0.0117,
+   0.0102,
+   0.9894,
+   0.9898
+  ]
+ },
+ "res://art/characters/heroes/shina/sprite/shina_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/shina/attack/shina_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_evo1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.1002,
+   0.002,
+   0.9027,
+   0.997
+  ],
+  "sbox": [
+   0.0118,
+   0.0069,
+   0.9859,
+   0.9901
+  ]
+ },
+ "res://art/characters/heroes/shina/sprite/shina_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/shina/attack/shina_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/shina/attack/shina_sprite_stage1_atk3.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0848,
+   0.002,
+   0.9356,
+   0.997
+  ],
+  "sbox": [
+   0.0116,
+   0.0098,
+   0.9884,
+   0.9911
+  ]
+ },
+ "res://art/characters/heroes/valeria/sprite/valeria_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0543,
+   0.0027,
+   0.8337,
+   0.9959
+  ],
+  "sbox": [
+   0.0055,
+   0.0,
+   1.0,
+   0.9946
+  ]
+ },
+ "res://art/characters/heroes/valeria/sprite/valeria_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/valeria/attack/valeria_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   250,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "box": [
+   0.0233,
+   0.0168,
+   0.8683,
+   0.9954
+  ],
+  "sbox": [
+   0.0053,
+   0.0,
+   0.9947,
+   0.9946
+  ]
+ },
+ "res://art/characters/heroes/xylia/sprite/xylia_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0716,
+   0.0093,
+   0.9007,
+   0.9973
+  ],
+  "sbox": [
+   0.01,
+   0.0039,
+   0.99,
+   0.998
+  ]
+ },
+ "res://art/characters/heroes/xylia/sprite/xylia_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk0.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk1.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk2.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk3.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk4.png",
+   "res://art/characters/heroes/xylia/attack/xylia_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   167,
+   167,
+   167,
+   167,
+   167,
+   167
+  ],
+  "box": [
+   0.0908,
+   0.0027,
+   0.7714,
+   0.9973
+  ],
+  "sbox": [
+   0.0121,
+   0.0098,
+   0.9879,
+   0.9961
+  ]
+ }
+}

@@ -354,8 +354,10 @@ func _place_units() -> void:
 		var uid: int = u["uid"]
 		var v: UnitView = _views.get(uid)
 		if v == null:
-			var tex := DB.boss_sprite(u["id"]) if big else DB.sprite(u["id"], int(u["star"]), int(Game.hero(u["id"]).get("skin", -1)) if u["side"] == 0 else -1)
+			var spath := DB.boss_sprite_path(u["id"]) if big else DB.sprite_path(u["id"], int(u["star"]), int(Game.hero(u["id"]).get("skin", -1)) if u["side"] == 0 else -1)
+			var tex := DB.tex(spath) if spath != "" else DB.art(u["id"], 0)
 			v = UnitView.new(u["id"], u["side"] == 1, tex, sz, u["order"], true, big)
+			v.attack_anim = DB.attack_anim(spath)
 			board.add_child(v)
 			if not u.get("elite", false):
 				v.sprite.material = _unit_light()
@@ -669,6 +671,7 @@ func _play_action(e: Dictionary, group: Array) -> void:
 			var dest_c := dest - _fx_layer.get_global_rect().position + v.size * Vector2(0.5, 0.55)
 			_fx.dash_trail(start_c, dest_c, ec, v.size.x * 0.34)
 			_spawn_dash_ghosts(v, v.global_position, dest, ec)
+			v.play_attack(_atk_dur(v))
 			var tw := v.create_tween()
 			tw.tween_property(v, "global_position", dest, 0.22 / _speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			await _wait(0.22)
@@ -681,6 +684,7 @@ func _play_action(e: Dictionary, group: Array) -> void:
 			_bsfx("slash")
 		else:
 			# ranged attacker / support: recoil/rise + elemental charge ring, then release projectile trail
+			v.play_attack(_atk_dur(v))
 			_bsfx("cast" if aim != "ally_all" else "buff")
 			var step_vec := Vector2(18 * dir, -18) if (atk_range == "melee" and aim == "ally_all") else Vector2(-10 * dir if is_basic else 14 * dir, -12)
 			if atk_range == "melee" and aim == "ally_all":
@@ -786,6 +790,14 @@ func _play_action(e: Dictionary, group: Array) -> void:
 	_enemy_board.highlights = {}
 	_banner.create_tween().tween_property(_banner, "modulate:a", 0.0, 0.15)
 	await _wait(0.12 + (0.15 if dashed else 0.0))
+
+## Length of a unit's animated attack at the current battle speed: the source timing, kept between 0.55 and
+## 1.0 s so the strike frames land around the hit.
+func _atk_dur(v: UnitView) -> float:
+	var total := 0.0
+	for x in v.attack_anim.get("ms", []):
+		total += float(x)
+	return clampf(total / 1000.0, 0.55, 1.0) / maxf(_speed, 1.0)
 
 ## Element + area-shape + attack-trail animation for Basic Attacks and Skills.
 func _skill_fx(u: Dictionary, e: Dictionary, ec: Color, melee: bool) -> void:

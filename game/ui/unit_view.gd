@@ -17,6 +17,11 @@ var arrow: Label
 var statuses: Array = []
 var _shadow: TextureRect
 static var _shadow_cache: Texture2D
+## Attack animation (DB.attack_anim) played by play_attack(); empty = static sprite only.
+var attack_anim: Dictionary = {}
+var _atk_rect: TextureRect
+var _atk_tex: Texture2D
+var _atk_tw: Tween
 
 static func _shadow_tex() -> Texture2D:
 	if _shadow_cache == null:
@@ -270,6 +275,80 @@ func die(edge: Color = Color(1.0, 0.55, 0.2)) -> void:
 	if trail:
 		tw.tween_property(trail, "modulate:a", 0.0, 0.3)
 	tw.chain().tween_property(self, "modulate:a", 0.0, 0.1)
+
+## Plays the unit's animated attack (GIF/APNG frames from the owner, see tools/import_attack_sprites.py) over
+## `dur` seconds in place of the static sprite, lined up with it (frame 0 = idle pose), then shows the sprite again.
+## A child of the sprite, so the dash / scale / rotation tweens and the light shader still apply to it.
+func play_attack(dur: float) -> void:
+	var frames: Array = attack_anim.get("frames", [])
+	if frames.size() < 2 or sprite == null or has_meta("dead"):
+		return
+	stop_attack()
+	var st: Texture2D = sprite.texture
+	var f0: Texture2D = frames[0]
+	if st == null or f0 == null:
+		return
+	var S := sprite.size
+	var ts := st.get_size()
+	var k := minf(S.x / ts.x, S.y / ts.y)
+	var drawn := ts * k
+	var off := (S - drawn) * 0.5
+	var sb: Array = attack_anim.get("sbox", [0, 0, 1, 1])
+	var bb: Array = attack_anim.get("box", [0, 0, 1, 1])
+	var fl := sprite.flip_h
+	var sx0 := 1.0 - float(sb[2]) if fl else float(sb[0])
+	var sx1 := 1.0 - float(sb[0]) if fl else float(sb[2])
+	var r := Rect2(off + Vector2(sx0, float(sb[1])) * drawn, Vector2(sx1 - sx0, float(sb[3]) - float(sb[1])) * drawn)
+	var bx0 := 1.0 - float(bb[2]) if fl else float(bb[0])
+	var bx1 := 1.0 - float(bb[0]) if fl else float(bb[2])
+	var fs := f0.get_size()
+	var bw := maxf((bx1 - bx0) * fs.x, 1.0)
+	var bh := maxf((float(bb[3]) - float(bb[1])) * fs.y, 1.0)
+	var m := minf(r.size.x / bw, r.size.y / bh)
+	var ar := TextureRect.new()
+	ar.texture = f0
+	ar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ar.stretch_mode = TextureRect.STRETCH_SCALE
+	ar.flip_h = fl
+	ar.use_parent_material = true
+	ar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ar.size = fs * m
+	ar.position = Vector2(r.get_center().x - (bx0 + bx1) * 0.5 * fs.x * m, r.end.y - float(bb[3]) * fs.y * m)
+	sprite.add_child(ar)
+	_atk_rect = ar
+	_atk_tex = st
+	sprite.texture = null
+	# frame start times from the source frame lengths, squeezed into dur
+	var ms: Array = attack_anim.get("ms", [])
+	var starts: Array = []
+	var total := 0.0
+	for i in frames.size():
+		starts.append(total)
+		total += float(ms[i]) if i < ms.size() else 120.0
+	_atk_tw = create_tween()
+	_atk_tw.tween_method(func(t: float):
+		if not is_instance_valid(ar):
+			return
+		var at := t * total
+		var idx := 0
+		for i in starts.size():
+			if at >= float(starts[i]):
+				idx = i
+		ar.texture = frames[idx]
+		ar.modulate = sprite.self_modulate, 0.0, 0.999, maxf(dur, 0.05))
+	_atk_tw.tween_callback(stop_attack)
+
+## Ends a running attack animation at once and shows the static sprite again.
+func stop_attack() -> void:
+	if _atk_tw:
+		_atk_tw.kill()
+		_atk_tw = null
+	if is_instance_valid(_atk_rect):
+		_atk_rect.queue_free()
+	_atk_rect = null
+	if _atk_tex != null:
+		sprite.texture = _atk_tex
+		_atk_tex = null
 
 ## Anticipation before an attack: quick crouch (squash) then spring.
 func wind_up(dur: float = 0.12) -> void:

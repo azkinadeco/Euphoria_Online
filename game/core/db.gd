@@ -4673,6 +4673,11 @@ static func warm_battle_art(id: String, ally: bool, boss: bool, skin: int = 0) -
 
 ## Chibi battle sprite. Evolved sprite unlocks at 5★.
 static func sprite(id: String, star: int = 1, skin: int = -1) -> Texture2D:
+	var p := sprite_path(id, star, skin)
+	return tex(p) if p != "" else art(id, 0)
+
+## Path of the battle sprite sprite() shows ("" when the full art stands in).
+static func sprite_path(id: String, star: int = 1, skin: int = -1) -> String:
 	if is_special_skin(id, skin):
 		var s2 := skin == special2_index(id)
 		var sp := str(_entry(id).get("special2_sprite" if s2 else "special_sprite", ""))
@@ -4691,7 +4696,7 @@ static func sprite(id: String, star: int = 1, skin: int = -1) -> Texture2D:
 		elif star >= 5 and spe != "" and has_res(spe):
 			sp = spe
 		if sp != "" and has_res(sp):
-			return tex(sp)
+			return sp
 	var sprites: Array = _entry(id).get("sprites", [])
 	var base_list: Array = []
 	var evo_list: Array = []
@@ -4706,12 +4711,12 @@ static func sprite(id: String, star: int = 1, skin: int = -1) -> Texture2D:
 	base_list.sort()
 	evo_list.sort()
 	if star >= 5 and not evo_list.is_empty():
-		return tex(evo_list[0])
+		return str(evo_list[0])
 	if not base_list.is_empty():
-		return tex(base_list[0])
+		return str(base_list[0])
 	if not evo_list.is_empty():
-		return tex(evo_list[0])
-	return art(id, 0)
+		return str(evo_list[0])
+	return ""
 
 ## A hero's battle sprites in unlock order: the Lv1 form first, then later stage forms, then evolutions
 ## (special-outfit sprites are left out). Used by the Commander avatar picker.
@@ -4740,11 +4745,44 @@ static func sprite_form_star(id: String, form: int) -> int:
 	return 5 if str(l[form]).contains("_evo") else 4
 
 static func boss_sprite(id: String) -> Texture2D:
-	var sprites: Array = _entry(id).get("sprites", [])
-	for s in sprites:
+	var p := boss_sprite_path(id)
+	return tex(p) if p != "" else art(id, 0)
+
+static func boss_sprite_path(id: String) -> String:
+	for s in _entry(id).get("sprites", []):
 		if str(s).contains("_evo") and has_res(str(s)):
-			return tex(str(s))
-	return sprite(id)
+			return str(s)
+	return sprite_path(id)
+
+static var _atk_json: Dictionary = {}
+static var _atk_read := false
+static var _atk_cache: Dictionary = {}
+
+## Attack animation for a battle sprite (data/attack_anims.json, made by tools/import_attack_sprites.py from the
+## owner's GIF/APNG files): {"frames": [Texture2D], "ms": [frame ms], "box": [..], "sbox": [..]}, or {} when the
+## sprite has none or its frames are still downloading (web deferred evolution art) - the static sprite is used then.
+static func attack_anim(sprite_res: String) -> Dictionary:
+	if sprite_res == "":
+		return {}
+	if _atk_cache.has(sprite_res):
+		return _atk_cache[sprite_res]
+	if not _atk_read:
+		_atk_read = true
+		if FileAccess.file_exists("res://data/attack_anims.json"):
+			var m: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/attack_anims.json"))
+			if m is Dictionary:
+				_atk_json = m
+	var e: Dictionary = _atk_json.get(sprite_res, {})
+	if e.is_empty() or waiting(sprite_res):
+		return {}
+	var frames: Array = []
+	for f in e.get("frames", []):
+		if waiting(str(f)) or not ResourceLoader.exists(str(f)):
+			return {}   # not cached: try again once the pack is in
+		frames.append(tex(str(f)))
+	var out := {"frames": frames, "ms": e.get("ms", []), "box": e.get("box", [0, 0, 1, 1]), "sbox": e.get("sbox", [0, 0, 1, 1])}
+	_atk_cache[sprite_res] = out
+	return out
 
 # ----------------------------------------------------------------- hero info
 
