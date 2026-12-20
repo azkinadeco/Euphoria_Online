@@ -53,6 +53,18 @@ FOLDERS = {
     "enemy/New Enemy 4 november part2 /Skelinch": ["skelinch"],
     "enemy/New Enemy 4 november part2 /Scomantis": ["scomantis"],
     "enemy/New Enemuy Update 8 Nov/Octra": ["octra"],
+    # 15 Nov enemies + 7 Dec enemies (attack files added 20-21 Dec 2026)
+    "enemy/New Enemy Update 15 nov /Amatera": ["amatera"], "enemy/New Enemy Update 15 nov /Anthis": ["anthis"],
+    "enemy/New Enemy Update 15 nov /Cleara": ["cleara"], "enemy/New Enemy Update 15 nov /Code Zero": ["code_zero"],
+    "enemy/New Enemy Update 15 nov /Cow Girl": ["cow_girl"], "enemy/New Enemy Update 15 nov /Graeae": ["graeae"],
+    "enemy/New Enemy Update 15 nov /Kurenai": ["kurenai"], "enemy/New Enemy Update 15 nov /Lamia": ["lamia"],
+    "enemy/New Enemy Update 15 nov /Lolth": ["lolth"], "enemy/New Enemy Update 15 nov /Nagini": ["nagini"],
+    "enemy/New Enemy Update 15 nov /Nox": ["nox"], "enemy/New Enemy Update 15 nov /Octavia-Vex": ["octavia"],
+    "enemy/New Enemy Update 15 nov /Rin": ["rin"], "enemy/New Enemy Update 15 nov /Roza Sha": ["roza"],
+    "enemy/New Enemy Update 15 nov /Selene": ["selene"], "enemy/New Enemy Update 15 nov /Veyr-Nok": ["veyr_nok"],
+    "enemy/New Enemy Update 15 nov /Xa'niyus": ["xaniyus"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Aeko": ["aeko"], "enemy/ENEMY UPDATE 7 DESEMBER/Bona": ["bona"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Dra": ["dra"], "enemy/ENEMY UPDATE 7 DESEMBER/Gilda": ["gilda"],
 }
 
 
