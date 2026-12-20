@@ -1,7 +1,8 @@
 extends Node
 ## Background download of the deferred art packs (web build only; see tools/make_art_packs.py).
 ##
-## The main download leaves evolution art out. After boot this node fetches the small packs one at a time
+## The main download leaves evolution art, the full-size art of heroes outside the starter team (a small
+## preview in art/_lo stands in), attack animations, hero backdrops and voices out. After boot this node fetches the small packs one at a time
 ## (packs with heroes the player owns first), keeps them in user:// (IndexedDB on the web, so the next visit
 ## does not download again) and mounts them with ProjectSettings.load_resource_pack. Until a pack is mounted,
 ## DB.tex() shows the Lv1 form (DB.waiting / DB.stand_in).
@@ -49,11 +50,16 @@ func _ready() -> void:
 	_cleanup_old(str(m["v"]))
 	started_ms = Time.get_ticks_msec()
 	var owned: Dictionary = Game.s.get("heroes", {})
+	# order: the player's own heroes first (art, then attack frames, then voices), then everyone else's
+	var rank := func(i: int) -> int:
+		var k := ["art", "attack", "voice"].find(str(_packs[i].get("kind", "art")))
+		var own := (_packs[i]["ids"] as Array).any(func(h): return owned.has(h))
+		return maxi(k, 0) + (0 if own else 3)
 	var order: Array = range(_packs.size())
 	order.sort_custom(func(a, b):
-		var oa := (_packs[a]["ids"] as Array).any(func(i): return owned.has(i))
-		var ob := (_packs[b]["ids"] as Array).any(func(i): return owned.has(i))
-		return oa and not ob if oa != ob else a < b)
+		var ra: int = rank.call(a)
+		var rb: int = rank.call(b)
+		return ra < rb if ra != rb else a < b)
 	for i in order:
 		if _mount_cached(i):
 			continue

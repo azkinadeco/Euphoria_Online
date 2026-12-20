@@ -3496,8 +3496,9 @@ static func tex(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path]
 	if waiting(path):
-		# deferred web art that has not been downloaded yet: show the Lv1 form (not cached under this path)
-		return tex(stand_in(path))
+		# deferred web art that has not been downloaded yet: show a stand-in (not cached under this path)
+		_want(path)
+		return _stand_in_tex(path)
 	var t: Texture2D = null
 	if ResourceLoader.exists(path):
 		t = load(path) as Texture2D
@@ -3538,25 +3539,71 @@ static func waiting(path: String) -> bool:
 	return not ResourceLoader.exists(path)
 static var _fake_ms := -1
 
-## The Lv1 form shown in place of art that is still downloading (same folder, <name>_char_stage1 / _sprite_stage1).
+## Small preview of deferred base art (tools/make_art_packs.py writes art/_lo/<original path>, compiled into the
+## main pck). Shown only while the full-size art downloads; the real art replaces it, nothing is downgraded.
+const LO_DIR := "res://art/_lo/"
+
+## What to show in place of art that is still downloading: its small preview (art/_lo), else the Lv1 form
+## (same folder, <name>_char_stage1 / _sprite_stage1). The Lv1 form may itself be downloading (tex() then
+## shows that one's preview).
 static func stand_in(path: String) -> String:
+	var lo := LO_DIR + path.trim_prefix("res://")
+	if ResourceLoader.exists(lo):
+		return lo
 	var dir := path.get_base_dir()
 	var m := RegEx.create_from_string("^(.*_(char|sprite))_(evo\\d+|stage[2-9])").search(path.get_file())
 	if m:
 		var p := "%s/%s_stage1.png" % [dir, m.get_string(1)]
-		if ResourceLoader.exists(p):
+		if has_res(p):
 			return p
 	for f in DirAccess.get_files_at(dir):
-		var q := "%s/%s" % [dir, f.trim_suffix(".import")]
-		if q.contains("stage1") and ResourceLoader.exists(q):
+		var q := "%s/%s" % [dir, f.trim_suffix(".import").trim_suffix(".remap")]
+		if q != path and q.contains("stage1") and has_res(q):
 			return q
 	return ""
+
+## Stand-in texture for `path`. A preview is wrapped so it reports the real art's resource_path: face crops,
+## rigs and depth maps (all keyed by path, in 0..1 units) then frame it exactly like the full-size art.
+static var _stand_cache: Dictionary = {}
+static func _stand_in_tex(path: String) -> Texture2D:
+	if _stand_cache.has(path):
+		return _stand_cache[path]
+	var sp := stand_in(path)
+	if sp == "" or sp == path:
+		return null
+	var t := tex(sp)
+	if t != null and sp.begins_with(LO_DIR):
+		var at := AtlasTexture.new()
+		at.atlas = t
+		at.region = Rect2(Vector2.ZERO, t.get_size())
+		at.set_path_cache(path)   # not registered in the resource cache: load(path) still gets the real file
+		t = at
+	_stand_cache[path] = t
+	return t
+
+## Ask the downloader (core/art_pack.gd) to fetch this file's pack next. Once per path.
+static var _wanted: Dictionary = {}
+static func _want(path: String) -> void:
+	if _wanted.has(path):
+		return
+	_wanted[path] = true
+	var ml := Engine.get_main_loop() as SceneTree
+	var g: Node = ml.root.get_node_or_null("Game") if ml else null
+	var ap: Variant = g.get("art_pack") if g else null
+	if ap is Node and is_instance_valid(ap) and (ap as Node).has_method("want"):
+		(ap as Node).call("want", path)
 
 ## A pack arrived: forget the stand-ins so the real art is used from now on.
 static func deferred_loaded(files: Array) -> void:
 	for f in files:
 		_tex_cache.erase(str(f))
+		_stand_cache.erase(str(f))
+		_wanted.erase(str(f))
 		bust_forget(str(f))
+	# face / bust crops were cut from the stand-in: cut them again from the real art
+	for k in _tex_cache.keys():
+		if str(k).begins_with("face:") or str(k).begins_with("bust:"):
+			_tex_cache.erase(k)
 
 static func icon(name: String) -> Texture2D:
 	return tex("res://art/icons/%s.png" % name)

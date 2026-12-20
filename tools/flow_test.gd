@@ -2108,10 +2108,17 @@ func _run() -> void:
 	if not df.is_empty():
 		var df_bad: Array = []
 		for p2 in df.keys():
+			if not str(p2).contains("/art/characters/") or str(p2).contains("/attack/"):
+				continue   # voice / backdrops / attack frames: the game just goes without them until they arrive
+			# the stand-in chain must end in a file that is in the main pck (a preview or a Lv1 form)
 			var sti := DB.stand_in(str(p2))
-			if str(p2).contains("/art/characters/") and (sti == "" or not ResourceLoader.exists(sti)):
+			for _d in 3:
+				if not df.has(sti):
+					break
+				sti = DB.stand_in(sti)
+			if sti == "" or df.has(sti) or not ResourceLoader.exists(sti):
 				df_bad.append(p2)
-		check(df_bad.is_empty(), "every deferred art has a Lv1 stand-in (%d missing: %s)" % [df_bad.size(), str(df_bad.slice(0, 3))])
+		check(df_bad.is_empty(), "every deferred art has a stand-in in the main pck (%d missing: %s)" % [df_bad.size(), str(df_bad.slice(0, 3))])
 		check(not DB.waiting(str(df.keys()[0])), "from source nothing is waiting (all art present)")
 		check(DB.has_res(str(df.keys()[0])), "deferred art counts as present")
 	check(DB.stand_in("res://art/characters/heroes/shina/char/shina_char_evo2.png").ends_with("shina_char_stage1.png"), "evo stand-in = stage1 art")
