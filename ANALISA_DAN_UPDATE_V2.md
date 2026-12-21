@@ -1262,6 +1262,11 @@ tools/
 - **2.5D untuk semua art ber-rig** (`char_rig.gdshader` + `char_rig.gd`): putaran kartu mengikuti pointer/orbit idle, parallax dari depth map (`art/depth`), cahaya kunci, cahaya tepi dan bayangan jatuh. Sebelumnya art ber-rig tidak mendapat lapisan depth sama sekali. `LiveRig.backdrop` juga bekerja untuk art ber-rig.
 - Flow test: bagian "[15 Nov enemies]"; cek rig musuh kini lewat `DB.char_rig` (rig tangan di db.gd atau JSON).
 
+## 3o. Batch 328 (21 Des 2026): attack GIF sisa set 7 Desember + sprite Tenchu
+- 12 musuh 7 Des (Liewom, Orbis Bunny, Pixie, SL-013, Snuki, Sol, Tenchu, Undying, Vaelith Nova, Vespera, Wyrm, Yvar) ditambahkan ke `FOLDERS` di `tools/import_attack_sprites.py`; `data/attack_anims.json` 129 → 160 animasi. Pasangan dicek visual.
+- Tenchu: sumber punya 3 sprite battle (1, 2, evo) tapi game hanya punya 2 dan `tenchu_sprite_evo1.png` sebenarnya sprite 2. Diperbaiki: file itu jadi `tenchu_sprite_stage2.png`, sprite evo asli ditambahkan sebagai `tenchu_sprite_evo1.png` (512 px), `sprites` di character_database diperbarui.
+- Peringatan importer yang sudah ada sejak sebelumnya (bukan dari update ini): Lucidria `gada_sprite_evo_attack.gif` dan Liza Morph `lili_char_evo_attack.gif` tidak punya sprite pasangan.
+
 ## 3n. Batch 327 (21 Des 2026): attack GIF 21 musuh lagi
 - File `sprite attack` baru dari owner: 17 musuh 15 Nov (Amatera, Anthis, Cleara, Code Zero, Cow Girl, Graeae, Kurenai, Lamia, Lolth, Nagini, Nox, Octavia-Vex, Rin, Roza Sha, Selene, Veyr-Nok, Xa'niyus) dan 4 musuh 7 Des (Aeko, Bona, Dra, Gilda). Folder ditambahkan ke `FOLDERS` di `tools/import_attack_sprites.py`; pasangan sprite dicocokkan otomatis dari pose idle (dicek visual, semua benar). `data/attack_anims.json`: 65 → 129 animasi. Kesejajaran dicek dengan `tools/attack_anim_preview.gd`.
 - Semua `.import` frame attack baru + 338 art karakter lama yang masih lossless disetel lossy 0,85 (size_limit 512 sprite/attack, 1200 art) → `check_refs.py` lulus lagi. Catatan: importer membuat `.import` default lossless; setelah impor selalu cek `grep -rl "^compress/mode=0" art/characters --include=*.import`.

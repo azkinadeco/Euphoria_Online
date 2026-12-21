@@ -65,6 +65,19 @@ FOLDERS = {
     "enemy/New Enemy Update 15 nov /Xa'niyus": ["xaniyus"],
     "enemy/ENEMY UPDATE 7 DESEMBER/Aeko": ["aeko"], "enemy/ENEMY UPDATE 7 DESEMBER/Bona": ["bona"],
     "enemy/ENEMY UPDATE 7 DESEMBER/Dra": ["dra"], "enemy/ENEMY UPDATE 7 DESEMBER/Gilda": ["gilda"],
+    # rest of the 7 Dec set (attack files added 21 Dec 2026)
+    "enemy/ENEMY UPDATE 7 DESEMBER/Liewom": ["liewom"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Orbis Bunny": ["orbis_bunny"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Pixie": ["pixie"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/SL-013": ["sl_013"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Snuki": ["snuki"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Sol": ["sol"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Tenchu": ["tenchu"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Undying": ["undying"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Vaelith Nova": ["vaelith_nova"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Vespera": ["vespera"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Wyrm": ["wyrm"],
+    "enemy/ENEMY UPDATE 7 DESEMBER/Yvar": ["yvar"],
 }
 
 

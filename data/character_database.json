@@ -1263,6 +1263,7 @@
    "portrait": "res://art/characters/enemies/tenchu/char/tenchu_char_stage1.png",
    "sprites": [
     "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_stage1.png",
+    "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_stage2.png",
     "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_evo1.png"
    ],
    "title": "BLOODMOON TENGU BLADE"

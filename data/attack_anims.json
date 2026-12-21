@@ -1281,6 +1281,66 @@
    0.9961
   ]
  },
+ "res://art/characters/enemies/liewom/sprite/liewom_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1786,
+   0.0047,
+   0.9895,
+   0.9953
+  ],
+  "sbox": [
+   0.0042,
+   0.0039,
+   0.9958,
+   0.9941
+  ]
+ },
+ "res://art/characters/enemies/liewom/sprite/liewom_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/liewom/attack/liewom_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1284,
+   0.0046,
+   0.9853,
+   0.9931
+  ],
+  "sbox": [
+   0.0041,
+   0.0039,
+   0.9959,
+   0.9961
+  ]
+ },
  "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_1.png": {
   "frames": [
    "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_1_atk0.png",
@@ -1645,6 +1705,156 @@
    0.0039,
    0.9956,
    0.998
+  ]
+ },
+ "res://art/characters/enemies/orbis_bunny/sprite/orbis_bunny_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1726,
+   0.1495,
+   0.9432,
+   0.9974
+  ],
+  "sbox": [
+   0.0039,
+   0.0041,
+   0.9961,
+   0.9959
+  ]
+ },
+ "res://art/characters/enemies/orbis_bunny/sprite/orbis_bunny_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0042,
+   0.0046,
+   0.9156,
+   0.9954
+  ],
+  "sbox": [
+   0.0039,
+   0.0039,
+   0.9961,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/orbis_bunny/sprite/orbis_bunny_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/orbis_bunny/attack/orbis_bunny_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1916,
+   0.0581,
+   0.9684,
+   0.9953
+  ],
+  "sbox": [
+   0.0043,
+   0.0039,
+   0.9957,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/pixie/sprite/pixie_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0538,
+   0.0063,
+   0.9634,
+   0.9958
+  ],
+  "sbox": [
+   0.0043,
+   0.0039,
+   0.9957,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/pixie/sprite/pixie_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/pixie/attack/pixie_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0042,
+   0.0063,
+   0.9937,
+   0.9958
+  ],
+  "sbox": [
+   0.0039,
+   0.0039,
+   0.9961,
+   0.9961
   ]
  },
  "res://art/characters/enemies/rin/sprite/rin_sprite_1.png": {
@@ -2095,6 +2305,36 @@
    0.9961
   ]
  },
+ "res://art/characters/enemies/sl_013/sprite/sl_013_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/sl_013/attack/sl_013_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1049,
+   0.0042,
+   0.7666,
+   0.9958
+  ],
+  "sbox": [
+   0.006,
+   0.0039,
+   0.994,
+   0.9961
+  ]
+ },
  "res://art/characters/enemies/slarkoi/sprite/slarkoi_sprite_evo1.png": {
   "frames": [
    "res://art/characters/enemies/slarkoi/attack/slarkoi_sprite_evo1_atk0.png",
@@ -2185,6 +2425,156 @@
    0.9887
   ]
  },
+ "res://art/characters/enemies/snuki/sprite/snuki_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0546,
+   0.0864,
+   0.9496,
+   0.9957
+  ],
+  "sbox": [
+   0.0039,
+   0.004,
+   0.9961,
+   0.996
+  ]
+ },
+ "res://art/characters/enemies/snuki/sprite/snuki_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0759,
+   0.005,
+   0.8523,
+   0.995
+  ],
+  "sbox": [
+   0.0042,
+   0.0039,
+   0.9958,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/snuki/sprite/snuki_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/snuki/attack/snuki_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1053,
+   0.037,
+   0.9263,
+   0.9951
+  ],
+  "sbox": [
+   0.0039,
+   0.0059,
+   0.9961,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/sol/sprite/sol_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0063,
+   0.0044,
+   0.9034,
+   0.9934
+  ],
+  "sbox": [
+   0.0041,
+   0.0,
+   1.0,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/sol/sprite/sol_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/sol/attack/sol_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0044,
+   0.0072,
+   0.86,
+   0.9952
+  ],
+  "sbox": [
+   0.0041,
+   0.0039,
+   0.9959,
+   0.9961
+  ]
+ },
  "res://art/characters/enemies/svormentis/sprite/svormentis_sprite_1.png": {
   "frames": [
    "res://art/characters/enemies/svormentis/attack/svormentis_sprite_1_atk0.png",
@@ -2242,6 +2632,366 @@
    0.0045,
    0.0039,
    0.9955,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.2365,
+   0.0024,
+   0.8798,
+   0.9976
+  ],
+  "sbox": [
+   0.006,
+   0.0039,
+   0.994,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1684,
+   0.0026,
+   0.7408,
+   0.9974
+  ],
+  "sbox": [
+   0.0069,
+   0.0039,
+   0.9931,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/tenchu/sprite/tenchu_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/tenchu/attack/tenchu_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.2195,
+   0.0027,
+   0.774,
+   0.996
+  ],
+  "sbox": [
+   0.0068,
+   0.0039,
+   0.9897,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/undying/sprite/undying_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0924,
+   0.0069,
+   0.8424,
+   0.9954
+  ],
+  "sbox": [
+   0.0047,
+   0.0039,
+   0.9953,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/undying/sprite/undying_sprite_evo2.png": {
+  "frames": [
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk0.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk1.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk2.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk3.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk4.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_evo2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0651,
+   0.0045,
+   0.855,
+   0.9933
+  ],
+  "sbox": [
+   0.0046,
+   0.0039,
+   0.9954,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/undying/sprite/undying_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0421,
+   0.0126,
+   0.7561,
+   0.9958
+  ],
+  "sbox": [
+   0.0056,
+   0.0039,
+   0.9944,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/undying/sprite/undying_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/undying/attack/undying_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0189,
+   0.0045,
+   0.7811,
+   0.9933
+  ],
+  "sbox": [
+   0.0048,
+   0.0039,
+   0.9952,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/vaelith_nova/sprite/vaelith_nova_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0316,
+   0.0485,
+   0.8758,
+   0.9956
+  ],
+  "sbox": [
+   0.0042,
+   0.0039,
+   0.9958,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/vaelith_nova/sprite/vaelith_nova_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0737,
+   0.0048,
+   0.8842,
+   0.9952
+  ],
+  "sbox": [
+   0.0042,
+   0.0039,
+   0.9958,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/vaelith_nova/sprite/vaelith_nova_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/vaelith_nova/attack/vaelith_nova_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0232,
+   0.1206,
+   0.8017,
+   0.9953
+  ],
+  "sbox": [
+   0.0059,
+   0.0059,
+   0.9941,
+   0.9941
+  ]
+ },
+ "res://art/characters/enemies/vespera/sprite/vespera_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1131,
+   0.0024,
+   0.9479,
+   0.9963
+  ],
+  "sbox": [
+   0.0042,
+   0.0059,
+   0.9958,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/vespera/sprite/vespera_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/vespera/attack/vespera_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.2186,
+   0.0025,
+   0.8579,
+   0.9975
+  ],
+  "sbox": [
+   0.0053,
+   0.0039,
+   0.9947,
    0.9961
   ]
  },
@@ -2410,6 +3160,96 @@
    0.0048,
    0.0,
    0.9952,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/wyrm/sprite/wyrm_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.166,
+   0.005,
+   0.8655,
+   0.9925
+  ],
+  "sbox": [
+   0.0047,
+   0.0039,
+   0.9953,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/wyrm/sprite/wyrm_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1071,
+   0.016,
+   0.8803,
+   0.9954
+  ],
+  "sbox": [
+   0.0046,
+   0.0039,
+   0.9954,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/wyrm/sprite/wyrm_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/wyrm/attack/wyrm_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0483,
+   0.0044,
+   0.8824,
+   0.9956
+  ],
+  "sbox": [
+   0.0044,
+   0.0039,
+   0.9956,
    0.9961
   ]
  },
@@ -2590,6 +3430,96 @@
    0.0045,
    0.0039,
    0.9955,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/yvar/sprite/yvar_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1667,
+   0.0251,
+   0.7649,
+   0.9975
+  ],
+  "sbox": [
+   0.0057,
+   0.0039,
+   0.9943,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/yvar/sprite/yvar_sprite_stage1.png": {
+  "frames": [
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk0.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk1.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk2.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk3.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk4.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.2777,
+   0.0025,
+   0.9048,
+   0.9975
+  ],
+  "sbox": [
+   0.0065,
+   0.0039,
+   0.9935,
+   0.9961
+  ]
+ },
+ "res://art/characters/enemies/yvar/sprite/yvar_sprite_stage2.png": {
+  "frames": [
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk0.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk1.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk2.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk3.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk4.png",
+   "res://art/characters/enemies/yvar/attack/yvar_sprite_stage2_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0995,
+   0.0025,
+   0.8697,
+   0.9975
+  ],
+  "sbox": [
+   0.0049,
+   0.0039,
+   0.9951,
    0.9961
   ]
  },
