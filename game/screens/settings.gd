@@ -168,6 +168,11 @@ func _data(parent: Control) -> void:
 	var warn := UI.styled_panel(Color(0.3, 0.2, 0.05, 0.5), Color("#ffcf5a", 0.5), 10, 1, 10)
 	warn.add_child(UI.wrap_label("Progress is saved on this device. Browsers (especially Safari on iPhone) may delete it if you don't play for a while — keep a BACKUP CODE somewhere safe.", 12, Color("#ffe3a0")))
 	v.add_child(warn)
+	if _ios_safari_tab():
+		# opened from the Home Screen icon the game runs full screen, and Safari is far less eager to wipe its storage
+		var ins := UI.styled_panel(Color(0.05, 0.12, 0.2, 0.6), Color("#7fc8ff", 0.55), 10, 1, 10)
+		ins.add_child(UI.wrap_label("iPhone tip: tap Share ⬆ in Safari → \"Add to Home Screen\", then always open Euphoria from that icon. Full screen, no Safari bars, and your save is kept more safely.", 13, Color("#cfe9ff")))
+		v.add_child(ins)
 	var eb := UI.button("BACKUP CODE", _export_save, "GoldButton", Vector2(0, 46))
 	v.add_child(eb)
 	v.add_child(UI.button("RESTORE FROM CODE", _import_save, "", Vector2(0, 42)))
@@ -199,6 +204,13 @@ func _data(parent: Control) -> void:
 		var hd := UI.button("HD ART  %d / %d  •  DOWNLOAD" % [pr.x, pr.y] if pr.x < pr.y else "HD ART  ready", main.show_art_download, "GoldButton" if pr.x < pr.y else "", Vector2(0, 40))
 		hd.tooltip_text = "Evolved and later-stage hero art downloads while you play. Until then those forms show the Lv.1 art."
 		v.add_child(hd)
+
+## Web on an iPhone / iPad in a normal Safari tab (not opened from a Home Screen icon).
+func _ios_safari_tab() -> bool:
+	if not OS.has_feature("web"):
+		return false
+	var r = JavaScriptBridge.eval("(function(){var ua=navigator.userAgent;var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var sa=navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);return ios&&!sa;})()", true)
+	return r == true
 
 ## Playtest log card: what is recorded, and the buttons a tester uses to send it (core/telemetry.gd).
 func _playtest(parent: Control) -> void:

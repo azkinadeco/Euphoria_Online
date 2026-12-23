@@ -184,9 +184,94 @@ func build() -> void:
 		_open_profile.call_deferred()   # avatar picker: back on the AVATAR tab after the header avatar changed
 	if not params.get("intro", false):
 		var hid0: String = Game.s["lobby_hero"]
+		var tl := _time_greeting()
 		get_tree().create_timer(0.4).timeout.connect(func():
 			if is_inside_tree():
-				_say(Game.enemy_lobby_voice(_enemy, Game.is_tamed(_enemy)) if _enemy != "" else Game.voice(hid0, "greet")))
+				# first visit in a new part of the day: a line about the time (the lighting already follows the clock)
+				_say(tl if tl != "" else (Game.enemy_lobby_voice(_enemy, Game.is_tamed(_enemy)) if _enemy != "" else Game.voice(hid0, "greet"))))
+
+## Web build, first sessions: a small "HD art" pill with a progress bar while the art packs download in the
+## background (they use mobile data, and art shows its Lv.1 stand-in until then). Tap = download details.
+## Gone once everything is in; null when there is nothing to download (native builds, finished).
+func _download_pill() -> Control:
+	var ap = Game.art_pack
+	if not is_instance_valid(ap) or ap.progress().y == 0 or ap.progress().x >= ap.progress().y:
+		return null
+	var pill := UI.styled_panel(Color(0.05, 0.03, 0.1, 0.78), Color("#ffcf5a", 0.55), 20, 1, 6)
+	pill.custom_minimum_size = Vector2(112, 0)
+	pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pill.tooltip_text = "HD art is downloading in the background. Tap for details."
+	var v := UI.vbox(2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := UI.label("", 13, Color("#ffe3a0"), 2)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	var bar := UI.bar(0, 1, "GoldBar", 5)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(bar)
+	pill.add_child(v)
+	var upd := func():
+		if not is_instance_valid(ap):
+			return
+		var pr: Vector2i = ap.progress()
+		if pr.x >= pr.y:
+			# finished: say so briefly, then fade out
+			l.text = "HD ART READY"
+			bar.max_value = 1
+			bar.value = 1
+			var tw := pill.create_tween()
+			tw.tween_interval(2.0)
+			tw.tween_property(pill, "modulate:a", 0.0, 0.5)
+			tw.tween_callback(pill.queue_free)
+			return
+		l.text = "HD ART  %d%%" % int(100.0 * pr.x / maxf(1.0, pr.y))
+		bar.max_value = pr.y
+		bar.value = pr.x
+	upd.call()
+	var tm := Timer.new()
+	tm.wait_time = 1.0
+	tm.autostart = true
+	pill.add_child(tm)
+	tm.timeout.connect(func():
+		upd.call()
+		if is_instance_valid(ap) and ap.progress().x >= ap.progress().y:
+			tm.stop())
+	pill.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			main.show_art_download())
+	return pill
+
+## A line for the part of the day, once per part per day (morning / afternoon / evening / night, device
+## clock). Empty when she already said it, or when an enemy secretary is on duty (she has her own lines).
+const TIME_LINES := {
+	"morning": ["Good morning, Commander. Did you sleep at all?", "Morning already? Then let's make today count.", "You're up early... I like that."],
+	"day": ["Lunch break? Stay a little, the battles can wait.", "The sun is high. Perfect weather for a stage or two.", "Busy day, Commander? I'll keep you company."],
+	"evening": ["The sky is turning orange... it's pretty, isn't it?", "Evening, Commander. One more battle before dinner?", "You came back. The day felt long without you."],
+	"night": ["It's late, Commander. Don't stay up too long for me.", "The stars are out. Quiet nights like this are nice.", "Still awake? ...Then I'll stay awake too."],
+}
+
+func _time_greeting() -> String:
+	if _enemy != "":
+		return ""
+	var dt := Time.get_datetime_dict_from_system()
+	var hr := int(dt["hour"])
+	if OS.get_environment("LOBBY_HOUR") != "":
+		hr = int(OS.get_environment("LOBBY_HOUR"))
+	var part := "night"
+	if hr >= 5 and hr < 11:
+		part = "morning"
+	elif hr >= 11 and hr < 16:
+		part = "day"
+	elif hr >= 16 and hr < 19:
+		part = "evening"
+	var key := "%04d%02d%02d_%s" % [int(dt["year"]), int(dt["month"]), int(dt["day"]), part]
+	if str(Game.s.get("time_greet", "")) == key:
+		return ""
+	Game.s["time_greet"] = key
+	var lines: Array = TIME_LINES[part]
+	return str(lines[randi() % lines.size()])
 
 func _build_top_bar() -> void:
 	var hid: String = Game.s["lobby_hero"]
@@ -237,6 +322,10 @@ func _build_top_bar() -> void:
 	chips.offset_right = -14
 	chips.offset_top = 14
 	chips.alignment = BoxContainer.ALIGNMENT_END
+	chips.offset_left = -720
+	var dl := _download_pill()
+	if dl:
+		chips.add_child(dl)
 	chips.add_child(_chip("gold"))
 	chips.add_child(_chip("gems"))
 	chips.add_child(_chip("energy"))

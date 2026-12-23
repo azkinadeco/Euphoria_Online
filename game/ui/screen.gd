@@ -12,6 +12,17 @@ var _hdr_title: Label
 var _hdr_icon: Control
 var _hdr_nav: Array = []
 var _hdr_level := 0
+## Mode accent (see ACCENT): tints the header rule, the title outline, a soft wash at the top of the screen
+## and the frames of this screen's panels, so each mode has its own mood. Core screens keep plain gold.
+var accent := Color(0, 0, 0, 0)
+const ACCENT := {
+	"ARENA": Color("#ffab4a"), "TOWER OF TRIALS": Color("#b98cff"), "KITCHEN": Color("#ff9a5a"), "GARDEN": Color("#86e08a"),
+	"GUILD HALL": Color("#78aaff"), "GUILD": Color("#78aaff"), "GUILD BASE": Color("#78aaff"), "STARLIGHT RIFT": Color("#6fd2ff"), "WORLD BOSS": Color("#52d6c4"), "BOSS HUNT": Color("#9d8cff"),
+	"DAILY DUNGEON": Color("#ffcc66"), "FORGE": Color("#ff7440"), "DISMANTLE": Color("#ff7440"), "FESTIVAL": Color("#94d8ff"),
+	"PRIVATE ROOM": Color("#ff8cc6"), "DATE": Color("#ff8cc6"), "HEART CATCH": Color("#ff8cc6"), "MESSENGER": Color("#ff8cc6"),
+	"PHOTO STUDIO": Color("#ffa6d8"), "WARDROBE": Color("#ff9fd0"), "EXPEDITION": Color("#a6dc72"), "BESTIARY": Color("#d0706a"),
+	"FRIENDS": Color("#ff9db6"), "TRAINING GROUND": Color("#ffb070"), "EVENT": Color("#ffd36b"), "SEASON PASS": Color("#ffd36b"),
+}
 
 func build() -> void:
 	pass
@@ -177,6 +188,8 @@ func header(title: String, chips: Array = ["gold", "gems", "energy"]) -> HBoxCon
 		it.tween_property(hi, "modulate", Color(1.25, 1.2, 1.0), 1.2).set_trans(Tween.TRANS_SINE)
 		it.tween_property(hi, "modulate", Color.WHITE, 1.2).set_trans(Tween.TRANS_SINE)
 	var t := UI.label(title, 26, UI.GOLD, 6)
+	if ACCENT.has(title):
+		_set_accent(ACCENT[title], line, t)
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	t.size_flags_vertical = Control.SIZE_FILL
 	bar.add_child(t)
@@ -188,6 +201,55 @@ func header(title: String, chips: Array = ["gold", "gems", "energy"]) -> HBoxCon
 	if not Game.reduce_fx():
 		_header_intro(t, line, bar)
 	return bar
+
+func _set_accent(col: Color, line: ColorRect, title: Label) -> void:
+	accent = col
+	line.color = Color(col, 0.75)
+	title.add_theme_color_override("font_outline_color", col.darkened(0.72))
+	# soft wash of the mode colour from the top edge, under the header and over the backdrop
+	var g := Gradient.new()
+	g.set_color(0, Color(col, 0.34))
+	g.set_color(1, Color(col, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 4
+	gt.height = 64
+	var wash := TextureRect.new()
+	wash.texture = gt
+	wash.stretch_mode = TextureRect.STRETCH_SCALE
+	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wash.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	wash.offset_bottom = 300
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wash)
+	# just under the header bar (above the dark ribbon), so the tint reaches the title strip
+	if _hdr_bar and _hdr_bar.get_parent() == self:
+		move_child(wash, _hdr_bar.get_index())
+	# panel frames: now and whenever the screen re-renders its content
+	_tint_panels(self)
+	get_tree().node_added.connect(_on_node_added)
+
+func _on_node_added(n: Node) -> void:
+	if n is PanelContainer and is_ancestor_of(n):
+		_tint_panel.call_deferred(n)
+
+func _tint_panels(n: Node) -> void:
+	for c in n.get_children():
+		if c is PanelContainer:
+			_tint_panel(c)
+		_tint_panels(c)
+
+## Only the shared frames (theme panel, the ornate gold texture): panels drawn in a colour of their own
+## (rarity, element, speech bubbles) keep it. self_modulate tints the frame, never the content.
+func _tint_panel(p: Node) -> void:
+	if not is_instance_valid(p) or not (p is PanelContainer):
+		return
+	var pc := p as PanelContainer
+	if pc.has_theme_stylebox_override("panel") and not (pc.get_theme_stylebox("panel") is StyleBoxTexture):
+		return
+	pc.self_modulate = Color.WHITE.lerp(accent.lightened(0.1), 0.55)
 
 ## One-shot header entrance: title pops in, gold rule grows from the centre, chips drop in one by one.
 func _header_intro(title: Label, line: ColorRect, bar: HBoxContainer) -> void:

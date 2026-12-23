@@ -222,6 +222,32 @@ func _render_well() -> void:
 		v.add_child(_center(UI.tex_rect(DB.icon("item_forge_ember"), Vector2(150, 150))))
 		v.add_child(_center(UI.label("THE FURNACE", 22, UI.GOLD, 4)))
 		return
+	if g.is_empty() and Game.s["gear"].is_empty():
+		# nothing to work on yet: show what the four tools do, so the screen teaches instead of waiting
+		v.add_child(_center(UI.label("WHAT THE FORGE DOES", 18, UI.GOLD, 4)))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 10)
+		grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		for t in [["REFORGE", "icon_equipment", "New set bonus, same rarity and level"], ["TEMPER", "icon_awakening", "Re-roll substats, keep the better one"],
+				["FUSE", "icon_gacha", "Merge pieces into a higher rarity"], ["SALVAGE", "item_forge_ember", "Melt spare gear into Forge Embers"]]:
+			var tp := UI.styled_panel(Color(0, 0, 0, 0.45), Color(UI.GOLD, 0.35), 12, 1, 8)
+			tp.custom_minimum_size = Vector2(190, 0)
+			tp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var th := UI.hbox(8)
+			th.add_child(UI.tex_rect(DB.icon(str(t[1])), Vector2(36, 36)))
+			var tv := UI.vbox(1)
+			tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			tv.add_child(UI.label(str(t[0]), 14, UI.GOLD, 2))
+			var td := UI.wrap_label(str(t[2]), 13, UI.TEXT)
+			td.custom_minimum_size = Vector2(130, 0)
+			tv.add_child(td)
+			th.add_child(tv)
+			tp.add_child(th)
+			grid.add_child(tp)
+		v.add_child(grid)
+		return
 	if g.is_empty():
 		var ph := UI.tex_rect(DB.icon("icon_equipment"), Vector2(150, 150))
 		ph.modulate = Color(1, 1, 1, 0.25)

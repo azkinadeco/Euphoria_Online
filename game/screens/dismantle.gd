@@ -59,12 +59,7 @@ func _render() -> void:
 		c.queue_free()
 	var ids := _ids()
 	if ids.is_empty():
-		var em := UI.vbox(10)
-		em.custom_minimum_size = Vector2(520, 0)
-		em.add_child(UI.tex_rect(DB.icon("icon_gacha"), Vector2(0, 90)))
-		em.add_child(UI.label("NO DUPLICATE CARDS", 20, UI.GOLD, 3))
-		em.add_child(UI.wrap_label("Summoning a hero you already have puts a duplicate card in your hero inventory. Use cards to Star Up and Evolve heroes, or dismantle them here into Evo Crystals.", 14, UI.MUTED))
-		_grid.add_child(em)
+		_grid.add_child(_empty_state())
 	for id in ids:
 		var r := DB.rarity_of(str(id))
 		if _filt == "N & R" and not r in ["N", "R"]:
@@ -75,6 +70,72 @@ func _render() -> void:
 			continue
 		_grid.add_child(_card(str(id)))
 	_side_panel()
+
+## No duplicates yet: show where they come from, what they are worth, and a way to go get some
+## (instead of one line of text in a big empty panel).
+func _empty_state() -> Control:
+	var em := UI.vbox(14)
+	# a flow container gives children only their minimum width: fill the panel's width
+	var fit := func():
+		if is_instance_valid(em):
+			em.custom_minimum_size = Vector2(maxf(480.0, _grid.size.x - 4.0), 0)
+	fit.call()
+	_grid.resized.connect(fit)
+	var top := UI.hbox(14)
+	var ic := UI.tex_rect(DB.icon("icon_gacha"), Vector2(64, 64))
+	top.add_child(ic)
+	var tv := UI.vbox(2)
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.add_child(UI.label("NO DUPLICATE CARDS YET", 20, UI.GOLD, 3))
+	tv.add_child(UI.wrap_label("Duplicates are not waste: they raise Stars and Evolution, or turn into Evo Crystals here.", 14, UI.MUTED))
+	top.add_child(tv)
+	em.add_child(top)
+	# how a duplicate travels: summon -> card -> star up / dismantle
+	var flow := UI.hbox(8)
+	var steps := [["icon_gacha", "SUMMON", "Pull a hero you already own"], ["item_star_stone", "DUPLICATE CARD", "It waits here in your inventory"],
+		["icon_awakening", "STAR UP  or  DISMANTLE", "Raise her Stars, or melt it for Evo Crystals + Gold"]]
+	for i in steps.size():
+		var st: Array = steps[i]
+		var sp := UI.styled_panel(Color(1, 1, 1, 0.04), Color(UI.GOLD, 0.35), 12, 1, 10)
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sp.custom_minimum_size = Vector2(150, 0)
+		var sv := UI.vbox(4)
+		sv.alignment = BoxContainer.ALIGNMENT_CENTER
+		var si := UI.tex_rect(DB.icon(str(st[0])), Vector2(0, 40))
+		sv.add_child(si)
+		var sl := UI.label(str(st[1]), 14, UI.GOLD, 2)
+		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sv.add_child(sl)
+		var sd := UI.wrap_label(str(st[2]), 13, UI.MUTED)
+		sd.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sv.add_child(sd)
+		sp.add_child(sv)
+		flow.add_child(sp)
+		if i < steps.size() - 1:
+			var ar := UI.label("▶", 18, Color(UI.GOLD, 0.7))
+			ar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			flow.add_child(ar)
+	em.add_child(flow)
+	# what one card is worth, per rarity
+	em.add_child(UI.label("ONE DUPLICATE IS WORTH", 14, UI.GOLD, 2))
+	var worth := HFlowContainer.new()
+	worth.add_theme_constant_override("h_separation", 8)
+	worth.add_theme_constant_override("v_separation", 8)
+	for r in ["N", "R", "SR", "SSR", "UR"]:
+		var wp := UI.styled_panel(Color(0, 0, 0, 0.3), Color(DB.RARITY_COLOR[r], 0.6), 10, 1, 6)
+		var wh := UI.hbox(6)
+		wh.add_child(UI.rarity_tag(r, 13))
+		wh.add_child(UI.tex_rect(DB.icon("item_star_stone"), Vector2(20, 20)))
+		wh.add_child(UI.label("x%d" % DB.dismantle_crystals(r), 14, Color.WHITE))
+		wp.add_child(wh)
+		worth.add_child(wp)
+	em.add_child(worth)
+	var btns := UI.hbox(10)
+	var g := UI.button("GO TO SUMMON", func(): main.go("gacha"), "GoldButton", Vector2(200, 46))
+	btns.add_child(g)
+	btns.add_child(UI.button("STAR UP HEROES", func(): main.go("heroes"), "", Vector2(200, 46)))
+	em.add_child(btns)
+	return em
 
 func _card(id: String) -> Control:
 	var have := Game.copies(id)

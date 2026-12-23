@@ -79,6 +79,7 @@ func _ready() -> void:
 	overlay.add_child(_toast_box)
 	Game.changed.connect(_on_changed)
 	Game.bond_up.connect(_on_bond_up)
+	Game.player_level_up.connect(_on_player_level_up)
 	Game.toast.connect(toast)
 	get_tree().set_auto_accept_quit(false)
 	go("title", {}, false)   # no music yet: the title and the studio logo are quiet (see BGM["title"])
@@ -1302,6 +1303,170 @@ func _on_bond_up(id: String, lv: int) -> void:
 	_bond_queue.append([id, lv])
 	if _bond_queue.size() == 1:
 		_next_bond_celebration.call_deferred()
+
+# ---------------------------------------------------------------- player level up celebration
+var _lvl_from := 0          # level before the first gain still waiting to be shown
+var _lvl_to := 0
+var _lvl_gains := 0
+var _lvl_opened: Array = []
+
+func _on_player_level_up(lv: int, opened: Array) -> void:
+	var first := _lvl_gains == 0
+	if first:
+		_lvl_from = lv - 1
+	_lvl_to = lv
+	_lvl_gains += 1
+	_lvl_opened.append_array(opened)
+	if first:
+		# deferred: several levels gained in one go arrive first and show as one celebration
+		_when_free.call_deferred(_show_level_up)
+
+## Like _when_clear, but on any screen except a running battle (a level is usually gained there, and the
+## celebration waits until the result is closed).
+func _when_free(cb: Callable) -> void:
+	var busy := _vn_active() or current_name == "battle" or current_name == "title" or current_name == ""
+	for c in overlay.get_children():
+		if c.has_meta("popup") and not c.is_queued_for_deletion():
+			busy = true
+	if busy:
+		get_tree().create_timer(0.5).timeout.connect(func(): _when_free(cb))
+		return
+	cb.call()
+
+func _show_level_up() -> void:
+	if _lvl_gains <= 0:
+		return
+	var from := _lvl_from
+	var to := _lvl_to
+	var gains := _lvl_gains
+	var opened := _lvl_opened.duplicate()
+	_lvl_gains = 0
+	_lvl_opened.clear()
+	var vs := get_viewport_rect().size
+	var layer := Control.new()
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.set_meta("popup", true)
+	overlay.add_child(layer)
+	var dim := ColorRect.new()
+	dim.color = Color(0.06, 0.03, 0.0, 0.0)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(dim)
+	dim.create_tween().tween_property(dim, "color:a", 0.88, 0.25)
+	var c := vs * Vector2(0.5, 0.36)
+	# god rays: two magic circles turning against each other, added over a warm glow
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	for k in 2:
+		var ring := UI.tex_rect(DB.tex("res://art/vfx/vfx_magic_circle.png"), Vector2(520, 520) * (1.0 + k * 0.45))
+		ring.size = Vector2(520, 520) * (1.0 + k * 0.45)
+		ring.pivot_offset = ring.size * 0.5
+		ring.position = c - ring.size * 0.5
+		ring.modulate = Color(1.0, 0.78, 0.3, 0.0)
+		ring.material = add
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(ring)
+		ring.create_tween().tween_property(ring, "modulate:a", 0.22 - k * 0.1, 0.5)
+		ring.create_tween().set_loops().tween_property(ring, "rotation", TAU * (1 if k == 0 else -1), 18.0 + k * 10).from(0.0)
+		ring.scale = Vector2(0.4, 0.4)
+		ring.create_tween().tween_property(ring, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var fx := SkillFX.new()
+	layer.add_child(fx)
+	if not Game.reduce_fx():
+		fx.wave(c, Color(1.0, 0.82, 0.4), 900.0)
+		fx.aura(c, Color(1.0, 0.82, 0.4), 220.0)
+	var v := UI.vbox(10)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(v)
+	var t1 := UI.label("LEVEL UP!", 64, UI.GOLD, 12)
+	t1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t1.add_theme_color_override("font_outline_color", Color("#5a2a00"))
+	v.add_child(t1)
+	UI.pop(t1, 0.45)
+	# the level counts up from the old one
+	var lv := UI.label("COMMANDER  Lv.%d" % from, 30, Color.WHITE, 8)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(lv)
+	lv.create_tween().tween_method(func(x: float): lv.text = "COMMANDER  Lv.%d" % int(round(x)), float(from), float(to), 0.5 + 0.15 * gains).set_delay(0.35)
+	var rw := UI.hbox(18)
+	rw.alignment = BoxContainer.ALIGNMENT_CENTER
+	for e in [["energy", 30 * gains], ["gems", 50 * gains]]:
+		var cell := UI.hbox(6)
+		cell.add_child(UI.tex_rect(Game.reward_icon(str(e[0])), Vector2(36, 36)))
+		cell.add_child(UI.label("+%d" % int(e[1]), 24, UI.GOLD, 5))
+		rw.add_child(cell)
+	v.add_child(rw)
+	if not opened.is_empty():
+		var hl := UI.label("NEW FEATURES", 18, Color("#7dffb0"), 4)
+		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(hl)
+		var fr := HFlowContainer.new()
+		fr.alignment = FlowContainer.ALIGNMENT_CENTER
+		fr.add_theme_constant_override("h_separation", 10)
+		fr.add_theme_constant_override("v_separation", 10)
+		for f in opened:
+			var icon_n := "icon_codex"
+			var name_s := str(f).capitalize()
+			for m in DB.MENU_FEATURES:
+				if str(m[0]) == str(f):
+					icon_n = str(m[1])
+					name_s = str(m[2])
+			var route := str(f)
+			var b := UI.button("", func():
+				layer.queue_free()
+				go(route), "", Vector2(0, 52))
+			b.tooltip_text = "Open " + name_s
+			# icon + name drawn as children (a Button with text did not show its icon here)
+			var bh := UI.hbox(8)
+			bh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			bh.offset_left = 10
+			bh.offset_right = -14
+			bh.alignment = BoxContainer.ALIGNMENT_CENTER
+			bh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var bi := UI.tex_rect(DB.icon(icon_n), Vector2(32, 32))
+			bi.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			bi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bh.add_child(bi)
+			var bl := UI.label(name_s, 17, Color.WHITE, 3)
+			bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bh.add_child(bl)
+			b.add_child(bh)
+			b.custom_minimum_size.x = 70 + name_s.length() * 10.5
+			fr.add_child(b)
+		v.add_child(fr)
+	var hint := UI.label("Tap anywhere to continue", 15, UI.MUTED, 3)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(hint)
+	UI.stagger(v, 0.1)
+	Game.sfx("star_up")
+	Game.haptic(30)
+	if not Game.reduce_fx():
+		for i in 4:
+			BurstFx.spawn(layer, c + Vector2(randf_range(-260, 260), randf_range(-60, 120)), Color(1.0, 0.85, 0.4), 70.0, 0.2 + i * 0.15)
+		# gold sparks rising
+		for i in 22:
+			var sz := randf_range(5.0, 10.0)
+			var sp := ColorRect.new()
+			sp.size = Vector2(sz, sz)
+			sp.pivot_offset = sp.size * 0.5
+			sp.rotation = PI / 4.0      # a small diamond spark
+			sp.color = Color(1.0, 0.85, 0.45, 0.95)
+			sp.material = add
+			sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sp.position = Vector2(randf() * vs.x, vs.y + 20)
+			layer.add_child(sp)
+			var tw := sp.create_tween().set_parallel(true)
+			tw.tween_property(sp, "position:y", -40.0, randf_range(1.8, 3.2)).set_delay(randf() * 0.9).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(sp, "position:x", sp.position.x + randf_range(-70, 70), 3.0)
+			tw.tween_property(sp, "modulate:a", 0.0, 3.0).set_delay(0.6)
+	var opened_at := Time.get_ticks_msec()
+	layer.gui_input.connect(func(ev):
+		# ignore the tap that may still be in flight from the screen behind
+		if ev is InputEventMouseButton and ev.pressed and Time.get_ticks_msec() - opened_at > 400:
+			layer.queue_free())
 
 func _vn_active() -> bool:
 	for c in overlay.get_children():

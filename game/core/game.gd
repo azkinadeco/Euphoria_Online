@@ -6,6 +6,8 @@ extends Node
 signal changed
 signal toast(text: String, color: Color)
 signal bond_up(id: String, level: int)
+## Player level gained: new level and the features it opened (Main shows a celebration when the player is free).
+signal player_level_up(level: int, unlocked: Array)
 
 const SAVE_PATH := "user://euphoria_v2_save.json"
 var last_sub_up := {}     # the substat the last enhance upgraded (empty if none)
@@ -881,13 +883,15 @@ func add_player_exp(n: int) -> void:
 		Tele.log_event("lvl", {"l": int(p["level"])})
 		s["cur"]["energy"] = int(s["cur"]["energy"]) + 30
 		s["cur"]["gems"] = int(s["cur"]["gems"]) + 50
-		notify("PLAYER LEVEL UP! Lv.%d  (+30 Energy, +50 Gems)" % int(p["level"]), Color("#ffd479"))
+		# no toast: Main shows a full LEVEL UP celebration (player_level_up) once the player is free
+		var opened: Array = []
 		for f in DB.FEATURE_UNLOCK.keys():
 			if int(DB.FEATURE_UNLOCK[f]) == int(p["level"]) and f != "minigame":
-				notify("NEW FEATURE UNLOCKED: %s!" % str(f).capitalize(), Color("#7dffb0"))
+				opened.append(f)
 				var nu: Array = s.get("new_unlocks", [])
 				nu.append(f)
 				s["new_unlocks"] = nu
+		player_level_up.emit(int(p["level"]), opened)
 
 # =================================================================== heroes
 
