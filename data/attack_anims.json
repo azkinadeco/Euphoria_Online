@@ -1371,6 +1371,36 @@
    0.9961
   ]
  },
+ "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk0.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk1.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk2.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk3.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk4.png",
+   "res://art/characters/enemies/lizamorph/attack/lizamorph_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.0042,
+   0.0048,
+   0.6176,
+   0.9928
+  ],
+  "sbox": [
+   0.0027,
+   0.002,
+   0.9837,
+   0.998
+  ]
+ },
  "res://art/characters/enemies/lolth/sprite/lolth_sprite_1.png": {
   "frames": [
    "res://art/characters/enemies/lolth/attack/lolth_sprite_1_atk0.png",
@@ -5709,6 +5739,36 @@
    0.0039,
    0.9952,
    0.9961
+  ]
+ },
+ "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_evo1.png": {
+  "frames": [
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk0.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk1.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk2.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk3.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk4.png",
+   "res://art/characters/heroes/lucidria/attack/lucidria_sprite_evo1_atk5.png"
+  ],
+  "ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "box": [
+   0.1812,
+   0.0025,
+   0.9027,
+   0.9975
+  ],
+  "sbox": [
+   0.0112,
+   0.0099,
+   0.9888,
+   0.9901
   ]
  },
  "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_stage1.png": {

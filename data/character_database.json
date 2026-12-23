@@ -681,7 +681,8 @@
    "id": "lizamorph",
    "portrait": "res://art/characters/enemies/lizamorph/char/lizamorph_char_stage1.png",
    "sprites": [
-    "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_1.png"
+    "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_1.png",
+    "res://art/characters/enemies/lizamorph/sprite/lizamorph_sprite_evo1.png"
    ],
    "title": "THE CRAWLING SHADOW"
   },
@@ -2801,7 +2802,8 @@
    "portrait": "res://art/characters/heroes/lucidria/lucidria_portrait.png",
    "private_art": "res://art/characters/heroes/lucidria/char/lucidria_char_private.png",
    "sprites": [
-    "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_stage1.png"
+    "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_stage1.png",
+    "res://art/characters/heroes/lucidria/sprite/lucidria_sprite_evo1.png"
    ],
    "theme_color": "#d35400",
    "title": "ANCIENT MACE GUARDIAN",
