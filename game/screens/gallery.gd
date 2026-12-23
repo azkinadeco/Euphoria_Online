@@ -82,20 +82,10 @@ func _build_list() -> void:
 		c.queue_free()
 	var tiers: Array = DB.RARITY_ORDER.duplicate()
 	tiers.reverse()
-	# tiers with no heroes yet (Void, God): one "?" card each, together in a single row at the top
-	var empty: Array = tiers.filter(func(t): return DB.heroes_of_rarity(t).is_empty())
-	if not empty.is_empty() and _filter != "OWNED":
-		var eh := UI.hbox(8)
-		eh.add_child(UI.label("COMING SOON", 16, UI.GOLD, 3))
-		eh.add_child(UI.label("new rarities in a future update", 13, UI.MUTED, 2))
-		_list.add_child(eh)
-		var eg := GridContainer.new()
-		eg.columns = clampi(int((_sc.size.x - 12) / 176.0), 3, 6) if _sc.size.x > 0 else 6
-		eg.add_theme_constant_override("h_separation", 12)
-		_list.add_child(eg)
-		_grids.append(eg)
-		for t in empty:
-			eg.add_child(_mystery_card(t))
+	# tiers where the player owns a hero first (rarest first inside each group): the first screen shows art
+	# the player owns, not a row of locked silhouettes from the rarest tiers
+	var owned_in := func(t: String) -> bool: return DB.heroes_of_rarity(t).any(func(h): return Game.owns(h))
+	tiers = tiers.filter(func(t): return owned_in.call(t)) + tiers.filter(func(t): return not owned_in.call(t))
 	for tier in tiers:
 		var all_ids: Array = DB.hero_ids().filter(func(h): return DB.rarity_of(h) == tier)
 		var ids: Array = all_ids.filter(func(h): return _filter == "ALL" or (_filter == "OWNED") == Game.owns(h))
@@ -121,6 +111,20 @@ func _build_list() -> void:
 		_grids.append(g)
 		for id in ids:
 			g.add_child(_hero_card(id))
+	# tiers with no heroes yet (Void, God): one "?" card each, together in a single row at the bottom
+	var empty: Array = tiers.filter(func(t): return DB.heroes_of_rarity(t).is_empty())
+	if not empty.is_empty() and _filter != "OWNED":
+		var eh := UI.hbox(8)
+		eh.add_child(UI.label("COMING SOON", 16, UI.GOLD, 3))
+		eh.add_child(UI.label("new rarities in a future update", 13, UI.MUTED, 2))
+		_list.add_child(eh)
+		var eg := GridContainer.new()
+		eg.columns = clampi(int((_sc.size.x - 12) / 176.0), 3, 6) if _sc.size.x > 0 else 6
+		eg.add_theme_constant_override("h_separation", 12)
+		_list.add_child(eg)
+		_grids.append(eg)
+		for t in empty:
+			eg.add_child(_mystery_card(t))
 	UI.stagger(_list, 0.02, 20)
 
 ## Placeholder for a rarity tier that has no heroes yet.

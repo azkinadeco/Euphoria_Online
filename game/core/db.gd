@@ -3558,7 +3558,8 @@ static func stand_in(path: String) -> String:
 			return p
 	for f in DirAccess.get_files_at(dir):
 		var q := "%s/%s" % [dir, f.trim_suffix(".import").trim_suffix(".remap")]
-		if q != path and q.contains("stage1") and has_res(q):
+		# heroes name their first form *_stage1, enemies *_1 (e.g. lizamorph_sprite_1.png)
+		if q != path and (q.contains("stage1") or q.ends_with("_sprite_1.png") or q.ends_with("_char_1.png")) and has_res(q):
 			return q
 	return ""
 

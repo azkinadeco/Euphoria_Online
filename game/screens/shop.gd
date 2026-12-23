@@ -328,11 +328,12 @@ func _item_card(it: Dictionary) -> Control:
 	p.add_child(v)
 	# icon on a soft radial halo
 	var halo := Control.new()
-	halo.custom_minimum_size = Vector2(0, 92)
+	# 74 px (was 92): two rows of cards fit at 1280x720, the second row's BUY button is no longer cut off
+	halo.custom_minimum_size = Vector2(0, 74)
 	halo.draw.connect(func():
-		var c := Vector2(halo.size.x * 0.5, 46)
+		var c := Vector2(halo.size.x * 0.5, 37)
 		for k in 6:
-			halo.draw_circle(c, 44.0 - k * 6.0, Color(glow_c, 0.05 + k * 0.025)))
+			halo.draw_circle(c, 36.0 - k * 5.0, Color(glow_c, 0.05 + k * 0.025)))
 	var ic := UI.tex_rect(Game.reward_icon(first_key), Vector2.ZERO)
 	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ic.offset_top = 6

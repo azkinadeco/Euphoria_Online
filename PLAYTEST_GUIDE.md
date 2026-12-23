@@ -7,7 +7,12 @@ Tujuan: tahu **apakah orang luar mau main lagi besok**, di mana mereka berhenti,
 ## 1. Siapa yang dicari
 
 - **20–50 orang** yang memang main gacha / RPG koleksi karakter (Brown Dust, Sakura-like, Nikke, Epic Seven, dst.). Bukan teman yang "main karena sungkan".
-- Campur HP Android, iPhone, dan PC. Paling penting: **HP kelas menengah** (download awal ±72 MB + wasm; art evolusi ±85 MB menyusul di background; harus dicek di HP nyata).
+- Campur HP Android, iPhone, dan PC. Paling penting: **HP kelas menengah** (versi web: download awal ±49 MB + wasm, sisa art/anim/voice menyusul di background tanpa menurunkan kualitas; harus dicek di HP nyata).
+- **Build native (opsional, untuk tester yang tidak mau lewat browser).** Buat dari Godot: *Project → Export*, hasilnya masuk ke `builds/` (tidak ikut git):
+  - Android: `builds/android/EuphoriaOnline-debug.apk` (±390 MB, ditandatangani debug key, cukup untuk sideload; untuk Play Store nanti perlu AAB + release keystore).
+  - Windows: `builds/windows/EuphoriaOnline.exe` + `.pck` (±440 MB, kirim dua file itu dalam satu zip).
+  - macOS: `builds/macos/EuphoriaOnline.zip` (±380 MB, belum di-notarize: tester harus klik kanan → Open saat pertama kali).
+  - Di Android, **SEND LOG** menyimpan file ke folder **Download**; di PC folder log langsung terbuka. Kalau gagal, pakai **COPY TEXT** lalu tempel di chat.
 - Minimal **5 orang yang kamu tonton langsung** (video call share screen / duduk di sebelahnya). Jangan bantu, jangan jelaskan. Catat kapan mereka bingung, diam, atau bilang "terus ini ngapain?".
 
 **Bias yang harus diwaspadai**

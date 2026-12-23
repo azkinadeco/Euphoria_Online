@@ -46,6 +46,8 @@ func _process(_d: float) -> bool:
 		if not root.has_node("Game"):
 			var g: Node = load("res://game/core/game.gd").new()
 			g.name = "Game"
+			if OS.get_environment("NOSAVE") != "":
+				g.set("persist", false)   # NOSAVE=1: fresh save in memory, the real save file is never read or written
 			root.add_child(g)
 		if OS.get_environment("INTRO") == "":
 			root.set_meta("no_intro", true)   # tests start on the title screen; INTRO=1 keeps the studio logo
@@ -114,6 +116,9 @@ func _next() -> void:
 		for i in int(parts[1]) if parts.size() > 1 else 1:
 			arr.append(parts[0])
 		root.get_node("Game").record_kills(arr)
+	elif v == "notips":
+		# notips -> every first-visit tutorial counts as seen, so screenshots show the whole screen
+		root.get_node("Game").s["tips_seen"] = (load("res://game/core/db.gd").TUTORIALS as Dictionary).keys()
 	elif v.begins_with("gset:"):
 		# gset:tower.floor|9 -> Game.s["tower"]["floor"] = 9
 		var parts := v.substr(5).split("|")

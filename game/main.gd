@@ -218,6 +218,22 @@ func show_send_log() -> void:
 	row.add_child(UI.button("DOWNLOAD", func():
 		if OS.has_feature("web"):
 			JavaScriptBridge.download_buffer(text.to_utf8_buffer(), fname, "application/json")
+		elif OS.has_feature("android") or OS.has_feature("ios"):
+			# phones: user:// is private to the app and there is no file manager to open, so put the file
+			# where the tester can attach it to a chat (Download); if the OS refuses, COPY TEXT still works
+			if OS.has_feature("android"):
+				OS.request_permissions()   # storage, for Android 10 and older (11+ may write to Download freely)
+			var dir := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+			var path := dir.path_join(fname) if dir != "" else ""
+			var f := FileAccess.open(path, FileAccess.WRITE) if path != "" else null
+			if f == null:
+				toast("Could not save to Downloads. Use COPY TEXT and paste it into a chat.", UI.RED)
+				return
+			f.store_string(text)
+			f = null
+			Game.Tele.mark_sent()
+			toast("Saved to Download/%s. Attach it in a chat or e-mail." % fname, UI.GREEN)
+			return
 		else:
 			var path := "user://" + fname
 			var f := FileAccess.open(path, FileAccess.WRITE)
