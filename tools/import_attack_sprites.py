@@ -111,7 +111,34 @@ FOLDERS = {
     "hero/New Hero Update 8 Nov/Morana": ["morana"],
     "hero/New Hero Update 8 Nov/Seraph": ["seraph"],
     "hero/New Hero Update 8 Nov/Tamo": ["tamo"],
+    # rest of the 7 Dec heroes + Tora (attack files added 23 Dec 2026)
+    "hero/HERO UPDATE 7 DESEMBER/Maxima": ["maxima"], "hero/HERO UPDATE 7 DESEMBER/Miyu": ["miyu"],
+    "hero/HERO UPDATE 7 DESEMBER/Mona": ["mona"], "hero/HERO UPDATE 7 DESEMBER/Noel": ["noel"],
+    "hero/HERO UPDATE 7 DESEMBER/Osuri": ["osuri"], "hero/HERO UPDATE 7 DESEMBER/Ru": ["ru"],
+    "hero/HERO UPDATE 7 DESEMBER/Scarlet Imperia": ["scarlet"], "hero/HERO UPDATE 7 DESEMBER/Sirenna": ["sirenna"],
+    "hero/HERO UPDATE 7 DESEMBER/Sora Nightfall": ["sora"], "hero/HERO UPDATE 7 DESEMBER/Stella Aegis": ["stella"],
+    "hero/HERO UPDATE 7 DESEMBER/Yume": ["yume"], "hero/HERO UPDATE 7 DESEMBER/Zara": ["zara"],
+    "hero/New Hero 19 Nov 2026/Tora": ["tora"],
+    # costumes: "<id>:special" = the hero's *_sprite_special* sprites, "<id>:special2" = her second costume
+    "Costume/Hero/Angela Flaminggo Skin": ["angela:special"],
+    "Costume/Hero/NEW SKIN UPDATE 7 DESEMBER/Angela Skin Lingerie": ["angela:special2"],
+    "Costume/Hero/Eropatra Halloween Skin": ["eropatra:special"],
+    "Costume/Hero/Mei Surfing Skin": ["mei:special"],
+    "Costume/Hero/NEW SKIN UPDATE 7 DESEMBER/Aqua Skin Orange": ["aqua:special"],
+    "Costume/Hero/NEW SKIN UPDATE 7 DESEMBER/Tamo Skin Artist": ["tamo:special"],
+    "Costume/Hero/micca pandora candy": ["micca:special"],
+    "Special Event/Hyeonxa Skin Christmash": ["hyeonxa:special"],
 }
+
+
+def costume_sprites(cid, skin):
+    """Battle sprites of a costume: <id>_sprite_special*.png ("special") or <id>_sprite_special2*.png ("special2")."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, f"art/characters/heroes/{cid}/sprite/{cid}_sprite_{skin}*.png"))):
+        rest = os.path.basename(f)[len(f"{cid}_sprite_{skin}"):]
+        if rest == ".png" or rest.startswith("_"):   # "special" must not pick up "special2"
+            out.append("res://" + os.path.relpath(f, ROOT))
+    return out
 
 
 def res_to_fs(p):
@@ -153,13 +180,14 @@ def main():
         manifest = json.load(open(manifest_path, encoding="utf-8"))
     report = []
     for folder, ids in FOLDERS.items():
-        files = sorted(f for f in glob.glob(os.path.join(K, folder, "sprite attack", "*"))
+        files = sorted(f for sub in ("sprite attack", "attack sprite") for f in glob.glob(os.path.join(K, folder, sub, "*"))
                        if f.lower().endswith((".gif", ".png", ".webp")))
         if not files:
             continue
         cands = []   # (id, res sprite path, signature)
         for cid in ids:
-            for sp in ents.get(cid, {}).get("sprites", []):
+            cid, _, skin = cid.partition(":")
+            for sp in costume_sprites(cid, skin) if skin else ents.get(cid, {}).get("sprites", []):
                 fs = res_to_fs(sp)
                 if os.path.exists(fs):
                     cands.append((cid, sp, signature(Image.open(fs).convert("RGBA"))))
