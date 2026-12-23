@@ -404,7 +404,7 @@ func _render_info() -> void:
 		var locked: bool = need > 0 and int(Game.hero(id).get("bond", 0)) < need
 		var vb := UI.button(c[1] if not locked else "%s (Bond %d)" % [c[1], need], func():
 			sub.text = "\"%s\"" % Game.voice(id, cat), "", Vector2(0, 36))
-		vb.add_theme_font_size_override("font_size", 13)
+		vb.add_theme_font_size_override("font_size", 14)
 		vb.disabled = locked
 		vf.add_child(vb)
 	vv.add_child(sub)
@@ -441,7 +441,7 @@ func _render_info() -> void:
 			var open := Game.trial_open(id, tier)
 			var tbn := UI.button(("✓ " if done else "") + str(DB.TRIAL_TIERS[tier]["name"]) + "\nLv.%d" % int(DB.TRIAL_TIERS[tier]["lv"]), func():
 				main.go("formation", {"mode": "trial", "hero": id, "tier": tier}), "GoldButton" if open and not done else "", Vector2(0, 54))
-			tbn.add_theme_font_size_override("font_size", 13)
+			tbn.add_theme_font_size_override("font_size", 14)
 			tbn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			tbn.disabled = not open
 			trow.add_child(tbn)
@@ -697,7 +697,7 @@ func _render_upgrade() -> void:
 		if (short_exp or short_gold) and Game.feature_req("dungeon") <= int(Game.s["player"]["level"]):
 			var dg := "exp" if short_exp else "gold"
 			var gl := UI.button("GET %s ▶" % ("EXP" if short_exp else "GOLD"), func(): main.go("dungeon", {"dungeon": dg}), "", Vector2(120, 32))
-			gl.add_theme_font_size_override("font_size", 13)
+			gl.add_theme_font_size_override("font_size", 14)
 			gl.tooltip_text = "Crystal Sanctum drops Hero EXP" if short_exp else "Golden Vault drops Gold"
 			cost.add_child(UI.spacer())
 			cost.add_child(gl)
@@ -1270,7 +1270,7 @@ func _render_outfits() -> void:
 			if DB.is_special_skin(id, i):
 				var is_ev := (i == DB.special_index(id)) and DB.EVENT_SKINS.has(id) and str(DB.EVENT.get("skin", "")) == id
 				var wb := UI.button("EVENT ▶" if is_ev else "WARDROBE ▶", func(): main.go("event" if is_ev else "wardrobe", {"hero": id, "idx": idx}), "GoldButton", Vector2(0, 30))
-				wb.add_theme_font_size_override("font_size", 12)
+				wb.add_theme_font_size_override("font_size", 14)
 				wb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 				wb.offset_left = -52
 				wb.offset_right = 52
@@ -1291,7 +1291,7 @@ func _render_outfits() -> void:
 						main.toast("New outfit unlocked!", Color("#ff8fb8"))
 					_render(), "UNLOCK"), "GoldButton", Vector2(0, 30))
 			ib.text = "UNLOCK\n%d Gems" % DB.costume_price(i)
-			ib.add_theme_font_size_override("font_size", 12)
+			ib.add_theme_font_size_override("font_size", 14)
 			ib.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 			ib.offset_left = -52
 			ib.offset_right = 52
@@ -1439,7 +1439,7 @@ func _source_row(parent: Control, title: String, item: String, list: Array = [])
 			continue
 		var sparams: Dictionary = src[2]
 		var sbtn := UI.button(str(src[0]) + " ▶", func(): main.go(route, sparams), "", Vector2(0, 30))
-		sbtn.add_theme_font_size_override("font_size", 12)
+		sbtn.add_theme_font_size_override("font_size", 14)
 		row.add_child(sbtn)
 		n += 1
 		if n >= 3:

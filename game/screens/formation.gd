@@ -188,7 +188,7 @@ func build() -> void:
 		start_row.add_child(go_b)
 		if _mode in ["story", "event", "dungeon", "hard"] and _cleared_before():
 			var rb := UI.button("↻\nREPEAT", _ask_repeat, "", Vector2(76, 66))
-			rb.add_theme_font_size_override("font_size", 13)
+			rb.add_theme_font_size_override("font_size", 14)
 			rb.add_theme_color_override("font_color", Color("#9fd0ff"))
 			start_row.add_child(rb)
 	else:
@@ -386,7 +386,7 @@ func _render_info() -> void:
 		lt.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_info.add_child(lt)
 		var lb := UI.button("♥ LINKS %d" % lk.size(), _show_links, "GoldButton" if not lk.is_empty() else "", Vector2(120, 34))
-		lb.add_theme_font_size_override("font_size", 13)
+		lb.add_theme_font_size_override("font_size", 14)
 		_info.add_child(lb)
 		return
 	var face := UI.styled_panel(Color.BLACK, DB.RARITY_COLOR[DB.rarity_of(_sel)], 8, 2, 1)
@@ -844,7 +844,7 @@ func _pick_tactic() -> void:
 				main.toast("%s reached Lv.%d!" % [td["name"], Game.tactic_lv(id)], UI.GOLD)
 				main.close_popup(v)
 				_pick_tactic(), "", Vector2(130, 38))
-			ub.add_theme_font_size_override("font_size", 13)
+			ub.add_theme_font_size_override("font_size", 14)
 			bv.add_child(ub)
 
 func _warm_jobs() -> Array:

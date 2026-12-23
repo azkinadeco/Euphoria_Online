@@ -493,10 +493,27 @@ func _play() -> void:
 		match e["t"]:
 			"round":
 				_round_label.text = "ROUND %d / %d" % [e["n"], DB.MAX_ROUNDS]
+				var rn := int(e["n"])
+				var final := rn >= DB.MAX_ROUNDS
+				if final:
+					# last round: the HUD counter turns red and pulses for the rest of the fight
+					_round_label.add_theme_color_override("font_color", Color("#ff6b7a"))
+					if not Game.reduce_fx():
+						var rp := _round_label.create_tween().set_loops()
+						rp.tween_property(_round_label, "modulate", Color(1.4, 1.1, 1.1), 0.45).set_trans(Tween.TRANS_SINE)
+						rp.tween_property(_round_label, "modulate", Color.WHITE, 0.45).set_trans(Tween.TRANS_SINE)
 				if not _skip:
-					_big_text("ROUND %d" % e["n"], Color.WHITE)
+					if final:
+						# damage modes (World Boss, Guild Raid, Training) cannot be lost on time: they just stop counting
+						var dmg_mode := str(params.get("mode", "")) in ["wboss", "raid", "training"]
+						_big_text("FINAL ROUND", Color("#ff5a6e"), "Last round: hit as hard as you can" if dmg_mode else "Win before it ends, or the battle is lost", 0.35)
+						_edge_glow(Color("#ff2a40"))
+					elif rn == 1:
+						_big_text("ROUND 1", Color("#ffd479"), "BATTLE START")
+					else:
+						_big_text("ROUND %d" % rn, Color.WHITE, "%d more round%s after this" % [DB.MAX_ROUNDS - rn, "" if DB.MAX_ROUNDS - rn == 1 else "s"])
 					_bsfx("round")
-				await _wait(0.7)
+				await _wait(0.95 if final else 0.7)
 			"act":
 				var group: Array = []
 				var j := i + 1
@@ -1348,14 +1365,14 @@ func _total_popup(total: int, hits: int, col: Color, ally: bool) -> void:
 	tw.tween_property(p, "modulate:a", 0.0, 0.3 / _speed)
 	tw.tween_callback(p.queue_free)
 
-func _big_text(text: String, color: Color) -> void:
+func _big_text(text: String, color: Color, sub: String = "", hold: float = 0.0) -> void:
 	# a slanted dark ribbon across the screen, coloured edge lines, a light sweep and the word on top
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	root.offset_left = -640
 	root.offset_right = 640
 	root.offset_top = -70
-	root.offset_bottom = 30
+	root.offset_bottom = 30 if sub == "" else 62   # a caption needs a taller band
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx_layer.add_child(root)
 	var band := Control.new()
@@ -1397,6 +1414,20 @@ func _big_text(text: String, color: Color) -> void:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.pivot_offset = Vector2(640, 50)
 	root.add_child(l)
+	if sub != "":
+		# small caption under the word (the band is 100 px tall: the word moves up a little to make room)
+		l.offset_top = 6
+		l.offset_bottom = -42
+		var sl := UI.label(sub, 20, Color(color.lightened(0.4), 0.95), 5)
+		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		sl.offset_top = -50
+		sl.offset_bottom = -18
+		sl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sl.modulate.a = 0.0
+		root.add_child(sl)
+		sl.create_tween().tween_property(sl, "modulate:a", 1.0, 0.18 / _speed).set_delay(0.1 / _speed)
 	band.scale = Vector2(0.0, 1.0)
 	l.modulate.a = 0.0
 	l.scale = Vector2(1.5, 1.5)
@@ -1408,10 +1439,35 @@ func _big_text(text: String, color: Color) -> void:
 	tw.parallel().tween_method(func(x: float):
 		sweep["x"] = x
 		band.queue_redraw(), -0.2, 1.1, 0.5 / sp)
-	tw.tween_interval(0.12 / sp)
+	tw.tween_interval((0.12 + hold + (0.18 if sub != "" else 0.0)) / sp)
 	tw.tween_property(root, "modulate:a", 0.0, 0.2 / sp)
 	tw.parallel().tween_property(band, "scale:y", 0.0, 0.2 / sp)
 	tw.tween_callback(root.queue_free)
+
+## Pulsing glow around the screen edges (final round): two beats, then gone.
+func _edge_glow(c: Color) -> void:
+	if Game.reduce_fx():
+		return
+	var g := Control.new()
+	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.draw.connect(func():
+		var sz := g.size
+		for k in 10:
+			var w := 6.0 + k * 7.0
+			var a := 0.16 * (1.0 - k / 10.0)
+			g.draw_rect(Rect2(Vector2.ZERO, Vector2(sz.x, w)), Color(c, a))
+			g.draw_rect(Rect2(Vector2(0, sz.y - w), Vector2(sz.x, w)), Color(c, a))
+			g.draw_rect(Rect2(Vector2.ZERO, Vector2(w, sz.y)), Color(c, a))
+			g.draw_rect(Rect2(Vector2(sz.x - w, 0), Vector2(w, sz.y)), Color(c, a)))
+	_fx_layer.add_child(g)
+	g.modulate.a = 0.0
+	var tw := g.create_tween()
+	for b in 2:
+		tw.tween_property(g, "modulate:a", 1.0, 0.18 / _speed)
+		tw.tween_property(g, "modulate:a", 0.25, 0.3 / _speed)
+	tw.tween_property(g, "modulate:a", 0.0, 0.3 / _speed)
+	tw.tween_callback(g.queue_free)
 
 func _screen_flash(c: Color) -> void:
 	if Game.reduce_fx():

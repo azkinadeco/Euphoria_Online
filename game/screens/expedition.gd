@@ -250,7 +250,7 @@ func _card(d: Dictionary) -> Control:
 				if Game.start_expedition(eid, plan) == "":
 					Game.sfx("battle/dash")
 				_render(), "", Vector2(130, 34))
-			qb.add_theme_font_size_override("font_size", 13)
+			qb.add_theme_font_size_override("font_size", 14)
 			qb.tooltip_text = "Send the suggested heroes"
 			av.add_child(qb)
 		if not can_lv:

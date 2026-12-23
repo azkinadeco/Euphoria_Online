@@ -73,7 +73,7 @@ func _build_list() -> void:
 		var fb := UI.button(fn, func():
 			_filter = fn
 			_build_list(), "GoldButton" if _filter == fn else "", Vector2(92, 36))
-		fb.add_theme_font_size_override("font_size", 13)
+		fb.add_theme_font_size_override("font_size", 14)
 		fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_strip.add_child(fb)
 	# --- grids per tier
@@ -308,7 +308,7 @@ func _thumb(k: int) -> Control:
 		fr.add_child(lk)
 		if Game.owns(e["id"]):
 			cap.text = Game.skin_lock_label(e["id"], e["idx"])
-			cap.add_theme_font_size_override("font_size", 11)
+			cap.add_theme_font_size_override("font_size", 14)
 	return b
 
 ## "Stage 2", "Evolution 1", "Special Skin" from the outfit index.

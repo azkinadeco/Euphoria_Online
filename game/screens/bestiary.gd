@@ -221,7 +221,7 @@ func _render_detail() -> void:
 		bt.toggle_mode = true
 		bt.button_pressed = key == _tab
 		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		bt.add_theme_font_size_override("font_size", 12)
+		bt.add_theme_font_size_override("font_size", 14)
 		tabs.add_child(bt)
 	_detail.add_child(tabs)
 	if _tab == "tame":
@@ -255,7 +255,7 @@ func _render_detail() -> void:
 			Game.sfx("star_up")
 			main.toast("%s now waits for you in the lobby." % DB.name_of(id), UI.GOLD)
 		_render_detail(), "" if in_lobby else "GoldButton", Vector2(0, 38))
-	lb.add_theme_font_size_override("font_size", 12)
+	lb.add_theme_font_size_override("font_size", 14)
 	_detail.add_child(lb)
 	_detail.add_child(_voice_card(id))
 	_detail.add_child(_lore_card(id))
@@ -281,7 +281,7 @@ func _render_detail() -> void:
 				if not g.is_empty():
 					main.show_rewards("BESTIARY", g)
 					_render(), "GoldButton" if st == "ready" else "", Vector2(80, 36))
-			cb.add_theme_font_size_override("font_size", 12)
+			cb.add_theme_font_size_override("font_size", 14)
 			cb.disabled = st != "ready"
 			h.add_child(cb)
 
@@ -515,7 +515,7 @@ func _render_tame(id: String) -> void:
 		if not is_comp:
 			main.toast("%s: \"%s\"" % [DB.name_of(id), Game.pet_voice(id, 0)], Color("#ff8fb8"))
 		_render_detail(), "" if is_comp else "GoldButton", Vector2(0, 40))
-	cb.add_theme_font_size_override("font_size", 12)
+	cb.add_theme_font_size_override("font_size", 14)
 	_detail.add_child(cb)
 	_detail.add_child(UI.wrap_label("Your Companion follows you into battle and the lobby, and gives the whole team +0.5% ATK/HP per Bond level.", 11, UI.MUTED))
 	var talk := UI.button("TALK  (1 / day)" if Game.pet_talk_ready(id) else "TALKED TODAY ✓", func():
@@ -541,7 +541,7 @@ func _render_tame(id: String) -> void:
 				return
 			main.toast("%s: \"%s\"" % [DB.name_of(id), Game.pet_voice(id, 4)], Color("#ff8fb8"))
 			_render_detail(), "", Vector2(0, 36))
-		gb.add_theme_font_size_override("font_size", 11)
+		gb.add_theme_font_size_override("font_size", 14)
 		gb.disabled = Game.amount(gid) <= 0
 		gb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		gr.add_child(gb)
@@ -562,7 +562,7 @@ func _render_tame(id: String) -> void:
 				if not g.is_empty():
 					main.show_rewards(DB.PET_STORY_TITLES[epi], g)
 				_render_detail(), "forest"), "GoldButton" if st == "ready" else "", Vector2(76, 32))
-		rb.add_theme_font_size_override("font_size", 11)
+		rb.add_theme_font_size_override("font_size", 14)
 		rb.disabled = st == "locked"
 		row.add_child(rb)
 		_detail.add_child(row)
@@ -594,7 +594,7 @@ func _voice_card(id: String) -> Control:
 		var vb := UI.button(lbl, func():
 			var line := Game.pet_voice(id, pidx) if pidx >= 0 else Game.voice(id, k)
 			sub.text = "\"%s\"" % line if line != "" else "", "", Vector2(0, 30))
-		vb.add_theme_font_size_override("font_size", 11)
+		vb.add_theme_font_size_override("font_size", 14)
 		vf.add_child(vb)
 	vv.add_child(sub)
 	return vp

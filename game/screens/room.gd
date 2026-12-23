@@ -58,7 +58,7 @@ func build() -> void:
 	for a in DB.ROOM_ACTIONS:
 		var ad: Dictionary = a
 		var bt := UI.button(str(ad["label"]), func(): _do_action(hid, ad), "", Vector2(0, 38))
-		bt.add_theme_font_size_override("font_size", 12)
+		bt.add_theme_font_size_override("font_size", 14)
 		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ab.add_child(bt)
 	_acts_l = UI.label("", 12, Color("#ff8fb8"), 3)

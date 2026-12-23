@@ -178,7 +178,7 @@ func _build_go(b: Control) -> void:
 	var dc := Game.date_count(_hero)
 	hv.add_child(UI.label("♥ Bond Lv.%d  •  %d date%s" % [int(h["bond"]), dc, "" if dc == 1 else "s"], 12, Color("#ff8fb8"), 2))
 	var chg := UI.button("CHANGE", _pick_hero, "", Vector2(86, 36))
-	chg.add_theme_font_size_override("font_size", 13)
+	chg.add_theme_font_size_override("font_size", 14)
 	chg.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hr.add_child(chg)
 	if int(h["bond"]) < DB.MAX_BOND:
@@ -355,7 +355,7 @@ func _build_album(b: Control) -> void:
 	for hid in heroes:
 		var id: String = hid
 		var cb := UI.button(DB.name_of(id).split(" ")[0], func(): main.replace("date", {"tab": "album", "hero": _hero, "spot": _spot, "album_hero": id}), "TabButton", Vector2(0, 46))
-		cb.add_theme_font_size_override("font_size", 13)
+		cb.add_theme_font_size_override("font_size", 14)
 		cb.toggle_mode = true
 		cb.button_pressed = _album_hero == id
 		chips.add_child(cb)

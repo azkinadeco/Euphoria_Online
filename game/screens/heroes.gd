@@ -88,7 +88,7 @@ func build() -> void:
 		var rb := UI.button("ANY" if rg == "" else rg, func(): Game.sfx("ui_click"); _role = rkey; _rebuild(), "TabButton", Vector2(54 if rg == "" else (86 if rg == "SUPPORT" else 66), 38))
 		rb.tooltip_text = "Any class" if rg == "" else {"TANK": "Tank, Knight, Paladin", "DPS": "Warrior, Assassin, Ranger", "MAGE": "Mage, Warlock", "SUPPORT": "Healer, Buffer"}[rg]
 		rb.toggle_mode = true
-		rb.add_theme_font_size_override("font_size", 13)
+		rb.add_theme_font_size_override("font_size", 14)
 		rb.set_meta("role", rg)
 		_elem_bar.add_child(rb)
 	# sort on this row: the first row is full (filters + counts + Gallery + Codex) and pushed it off screen

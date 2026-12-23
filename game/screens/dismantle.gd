@@ -198,7 +198,7 @@ func _side_panel() -> void:
 		fb.toggle_mode = true
 		fb.button_pressed = _filt == fk
 		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		fb.add_theme_font_size_override("font_size", 13)
+		fb.add_theme_font_size_override("font_size", 14)
 		fr.add_child(fb)
 	_side.add_child(fr)
 	var smart := UI.button("SMART PICK  (keep cards for each next Star Up)", func():
@@ -207,7 +207,7 @@ func _side_panel() -> void:
 		if plan.is_empty():
 			main.toast("No spare cards: every duplicate is needed for a next Star Up / Evolution.", UI.MUTED)
 		_render(), "GoldButton", Vector2(0, 40))
-	smart.add_theme_font_size_override("font_size", 13)
+	smart.add_theme_font_size_override("font_size", 14)
 	_side.add_child(smart)
 	_side.add_child(UI.label("QUICK PICK", 15, UI.GOLD, 3))
 	var qa := UI.hbox(8)

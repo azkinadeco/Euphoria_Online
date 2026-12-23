@@ -282,7 +282,7 @@ func _render_tabs() -> void:
 			_filter = tn
 			_render_tabs()
 			_render_recipes(), "GoldButton" if on else "", Vector2(76, 32))
-		bt.add_theme_font_size_override("font_size", 12)
+		bt.add_theme_font_size_override("font_size", 14)
 		_tabs.add_child(bt)
 
 func _render_recipes() -> void:

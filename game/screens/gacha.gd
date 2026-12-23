@@ -65,7 +65,7 @@ func build() -> void:
 	_inv_warn.offset_right = -16
 	_inv_warn.offset_bottom = -116
 	_inv_warn.offset_top = -148
-	_inv_warn.add_theme_font_size_override("font_size", 13)
+	_inv_warn.add_theme_font_size_override("font_size", 14)
 	_inv_warn.visible = false
 	_btns.alignment = BoxContainer.ALIGNMENT_END
 	add_child(_btns)
@@ -175,7 +175,7 @@ func _render() -> void:
 				return
 			r["rarity"] = DB.rarity_of(str(r.get("id", fid2)))
 			_play_reveal([r]), "GoldButton" if spk >= DB.SPARK_COST else "", Vector2(104, 34))
-		xb.add_theme_font_size_override("font_size", 12)
+		xb.add_theme_font_size_override("font_size", 14)
 		xb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		xb.disabled = spk < DB.SPARK_COST
 		sr.add_child(xb)
@@ -296,7 +296,7 @@ func _wish_row() -> Control:
 		r.add_child(slot)
 	r.add_child(UI.spacer())
 	var eb := UI.button("EDIT WISHLIST", _show_wishlist, "GoldButton" if w.is_empty() else "", Vector2(140, 38))
-	eb.add_theme_font_size_override("font_size", 12)
+	eb.add_theme_font_size_override("font_size", 14)
 	eb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.add_child(eb)
 	return v

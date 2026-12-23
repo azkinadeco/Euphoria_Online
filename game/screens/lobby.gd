@@ -195,7 +195,8 @@ func build() -> void:
 ## Gone once everything is in; null when there is nothing to download (native builds, finished).
 func _download_pill() -> Control:
 	var ap = Game.art_pack
-	if not is_instance_valid(ap) or ap.progress().y == 0 or ap.progress().x >= ap.progress().y:
+	# web only: native builds (and the editor) carry every pack in the main pck
+	if not OS.has_feature("web") or not is_instance_valid(ap) or ap.progress().y == 0 or ap.progress().x >= ap.progress().y:
 		return null
 	var pill := UI.styled_panel(Color(0.05, 0.03, 0.1, 0.78), Color("#ffcf5a", 0.55), 20, 1, 6)
 	pill.custom_minimum_size = Vector2(112, 0)
@@ -1074,7 +1075,7 @@ func _pill(text: String, cb: Callable, col: Color) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	# 36 px tall and 13 px text: at 28 / 11 the pills were hard to hit and to read on a phone
 	b.custom_minimum_size = Vector2(0, 36)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 14)
 	b.add_theme_color_override("font_color", col)
 	b.add_theme_color_override("font_hover_color", col.lightened(0.3))
 	for st in ["normal", "hover", "pressed"]:

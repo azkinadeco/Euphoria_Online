@@ -79,7 +79,7 @@ func _build_base() -> void:
 		var et: String = e
 		var eb := UI.button(et, func(): _view.you_say(et), "", Vector2(0, 30))
 		eb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		eb.add_theme_font_size_override("font_size", 13)
+		eb.add_theme_font_size_override("font_size", 14)
 		emo.add_child(eb)
 	_view.chatted.connect(func(nm: String, text: String):
 		var l := UI.label("%s: %s" % [nm, text], 12, UI.GOLD if nm == "You" else Color("#e8e0f4"), 2)
@@ -616,7 +616,7 @@ func _task(title: String, sub: String, done: bool, _unused: String, cb: Callable
 	h.add_child(v)
 	if not done and btn != "":
 		var b := UI.button(btn, cb, "GoldButton", Vector2(88, 38))
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		var tw := b.create_tween().set_loops()
 		tw.tween_property(b, "modulate", Color(1.2, 1.2, 1.2), 0.6)
 		tw.tween_property(b, "modulate", Color.WHITE, 0.6)

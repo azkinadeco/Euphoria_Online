@@ -302,7 +302,7 @@ func _stage_row(i: int) -> void:
 		for n in [1, 5]:
 			var times: int = n
 			var sb := UI.button("SWEEP ×%d" % times, func(): _sweep(idx, times), "GoldButton" if times == 1 else "", Vector2(73, 36))
-			sb.add_theme_font_size_override("font_size", 12)
+			sb.add_theme_font_size_override("font_size", 14)
 			sb.tooltip_text = "%d Energy  •  +%d Event Tokens" % [Game.EVENT_ENERGY * times, (int(st["tokens"]) + 15) * times]
 			if Game.amount("energy") < Game.EVENT_ENERGY * times:
 				sb.modulate = Color(0.75, 0.72, 0.8)

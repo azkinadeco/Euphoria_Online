@@ -135,7 +135,7 @@ func _render() -> void:
 			var fb := UI.button(fk, func(): _filter = fk; _sel = ""; _render(), "TabButton", Vector2(0, 30))
 			fb.toggle_mode = true
 			fb.button_pressed = fk == _filter
-			fb.add_theme_font_size_override("font_size", 12)
+			fb.add_theme_font_size_override("font_size", 14)
 			_filters.add_child(fb)
 	var entries := _entries()
 	if not entries.has(_sel):

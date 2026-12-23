@@ -62,6 +62,8 @@ func _process(_d: float) -> bool:
 		print("SHOT ", steps[idx])
 		if OS.get_environment("AUDIT") != "":
 			_audit(steps[idx])
+		if OS.get_environment("FONTS") != "":
+			_font_scan(steps[idx])
 		_next()
 	return false
 
@@ -615,3 +617,33 @@ func _audit_widest(c: Control) -> String:
 			break
 		cur = best
 	return out
+
+
+## FONTS=1: every visible text drawn smaller than 14 px (the UI minimum), with its size and where it lives.
+func _font_scan(step: String) -> void:
+	var hits := {}
+	_font_walk(main_node, hits)
+	for k in hits.keys():
+		print("FONT [%s] %s  x%d" % [step, k, hits[k]])
+
+func _font_walk(n: Node, hits: Dictionary) -> void:
+	if n is CanvasItem and not (n as CanvasItem).is_visible_in_tree():
+		return
+	if n is Label or n is Button or n is RichTextLabel or n is LineEdit:
+		var c := n as Control
+		var txt := ""
+		if n is Label or n is Button:
+			txt = str(n.text).strip_edges()
+		var fs := c.get_theme_font_size("normal_font_size" if n is RichTextLabel else "font_size")
+		if (txt != "" or n is RichTextLabel) and fs < 14:
+			var scr := ""
+			var p := n.get_parent()
+			while p != null:
+				if p.get_script() != null and str(p.get_script().resource_path).contains("/screens/"):
+					scr = str(p.get_script().resource_path).get_file()
+					break
+				p = p.get_parent()
+			var key := "%dpx %s \"%s\" (%s)" % [fs, n.get_class(), txt.left(28).replace("\n", " "), scr]
+			hits[key] = int(hits.get(key, 0)) + 1
+	for ch in n.get_children():
+		_font_walk(ch, hits)

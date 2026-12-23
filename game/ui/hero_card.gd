@@ -168,11 +168,22 @@ func _init(id: String = "", card_size: Vector2 = Vector2(118, 150), opts: Dictio
 		frame.add_child(lv)
 
 	if not owned:
-		face.modulate = Color(0.35, 0.35, 0.4)
-		var lock := UI.label("NOT OWNED" if card_size.x >= 110 else "✕", 11, UI.MUTED, 3)
-		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lock.anchor_right = 1.0
-		lock.offset_top = card_size.y * 0.4
+		# grey art + a small lock (was: art darkened to near black with "NOT OWNED" written on every card)
+		face.material = _gray_mat()
+		var ls := clampf(card_size.x * 0.2, 16.0, 26.0)
+		var lock := Control.new()
+		lock.size = Vector2(ls, ls * 1.15)
+		lock.position = Vector2((card_size.x - ls) * 0.5, card_size.y * 0.42 - ls * 0.6)
+		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lock.draw.connect(func():
+			var lw := lock.size.x
+			var lh := lock.size.y
+			var body := Rect2(Vector2(0, lh * 0.42), Vector2(lw, lh * 0.58))
+			# soft dark disc behind it so it reads on light and dark art alike
+			lock.draw_circle(Vector2(lw * 0.5, lh * 0.55), lw * 0.95, Color(0, 0, 0, 0.35))
+			lock.draw_arc(Vector2(lw * 0.5, lh * 0.42), lw * 0.3, PI, TAU, 16, Color(0.85, 0.85, 0.92, 0.95), maxf(2.0, lw * 0.13), true)
+			lock.draw_rect(body, Color(0.85, 0.85, 0.92, 0.95))
+			lock.draw_circle(Vector2(lw * 0.5, lh * 0.66), lw * 0.09, Color(0.15, 0.15, 0.2)))
 		frame.add_child(lock)
 
 	# duplicate cards of this hero waiting in the inventory ("+3"), like a stack
@@ -264,3 +275,11 @@ static func _fit_badge(t: Texture2D, max_h: float, max_w: float) -> TextureRect:
 
 func set_selected(v: bool) -> void:
 	_sel.visible = v
+
+static var _gray: ShaderMaterial
+## One shared material for every locked card (cheap on the web build).
+static func _gray_mat() -> ShaderMaterial:
+	if _gray == null:
+		_gray = ShaderMaterial.new()
+		_gray.shader = load("res://game/ui/grayscale.gdshader")
+	return _gray

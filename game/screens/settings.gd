@@ -97,7 +97,7 @@ func _choice(parent: Control, title: String, opts: Array, is_cur: Callable, pick
 		bt.toggle_mode = true
 		bt.button_pressed = is_cur.call(val)
 		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		bt.add_theme_font_size_override("font_size", 13)
+		bt.add_theme_font_size_override("font_size", 14)
 		h.add_child(bt)
 	v.add_child(h)
 	parent.add_child(v)
@@ -181,11 +181,11 @@ func _data(parent: Control) -> void:
 	var ri := UI.button("REPLAY INTRO", func():
 		main.dialogue([["furu", "Commander, welcome back to Euphoria."], ["shina", "Let's show the Eclipse what we're made of!"]]), "", Vector2(0, 40))
 	ri.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ri.add_theme_font_size_override("font_size", 13)
+	ri.add_theme_font_size_override("font_size", 14)
 	dh.add_child(ri)
 	var tb := UI.button("TITLE SCREEN", func(): main.history.clear(); main.go("title", {}, false), "", Vector2(0, 40))
 	tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tb.add_theme_font_size_override("font_size", 13)
+	tb.add_theme_font_size_override("font_size", 14)
 	dh.add_child(tb)
 	v.add_child(dh)
 	var rs := UI.button("RESET SAVE", func():
@@ -262,7 +262,7 @@ func _audio(parent: Control) -> void:
 		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		h.add_child(pct)
 		var mute := UI.button("MUTE" if float(_st[key]) > 0.01 else "ON", func(): pass, "", Vector2(64, 32))
-		mute.add_theme_font_size_override("font_size", 12)
+		mute.add_theme_font_size_override("font_size", 14)
 		mute.pressed.connect(func():
 			s.value = 0.0 if s.value > 0.01 else 0.8)
 		h.add_child(mute)
@@ -275,7 +275,7 @@ func _audio(parent: Control) -> void:
 		v.add_child(h)
 	var tv := UI.button("▶  Test voice (%s)" % DB.name_of(str(Game.s["lobby_hero"])).split(" ")[0], func():
 		main.toast("%s: \"%s\"" % [DB.name_of(str(Game.s["lobby_hero"])), Game.voice(str(Game.s["lobby_hero"]), "greet")], Color("#ff8fb8")), "", Vector2(0, 36))
-	tv.add_theme_font_size_override("font_size", 13)
+	tv.add_theme_font_size_override("font_size", 14)
 	tv.size_flags_horizontal = Control.SIZE_SHRINK_END
 	v.add_child(tv)
 

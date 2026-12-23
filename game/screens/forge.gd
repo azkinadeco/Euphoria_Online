@@ -101,7 +101,7 @@ func _set_chip(text: String, key: String, col: Color) -> Button:
 		_filter = key
 		_render(), "", Vector2(0, 34))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", 11)
+	b.add_theme_font_size_override("font_size", 14)
 	b.add_theme_stylebox_override("normal", UI.style(Color(col.r, col.g, col.b, 0.3 if on else 0.08), col if on else Color("#4a3a6e"), 8, 2 if on else 1, 2))
 	b.add_theme_color_override("font_color", col.lightened(0.3))
 	return b

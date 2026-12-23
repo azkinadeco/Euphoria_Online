@@ -490,7 +490,7 @@ func show_news(sel: int = 0) -> void:
 		b.button_pressed = i == sel
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = "  [%s] %s%s" % [it.get("tag", "INFO"), it["title"], "  •NEW" if not seen.has(it["id"]) else ""]
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_color_override("font_color", tag_col.get(it.get("tag", "INFO"), Color.WHITE))
 		b.clip_text = true
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

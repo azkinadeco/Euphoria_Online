@@ -240,7 +240,7 @@ func _rank_panel() -> void:
 				return
 			main.show_rewards("%s RANK" % str(rk["name"]).to_upper(), r)
 			_render(), "GoldButton" if st == "ready" else "", Vector2(0, 50))
-		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_font_size_override("font_size", 14)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("rank", i)
 		if st != "ready":
@@ -262,7 +262,7 @@ func _cat_chips(rows: Array) -> void:
 			Game.sfx("ui_click")
 			_ach_cat = cat
 			_render(), "GoldButton" if cat == _ach_cat else "", Vector2(0, 38))
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("ach_cat", cat)
 		h.add_child(b)
