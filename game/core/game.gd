@@ -1870,6 +1870,21 @@ func quest_progress(qid: String, n: int = 1) -> void:
 	p[qid] = int(p.get(qid, 0)) + n
 	_save_dirty = true
 
+## Daily / weekly missions the player can actually do: a mission whose only route is a feature still locked
+## by Commander level (Arena at Lv.5, Guild at Lv.7, ...) is left off the board until that feature opens.
+## Hero interactions also happen in the lobby, so "bond" missions are never hidden.
+func quest_open(q: Dictionary) -> bool:
+	var src := str(q.get("src", q["id"]))
+	if src == "bond":
+		return true
+	return feature_unlocked(str(DB.QUEST_ROUTE.get(src, "")))
+
+func active_daily() -> Array:
+	return DB.DAILY_QUESTS.filter(quest_open)
+
+func active_weekly() -> Array:
+	return DB.WEEKLY_QUESTS.filter(quest_open)
+
 func quest_state(q: Dictionary) -> String:
 	if s["quests"]["claimed"].get(q["id"], false):
 		return "claimed"
@@ -3543,10 +3558,11 @@ func buy_costume(id: String, idx: int) -> String:
 func daily_board() -> Array:
 	var rows: Array = []
 	var dq_done := 0
-	for q in DB.DAILY_QUESTS:
+	var dq := active_daily()
+	for q in dq:
 		if quest_state(q) == "claimed":
 			dq_done += 1
-	rows.append(["quests", "icon_quest", "Daily Missions", "%d / %d claimed" % [dq_done, DB.DAILY_QUESTS.size()], DB.DAILY_QUESTS.size() - dq_done])
+	rows.append(["quests", "icon_quest", "Daily Missions", "%d / %d claimed" % [dq_done, dq.size()], dq.size() - dq_done])
 	if can_claim_login():
 		rows.append(["login", "icon_ticket", "Login Bonus", "Ready to claim", 1])
 	var afk := afk_pending()

@@ -667,6 +667,12 @@ func _render_detail() -> void:
 		_detail.add_child(sh)
 
 	# rewards: per clear + first clear bonus in one framed block
+	# field effect before the rewards: it changes who to bring, and the rewards are the part that may scroll
+	var md: Dictionary = st.get("mod", {})
+	if not md.is_empty():
+		var mp := UI.styled_panel(Color(0.05, 0.1, 0.2, 0.9), Color("#5fb8ff"), 8, 1, 8)
+		mp.add_child(UI.wrap_label("FIELD EFFECT • " + str(md["name"]) + " (both sides)", 13, Color("#9fd0ff")))
+		_detail.add_child(mp)
 	var rp := UI.styled_panel(Color(0, 0, 0, 0.35), Color(UI.GOLD, 0.3), 10, 1, 6)
 	_detail.add_child(rp)
 	var rv := UI.vbox(4)
@@ -696,11 +702,6 @@ func _render_detail() -> void:
 		var rr2 := UI.reward_row(fr, 26, 13)
 		rr2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		r2.add_child(rr2)
-	var md: Dictionary = st.get("mod", {})
-	if not md.is_empty():
-		var mp := UI.styled_panel(Color(0.05, 0.1, 0.2, 0.9), Color("#5fb8ff"), 8, 1, 8)
-		mp.add_child(UI.wrap_label("FIELD EFFECT • " + str(md["name"]) + " (both sides)", 13, Color("#9fd0ff")))
-		_detail.add_child(mp)
 	var bb := UI.button("⚔ BATTLE   (%d Energy)" % st["energy"], _battle, "GoldButton", Vector2(0, 56))
 	_actions.add_child(bb)
 	var sw := UI.hbox(8)

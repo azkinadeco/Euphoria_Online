@@ -822,10 +822,11 @@ func _show_slide(i: int) -> void:
 
 func _daily_done() -> Array:
 	var done := 0
-	for q in DB.DAILY_QUESTS:
+	var dq := Game.active_daily()
+	for q in dq:
 		if Game.quest_state(q) != "progress":
 			done += 1
-	return [done, DB.DAILY_QUESTS.size()]
+	return [done, dq.size()]
 
 func _draw_ring() -> void:
 	var c := _ring.size * 0.5

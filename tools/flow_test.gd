@@ -157,6 +157,14 @@ func _run() -> void:
 		check(DB.QUEST_ROUTE.has(wq["src"]), "weekly mission %s has a GO route" % wq["id"])
 	for ac in DB.ACHIEVEMENTS:
 		check(DB.QUEST_ROUTE.has(ac["stat"]), "achievement %s has a GO route" % ac["id"])
+	var ql_keep := int(G.s["player"]["level"])
+	G.s["player"]["level"] = 1
+	var dq_ids: Array = G.active_daily().map(func(q): return q["id"])
+	check(not dq_ids.has("arena") and not dq_ids.has("guild") and dq_ids.has("login") and dq_ids.has("bond"), "Lv.1 board: no missions for locked features (%s)" % str(dq_ids))
+	check(not G.active_weekly().any(func(q): return q["id"] == "w_arena"), "Lv.1 board: no weekly Arena mission")
+	G.s["player"]["level"] = 7
+	check(G.active_daily().any(func(q): return q["id"] == "arena") and G.active_daily().any(func(q): return q["id"] == "guild"), "Lv.7 board: Arena and Guild missions back")
+	G.s["player"]["level"] = ql_keep
 
 	print("[redeem & fps]")
 	var rd_save: Dictionary = G.s

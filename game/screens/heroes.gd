@@ -63,13 +63,6 @@ func build() -> void:
 		# room on the right so the red badge does not sit on the last letter
 		cx.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		UI.add_badge(cx, codex_n)
-	var sort_b := UI.button("Sort: " + _sort.capitalize(), Callable(), "", Vector2(118, 40))
-	sort_b.add_theme_font_size_override("font_size", 14)
-	sort_b.pressed.connect(func():
-		_sort = "rarity" if _sort == "power" else ("level" if _sort == "rarity" else "power")
-		sort_b.text = "Sort: " + _sort.capitalize()
-		_rebuild())
-	bar.add_child(sort_b)
 	_elem_bar = UI.hbox(6)
 	v.add_child(_elem_bar)
 	for el in ["", "FIRE", "WATER", "WIND", "EARTH", "LIGHT", "DARK"]:
@@ -98,6 +91,14 @@ func build() -> void:
 		rb.add_theme_font_size_override("font_size", 13)
 		rb.set_meta("role", rg)
 		_elem_bar.add_child(rb)
+	# sort on this row: the first row is full (filters + counts + Gallery + Codex) and pushed it off screen
+	var sort_b := UI.button("Sort: " + _sort.capitalize(), Callable(), "", Vector2(118, 40))
+	sort_b.add_theme_font_size_override("font_size", 14)
+	sort_b.pressed.connect(func():
+		_sort = "rarity" if _sort == "power" else ("level" if _sort == "rarity" else "power")
+		sort_b.text = "Sort: " + _sort.capitalize()
+		_rebuild())
+	_elem_bar.add_child(sort_b)
 	_grid = GridContainer.new()
 	_grid.add_theme_constant_override("h_separation", 14)
 	_grid.add_theme_constant_override("v_separation", 14)

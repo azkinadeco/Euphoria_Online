@@ -65,7 +65,7 @@ func _rows_of(tab: String) -> Array:
 	var out: Array = []
 	match tab:
 		"WEEKLY":
-			for q in DB.WEEKLY_QUESTS:
+			for q in Game.active_weekly():
 				var prog := mini(int(Game.s["weekly"]["progress"].get(q["id"], 0)), int(q["target"]))
 				out.append([q["name"], prog, int(q["target"]), q["give"], Game.weekly_state(q), func(): return Game.claim_weekly(q), str(DB.QUEST_ROUTE.get(q["src"], ""))])
 		"COMMANDER ROAD":
@@ -74,7 +74,7 @@ func _rows_of(tab: String) -> Array:
 				var l2: int = lv
 				out.append(["Reach Commander Lv.%d%s" % [l2, "  ★ GRAND" if l2 % 25 == 0 else ""], mini(plv, l2), l2, DB.road_reward(l2), Game.road_state(l2), func(): return Game.claim_road(l2), "road"])
 		"DAILY":
-			for q in DB.DAILY_QUESTS:
+			for q in Game.active_daily():
 				var prog := mini(int(Game.s["quests"]["progress"].get(q["id"], 0)), int(q["target"]))
 				out.append([q["name"], prog, int(q["target"]), q["give"], Game.quest_state(q), func(): return Game.claim_quest(q), str(DB.QUEST_ROUTE.get(q["id"], ""))])
 		_:
